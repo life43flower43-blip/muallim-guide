@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image — the picture frames are blank and the books show only blank pages.\n\n2) No, there are no distorted or broken body parts; hands, fingers, and faces are all rendered cleanly and proportionally.\n\n3) وصف المشهد: أم تجلس بجانب ابنها الذي يرتدي سماعات رأس على سجادة في غرفة معيشة دافئة، بينما تضع يدها على كتفه بحنان وتظهر حولهما نبتتان وأريكة وكتب.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795888516,
+  "id": "20261129015512357a02c6f0d3475d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129015512357a02c6f0d3475d",
+  "usage": {
+    "completion_tokens": 129,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1280
+  }
+}

@@ -16,5 +16,23 @@
   "why": "clean",
   "attempt": 2,
   "desc": "1) **Text:** No readable text or letters. The paper on the table only shows abstract horizontal lines mimicking writing, and the books' spines have plain line details — no actual characters, even garbled.  2) **Body parts:** No distortions. The boy's hands (fists gripping the backpack straps), finge"
+ },
+ "child-sensitivity": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "desc": "1) No, there is no visible text, letters, characters, or writing anywhere in the image — the picture frames are blank and the books show only blank pages.  2) No, there are no distorted or broken body parts; hands, fingers, and faces are all rendered cleanly and proportionally.  3) وصف المشهد: أم تج"
+ },
+ "childhood-fears": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "desc": "1) No — there is no visible text, letters, characters, or writing anywhere in the image. 2) No — hands, fingers, and faces are all drawn cleanly and without distortion (consistent with the flat vector style). 3) وصف المشهد بالعربية: في غرفة معيشة دافئة تجلس أم تبتسم بجانب ابنها الصغير الذي يسلط مصبا"
+ },
+ "crying-children": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "desc": "1) No — there is no visible text, letters, or writing anywhere in the image. 2) No — hands, fingers, and faces all look normal and undistorted. 3) في غرفة معيشة دافئة، يجلس أب مخاطباً ابنه الحزين الذي يقعد على السجادة أمام بعض الألعاب الملونة، مع دبدوب مستلقٍ على الأريكة خلفهما."
  }
 }
