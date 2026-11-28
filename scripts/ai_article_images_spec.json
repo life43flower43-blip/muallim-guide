@@ -1,0 +1,174 @@
+{
+ "articles": [
+  {
+   "slug": "academic-failure",
+   "alt": "رسم توضيحي: أب يجلس مع ابنه الطالب ويرسمان معًا خطة عودة صغيرة على ورقة بضوء هادئ",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a father and his teenage student son sitting together at a home table in the evening, calmly drawing a simple small-step plan on a large blank paper with arrows and boxes, encouraging supportive atmosphere, warm lamp light, rounded shapes, papers completely blank except simple shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "attention-seeking-children",
+   "alt": "رسم توضيحي: معلمة تسند للطالب مهمة صفية ظاهرة فيوزع الأوراق على زملائه بفخر",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: inside a bright classroom, a smiling female teacher hands a stack of colored papers to a proud happy young student, the student walks between desks distributing papers while classmates look on positively, cozy educational atmosphere, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "autonomy-children",
+   "alt": "رسم توضيحي: طفل يجهز حقيبته المدرسية بنفسه صباحًا والكتب مرتبة على مكتب صغير",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a confident young boy in his bedroom in the early morning packing his school backpack all by himself, books and a lunch box neatly laid out on a small desk, warm sunlight from the window, cozy atmosphere, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "child-sensitivity",
+   "alt": "رسم توضيحي: أم ترافق طفلها بسماعات خافضة للضوضاء في زاوية هدوء دافئة",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a sensitive young child sitting in a cozy calm corner of a home living room during a family gathering, wearing comfortable headphones to reduce noise, mother kneeling beside him smiling warmly with a hand on his shoulder, soft lamp light, plants and cushions around, peaceful protective atmosphere, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "childhood-fears",
+   "alt": "رسم توضيحي: طفل وأمه يتفقدان معًا مصدر خوفه بنور كشاف صغير نهارًا بفضول آمن",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: in a bright daytime living room, a young child and his mother together peeking playfully under a sofa and inside a big cardboard box using a small flashlight, the child looks curious and relieved, mother smiling reassuringly, playful safe discovery mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "crying-children",
+   "alt": "رسم توضيحي: أب ينحني لطفله الباكي ويسمعه وهو يشير لما أزعجه بتعاطف هادئ",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a father kneeling down to the eye level of his teary little child in a cozy living room, the child is pointing at a broken toy that upset him while the father listens calmly with warm empathy, a teddy bear nearby, soft evening light, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "daydreaming-children",
+   "alt": "رسم توضيحي: طفل يستلقي على العشب يتأمل السماء وتتشكل الغيوم كعوالم خيالية بجانب أبيه",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child lying on green grass in a park looking up at the sky where fluffy white clouds magically form imaginative shapes like a castle, a rocket and a friendly dragon, the father sits beside the child smiling and pointing at a cloud, dreamy yet bright daytime mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "divorce-children",
+   "alt": "رسم توضيحي: الأبوان يجلسان بجانب طفلهما بينهما ويداه في يديهما بطمأنة رغم الانفصال",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a divorced mother and father sitting on opposite sides of their young child on a home sofa, each gently holding one of his hands with kind calm faces, the child looks reassured and safe between them, soft neutral warm living room, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "emotion-regulation-children",
+   "alt": "رسم توضيحي: طفل ينفخ فقاعات هواء ببطء تدريبًا على التنفس ومعلمته تشاهد بابتسامة",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child in a cozy classroom corner slowly blowing soap bubbles with a small wand as a calm breathing exercise, eyes relaxed and focused, gentle teacher watching kindly nearby, pastel walls and plants, peaceful mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "entitlement-child",
+   "alt": "رسم توضيحي: طفل يشارك ألعابه مع صديق آخر في الحديقة ووالداه يشاهدان بفخر",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child in a sunny park happily handing one of his own toys to another child who receives it with delight, gentle thank-you hug between the two children, parents watching proudly from a bench, warm sharing and gratitude mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "exploration-children",
+   "alt": "رسم توضيحي: طفل يفك لعبة روبوت قديمة ليرى تروسها الداخلية وأبوه يشير بفضول مشترك",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a curious young child at a home workbench carefully opening a colorful wind-up toy robot with a small screwdriver to see the colorful cogwheels and springs inside, gears spread on the bench, father leaning beside pointing with shared curiosity, warm garage light, rounded shapes, completely blank papers and screens, absolutely no text, no numbers, no digits, no letters, no words, no typography"
+  },
+  {
+   "slug": "first-days-anxiety",
+   "alt": "رسم توضيحي: أب يودع ابنه عند بوابة المدرسة أول صباح والمعلم يستقبله بترحيب",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a father warmly saying goodbye to his young child at the school gate on the first morning of the school year, the child with a backpack waving bravely with a small smile, a friendly teacher welcoming him at the gate with open gesture, autumn morning light, hopeful mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "focus-children",
+   "alt": "رسم توضيحي: طفل يحل تركيبته بتركيز وأمه ترتب المشتتات بعيدًا بهدوء",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child deeply concentrated on solving a jigsaw puzzle at a clean tidy desk with a small hourglass timer, while the mother quietly tidies distracting toys into a basket away from the desk, calm organized cozy room, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "friendship-skills-children",
+   "alt": "رسم توضيحي: أطفال في الحديقة يدعون زميلًا خجولًا للانضمام إلى لعبتهم بترحيب",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: three happy children playing a ball game together in a sunny park, one girl kindly waving and inviting a shy boy standing alone at the edge to come join, welcoming open arms, warm inclusive friendly mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "habit-building-children",
+   "alt": "رسم توضيحي: طفل يفرش أسنانه صباحًا بفرح وأم تحسب الوقت بالساعة الرملية",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a happy young child brushing his teeth in front of a bathroom mirror in the morning with foam and a big smile, mother standing beside holding a small hourglass timer showing the brushing time, bright cheerful morning routine mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "learned-helplessness",
+   "alt": "رسم توضيحي: طالب يصعد درجات صغيرة متتابعة نحو هدفه بثقة والمعلم يشجعه من أسفل",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a determined student climbing a staircase of small colorful steps one by one toward a bright flag at the top, each step slightly bigger, a teacher at the bottom clapping and cheering supportively, growth and regaining confidence mood, bright sky background, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "marital-conflict-children",
+   "alt": "رسم توضيحي: الأبوان يتصالحان بهدوء على طاولة والطفل يلعب مطمئنًا في الغرفة",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: in a calm living room a mother and father sitting together at a table holding hands gently in reconciliation with soft apologetic faces, while in the background their young child plays happily and relaxed with building blocks, repaired calm home atmosphere, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "parent-teen-dialogue",
+   "alt": "رسم توضيحي: أم وابنتها المراهقة يتمشيان معًا وتتحدث الابنة بحرية وأمها تسمع بإنصات",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a mother and her teenage daughter walking side by side on a peaceful park path in golden afternoon light, the daughter talking expressively with open hand gestures while the mother listens with genuine interest and warmth, open relaxed connection mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "peer-pressure-teenagers",
+   "alt": "رسم توضيحي: مراهق يرفض بثقة عرض أقرانه بابتسامة هادئة وصديقه يقف بجانبه",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a confident teenage boy calmly and politely refusing an offer from a group of three peers in a schoolyard, his hand raised in a gentle no-thanks gesture with a kind smile, a supportive friend standing faithfully beside him with hand on his shoulder, respectful confidence mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "perfectionism-students",
+   "alt": "رسم توضيحي: طالبة تعلق نسختين من عملها المتدرج على الحائط بفخر ومعلمتها تصفق لها",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a proud female student pinning two versions of her artwork side by side on a classroom wall, an early rough draft and an improved colorful version showing progress, her teacher clapping encouragement beside her, celebrating progress over perfection, bright classroom, rounded shapes, blank papers with only shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "praise-vs-rewards",
+   "alt": "رسم توضيحي: أب يصفق لجهد طفلته وهي تعيد بناء برجها المتداعي بابتسامة مثابرة",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a father enthusiastically clapping and praising the effort of his little daughter who is rebuilding her wobbly block tower with a persistent happy smile after it partially fell, colorful blocks scattered around, focus on praising trying not results, cozy living room, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "procrastination-students",
+   "alt": "رسم توضيحي: طالب يبدأ بأول خطوة صغيرة نحو كتبه الكبيرة وأبوه يشجعه",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a student stepping confidently onto the first of a series of small friendly stepping stones that lead toward a small neat stack of books at the end, symbolizing starting with a tiny first step, father behind cheering him on, bright motivating mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "responsibility-children",
+   "alt": "رسم توضيحي: طفل يطعم قطة البيت في مطبخ الصباح ووالده يشاهد برضا من الخلف",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child in the morning kitchen carefully pouring food from a small bag into a bowl for the family cat who eats happily, the father watching from behind with a satisfied approving smile, morning sunlight through window, sense of real duty done independently, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "routines-children",
+   "alt": "رسم توضيحي: طفل ببيجاما يتبع بطاقات روتين المساء على الحائط وأمه تشير للخطوة التالية",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a child in cozy pajamas following a wall path of simple blank picture-routine cards before bed: bath icon, toothbrush icon, book icon, bed icon shown as simple pictograms only, the mother kindly pointing to the next card, calm evening hallway, rounded shapes, pictogram symbols only, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "rude-child-respect",
+   "alt": "رسم توضيحي: طفل يرحب بضيف كبير باحترام وأبوه يشاهد بفخر من الخلف",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child warmly welcoming an elderly guest at the family living room door with a respectful hand-on-heart greeting and a small bow, the guest smiling delighted, the father standing behind his child watching with quiet pride, polite hospitality mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "school-refusal",
+   "alt": "رسم توضيحي: طفل خف قلقه يجلس في الصف ومعلمته قريبة منه وأمه تلوّح له من الباب",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child looking calm and settled at his classroom desk with a small reassuring heart keychain hanging on his backpack nearby, the kind teacher standing close beside him with a gentle supportive smile, the mother waving warmly through the classroom door window, gradual safe return to school mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "self-control-children",
+   "alt": "رسم توضيحي: طفل ينتظر برد الحلوى وهو ينظر بعيدًا بابتسامة وأمه تضبط المؤقت",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a young child sitting on a kitchen stool waiting for fresh baked cookies to cool down on a rack, deliberately looking away at the window with a patient smile while humming, the mother setting a kitchen timer dial beside the tray, sweet self-control mood, warm kitchen light, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "separation-anxiety-children",
+   "alt": "رسم توضيحي: طفل يلوّح لأمه من نافذة الروضة بثقة والمعلمة تحتضنه نحو الألعاب",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a confident young child waving goodbye to his mother through the kindergarten window while the smiling teacher gently guides him with a hand on his shoulder toward colorful toys and blocks inside, the mother walking away with a reassuring smile, trust and safe gradual separation mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "sibling-comparison",
+   "alt": "رسم توضيحي: أخ وأخت يتفوقان بمواهب مختلفة لوحة وكرة ووالداهما يبادران كليهما",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a brother painting at a small easel and his sister juggling a football beside him in a bright family room, each excellent at their own different talent, both parents standing behind applauding each child equally with equal warm smiles, individual strengths celebrated mood, rounded shapes, blank canvas with shapes only, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "sibling-jealousy",
+   "alt": "رسم توضيحي: أم تقرأ لأبنها الأكبر وحده على الأريكة والرضيع نائم بقربهما بهدوء",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a mother reading a colorful picture storybook with her older son alone together on a cozy sofa, giving him her full attention with a loving smile, a baby sibling sleeping peacefully in a crib nearby, warm evening lamp light, special one-on-one time mood, rounded shapes, book pages show pictures only, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "sleep-children",
+   "alt": "رسم توضيحي: أب يقرأ قصة ما قبل النوم لطفله بغرفة معتمة هادئة وهلال صغير مضيء فوقهما",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a father reading a bedtime story to his child tucked in bed in a dim calm bedroom, a small glowing crescent-moon night lamp on the shelf casting soft warm light, the child sleepy and content holding a teddy bear, peaceful bedtime ritual mood, rounded shapes, book pages show pictures only, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "stubborn-children",
+   "alt": "رسم توضيحي: أم ترفع قميصين للختيار وطفلها يشير لأحدهما بفرح ويضحكان معًا",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a smiling mother holding up two different colorful shirts letting her little child make his own choice, the child pointing enthusiastically at one shirt while both laugh together, playful cooperation instead of conflict mood, bright bedroom morning light, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "teen-anger",
+   "alt": "رسم توضيحي: مراهق يفرغ توتره بكرة السلة في الحديقة وأبوه يراقب من بعيد باحترام",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a teenage boy energetically dribbling and shooting a basketball alone in the backyard as a healthy way to release anger and tension, his father watching respectfully from a distance sitting on a porch chair giving him space, late afternoon warm light, calm healthy outlet mood, rounded shapes, absolutely no text, no letters, no words, no typography"
+  },
+  {
+   "slug": "teen-loneliness",
+   "alt": "رسم توضيحي: مراهقة ترسم مع زميلتين في نادٍ فني مشرق ووجهها ينشرح بالانتماء",
+   "prompt": "Modern flat vector illustration style with warm soft pastel colors: a teenage girl painting at an easel together with two friendly classmates in a bright warm school art club room, easels side by side, she is smiling and gradually opening up with a sense of belonging, plants and warm sunlight in the room, connection through shared interest mood, rounded shapes, canvases show simple shapes only, absolutely no text, no letters, no words, no typography"
+  }
+ ]
+}

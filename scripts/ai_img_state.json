@@ -1,0 +1,20 @@
+{
+ "academic-failure": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "desc": "1) No, there is no visible text, letters, or writing anywhere in the image — the papers are blank.  2) No, there are no distorted or broken body parts; hands, fingers, and faces are all rendered correctly and cleanly.  3) يحاول الأب مساعدة ابنه الصغير في حل واجباته المدرسية على مكتب في المنزل بإضاءة"
+ },
+ "attention-seeking-children": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "desc": "1) No, there is no visible text, letters, characters, or writing anywhere in the image (the books and papers are blank).  2) No, all body parts (hands, fingers, faces) appear intact and properly drawn.  3) تُظهر الرسمة فصلًا دراسيًا حيث تسلّم المعلمة كتابًا لطالب واقف بينما يجلس الطلاب الآخرون سعداء"
+ },
+ "autonomy-children": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "desc": "1) **Text:** No readable text or letters. The paper on the table only shows abstract horizontal lines mimicking writing, and the books' spines have plain line details — no actual characters, even garbled.  2) **Body parts:** No distortions. The boy's hands (fists gripping the backpack straps), finge"
+ }
+}

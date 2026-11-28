@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **Text:** No readable text or letters. The paper on the table only shows abstract horizontal lines mimicking writing, and the books' spines have plain line details — no actual characters, even garbled.\n\n2) **Body parts:** No distortions. The boy's hands (fists gripping the backpack straps), fingers, face, and ears are all drawn cleanly and correctly in a consistent flat style.\n\n3) **Arabic description:** يظهر في الرسم مسافر صغير حزين يحمل حقيبة مدرسية زرقاء ويقف أمام طاولة عليها كومة كتب وورقة، في غرفة مضيئة بنافذة وسرير ونبتة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795888429,
+  "id": "202611290153462243704e371e44d1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611290153462243704e371e44d1",
+  "usage": {
+    "completion_tokens": 150,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1301
+  }
+}

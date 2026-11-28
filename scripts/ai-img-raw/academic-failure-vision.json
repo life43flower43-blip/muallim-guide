@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image — the papers are blank.\n\n2) No, there are no distorted or broken body parts; hands, fingers, and faces are all rendered correctly and cleanly.\n\n3) يحاول الأب مساعدة ابنه الصغير في حل واجباته المدرسية على مكتب في المنزل بإضاءة مصباح دافئ.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795888308,
+  "id": "2026112901514649f86ba398d24dd0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112901514649f86ba398d24dd0",
+  "usage": {
+    "completion_tokens": 89,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1240
+  }
+}

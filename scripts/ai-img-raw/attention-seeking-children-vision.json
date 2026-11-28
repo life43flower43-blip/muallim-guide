@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image (the books and papers are blank).\n\n2) No, all body parts (hands, fingers, faces) appear intact and properly drawn.\n\n3) تُظهر الرسمة فصلًا دراسيًا حيث تسلّم المعلمة كتابًا لطالب واقف بينما يجلس الطلاب الآخرون سعداء على مقاعدهم وسط كتب وفصل ملوّن.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795888349,
+  "id": "202611290152251cf5765c997242c2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611290152251cf5765c997242c2",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1262
+  }
+}
