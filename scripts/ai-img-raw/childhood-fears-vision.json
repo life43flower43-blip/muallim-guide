@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image.\n2) No — hands, fingers, and faces are all drawn cleanly and without distortion (consistent with the flat vector style).\n3) وصف المشهد بالعربية: في غرفة معيشة دافئة تجلس أم تبتسم بجانب ابنها الصغير الذي يسلط مصباحاً كهربائياً على صندوق كرتوني مفتوح على سجادة دائرية أمام أريكة زرقاء.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795888552,
+  "id": "202611290155498de613756f7b4d7f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611290155498de613756f7b4d7f",
+  "usage": {
+    "completion_tokens": 119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1270
+  }
+}
