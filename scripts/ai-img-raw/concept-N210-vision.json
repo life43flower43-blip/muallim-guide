@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) No — hands, fingers, and faces all appear intact and normally rendered for a flat vector style.\n\n3) يظهر رجل بالسمرة ينحني ليبني برجًا من المكعبات الملونة على الأرض بينما يجلس طفل صغير على مقعد خشبي يلعب بأحجية البازل الملونة على طاولة منخفضة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951946,
+  "id": "2026112919322170de6c64d3024d71",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112919322170de6c64d3024d71",
+  "usage": {
+    "completion_tokens": 108,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1259
+  }
+}

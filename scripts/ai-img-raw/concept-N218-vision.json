@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة؛ الأوراق على الطاولات فارغة تماماً.\n\n2) لا، لا توجد أي أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه كلها مرسومة بشكل سليم وواضح.\n\n3) وصف المشهد: مدرس يقف أمام مجموعة من الطلاب الجالسين حول طاولات في فصل دراسي يعملون على أوراقهم ويدوّنون الملاحظات.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952472,
+  "id": "2026112919410802e895cbf5414bbc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112919410802e895cbf5414bbc",
+  "usage": {
+    "completion_tokens": 127,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1278
+  }
+}

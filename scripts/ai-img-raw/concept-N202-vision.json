@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image.\n\n2) **No** — all faces, hands, and fingers appear intact and correctly drawn, with no distorted or broken body parts.\n\n3) مجموعة من الأشخاص يجتمعون حول طاولة يلعبون بلعبة ملونة بينما يجلس شاب حزين بمفرده عند طاولة أخرى ومعه سيارة لعبة صغيرة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951442,
+  "id": "2026112919235913767263d21f4486",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112919235913767263d21f4486",
+  "usage": {
+    "completion_tokens": 99,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1250
+  }
+}

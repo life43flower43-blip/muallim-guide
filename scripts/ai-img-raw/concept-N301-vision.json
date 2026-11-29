@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing — the papers show only abstract line marks (scribble lines, not real characters).\n\n2) No — hands and faces are simple, well-formed, and undistorted (fingers are simplified but anatomically fine for flat vector style).\n\n3) لقاء عمل مهني يجمع خمسة أشخاص حول طاولة اجتماعات في مكتب حديث، حيث يناقشون مستندات موضوعة على الطاولة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952612,
+  "id": "2026112919432937bec9f5812447c7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112919432937bec9f5812447c7",
+  "usage": {
+    "completion_tokens": 101,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1252
+  }
+}

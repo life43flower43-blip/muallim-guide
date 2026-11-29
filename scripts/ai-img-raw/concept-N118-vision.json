@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابات ظاهرة في الصورة.\n\n2) لا، جميع أجزاء الجسم (الوجوه، الأيدي، الأصابع) تبدو سليمة وغير مشوهة.\n\n3) في فصل دراسي، يقف معلم ويرفع يده نحو مصباح معلق مضيء بينما يجلس الطلاب على مقاعدهم وهم يدرسون في الكتب المفتوحة أمامهم.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951214,
+  "id": "20261129192010eb6676528d154a9e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129192010eb6676528d154a9e",
+  "usage": {
+    "completion_tokens": 112,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1263
+  }
+}

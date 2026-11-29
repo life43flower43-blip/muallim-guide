@@ -1,0 +1,134 @@
+{
+ "N118": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) لا، لا يوجد أي نص أو حروف أو كتابات ظاهرة في الصورة.  2) لا، جميع أجزاء الجسم (الوجوه، الأيدي، الأصابع) تبدو سليمة وغير مشوهة.  3) في فصل دراسي، يقف معلم ويرفع يده نحو مصباح معلق مضيء بينما يجلس الطلاب على مقاعدهم وهم يدرسون في الكتب المفتوحة أمامهم."
+ },
+ "N120": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة. 2) لا توجد أي أطراف مشوهة؛ الأيدي والأصابع والوجوه تبدو سليمة ومناسبة للأسلوب الفلات. 3) بالعربية: \"رسم توضيحي مسطح يُظهر ولداً يكتب على ورقة بمساعدة رجل بالغ يبتسم بجانبه على مكتب في غرفة دراسة.\""
+ },
+ "N201": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.  2) لا، لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والوجوه تبدو سليمة ومتسقة.  3) معلمة تجثو بجانب طفل صغير في فصل دراسي يساعدانه في بناء مكعبات ملونة على طاولة صغيرة أمام سبورة خضراء."
+ },
+ "N202": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image.  2) **No** — all faces, hands, and fingers appear intact and correctly drawn, with no distorted or broken body parts.  3) مجموعة من الأشخاص يجتمعون حول طاولة يلعبون بلعبة ملونة بينما يجلس شاب حزين بمفرده عند طاولة أخرى "
+ },
+ "N203": {
+  "done": false,
+  "why": "text",
+  "attempt": 2,
+  "mine": true
+ },
+ "N205": {
+  "done": false,
+  "why": "body",
+  "attempt": 2,
+  "mine": true
+ },
+ "N206": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) No — there is no visible text, letters, or writing anywhere (the paper shows only abstract shapes: a circle and triangles). 2) No — all hands, fingers, and faces appear intact and well-formed. 3) يُظهر الرسم متجهي مسطح معلمًا يجلس مع طالب على مكتب في فصل دراسي ويعرض عليه ورقة تحتوي على أشكال هندس"
+ },
+ "N207": {
+  "done": false,
+  "why": "text",
+  "attempt": 2,
+  "mine": true
+ },
+ "N208": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) لا يوجد أي نص أو حروف أو كتابات حقيقية — فقط خطوط زرقاء تشبه أسطر نص على صفحات الكتب والسبورة، دون أي حروف مقروءة.  2) لا، جميع أجزاء الجسم (الوجهان واليدان والأصابع) سليمة ومتناسقة.  3) يستخدم صبي يرتدي نظارات وقميصاً أزرق وبنت تحمل عدسة مكبرة في فصل دراسي وردي الألوان كتابات مفتوحة للمذاكرة."
+ },
+ "N210": {
+  "done": false,
+  "why": "body",
+  "attempt": 2,
+  "mine": true
+ },
+ "N212": {
+  "done": false,
+  "why": "text",
+  "attempt": 2,
+  "mine": true
+ },
+ "N213": {
+  "done": false,
+  "why": "text",
+  "attempt": 2,
+  "mine": true
+ },
+ "N214": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) No — there is no visible text, letters, or writing anywhere in the image.  2) No — all hands, fingers, and faces are intact and well-formed.  3) مجموعة من الطلاب والمعلمين في فصل دراسي يلعبون ويرتبون مكعبات خشبية ملونة فوق الطاولة."
+ },
+ "N215": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) No — there is no visible text, letters, or writing anywhere (the book and paper are just blank/color shapes).  2) No — all hands, fingers, and faces are intact and well-formed; the background figure is blurred by design, not distorted.  3) في فصل دراسي، يساعد معلم طالبين وهما يبنيان برجًا من المك"
+ },
+ "N217": {
+  "done": false,
+  "why": "text",
+  "attempt": 2,
+  "mine": true
+ },
+ "N218": {
+  "done": false,
+  "why": "body",
+  "attempt": 2,
+  "mine": true
+ },
+ "N219": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة. 2) لا، جميع أجزاء الجسم (الوجوه والأيدي والأصابع) تبدو سليمة ومتناسقة دون تشوهات. 3) مشهد فصل دراسي مرسوم بأسلوب مسطح يُظهر معلمة تقف بجانب السبورة الخضراء بينما يجلس التلاميذ على مقاعدهم ويرفع أحدهم يده للإجابة."
+ },
+ "N301": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) No visible text, letters, or writing — the papers show only abstract line marks (scribble lines, not real characters).  2) No — hands and faces are simple, well-formed, and undistorted (fingers are simplified but anatomically fine for flat vector style).  3) لقاء عمل مهني يجمع خمسة أشخاص حول طاول"
+ },
+ "N303": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing. The lines on the paper, book, and whiteboard are just decorative stroke marks (not legible characters or garbled text).  2) **No** — all body parts look intact. Both hands are anatomically fine (the man's hand holds the pen correctly, the gi"
+ },
+ "N304": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere. The paper shows only abstract gray line marks (not legible characters).  2) **No** — hands, fingers, and faces all appear normal and well-formed.  3) **وصف المشهد:** معلم يرتدي بدلة زرقاء يجلس مع طالب في قميص أبيض داخل فصل دراسي مشر"
+ }
+}

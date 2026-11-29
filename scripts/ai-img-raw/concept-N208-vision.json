@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابات حقيقية — فقط خطوط زرقاء تشبه أسطر نص على صفحات الكتب والسبورة، دون أي حروف مقروءة.\n\n2) لا، جميع أجزاء الجسم (الوجهان واليدان والأصابع) سليمة ومتناسقة.\n\n3) يستخدم صبي يرتدي نظارات وقميصاً أزرق وبنت تحمل عدسة مكبرة في فصل دراسي وردي الألوان كتابات مفتوحة للمذاكرة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951823,
+  "id": "202611291930187965a06b9da043e5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611291930187965a06b9da043e5",
+  "usage": {
+    "completion_tokens": 127,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1278
+  }
+}

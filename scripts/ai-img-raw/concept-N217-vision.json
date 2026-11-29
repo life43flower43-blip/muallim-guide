@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no legible text anywhere. The books and posters contain only squiggly/garbled placeholder lines resembling writing, but no actual readable letters or words.\n\n2) **No** — all visible body parts (faces, hands, fingers) appear intact and properly drawn; the teacher's hand holds a stirring rod and the students hold pens normally.\n\n3) **مشهد تعليمي مرسوم بأسلوب مسطح يُظهر معلماً في معمل مدرسي يقوم بتجربة كيميائية أمام سبورة خضراء بينما يجلس أربعة طلاب على مقاعدهم يكتبون في دفاترهم.**",
+        "reasoning_content": "Papers have squiggly lines suggesting writing but no legible text. Hands look okay.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952367,
+  "id": "2026112919392388bca87e04cf499d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112919392388bca87e04cf499d",
+  "usage": {
+    "completion_tokens": 166,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1317
+  }
+}

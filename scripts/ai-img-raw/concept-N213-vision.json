@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **نعم** — توجد خطوط تشبه الكتابة على صفحات الدفتر المفتوح، لكنها مجرد رموز/خطوط غير مفهومة (garbled)، ولا توجد كلمات أو حروف حقيقية.\n\n2) **لا** — لا توجد أطراف مشوهة؛ اليدان تبدوان طبيعيتين والوجه سليم ومتماسك.\n\n3) يظهر شاب في كرسي متحرك يكتب في دفتره بتركيز على مكتبه داخل فصل دراسي هادئ.",
+        "reasoning_content": "Notebook lines look like text-like squiggles—garbled writing yes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952136,
+  "id": "202611291935311a78b93105bf4acf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611291935311a78b93105bf4acf",
+  "usage": {
+    "completion_tokens": 145,
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1296
+  }
+}

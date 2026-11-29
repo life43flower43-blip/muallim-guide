@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere (the book and paper are just blank/color shapes).\n\n2) No — all hands, fingers, and faces are intact and well-formed; the background figure is blurred by design, not distorted.\n\n3) في فصل دراسي، يساعد معلم طالبين وهما يبنيان برجًا من المكعبات الملونة بينما يرسم طفل آخر خريطة على الطاولة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952264,
+  "id": "20261129193741b8f25aeeb8274adf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129193741b8f25aeeb8274adf",
+  "usage": {
+    "completion_tokens": 103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1254
+  }
+}

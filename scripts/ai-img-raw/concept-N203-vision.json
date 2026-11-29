@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) نعم، يوجد نص واضح: عبارة صينية \"教师备考与返回座位\" في الأعلى، والرقم \"16:9\" على السبورة.\n\n2) لا توجد أجزاء جسدية مشوهة أو مكسورة؛ الأيدي والوجوه تبدو سليمة ومتناسقة.\n\n3) تعمل معلمة في فصل دراسي مع تلميذين يجلسان على مقعديهما بينما تكتب الفتاة في كتابها.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951531,
+  "id": "20261129192528c8f1d77162fb4bdf",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129192528c8f1d77162fb4bdf",
+  "usage": {
+    "completion_tokens": 117,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1268
+  }
+}

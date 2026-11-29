@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — all hands, fingers, and faces are intact and well-formed.\n\n3) مجموعة من الطلاب والمعلمين في فصل دراسي يلعبون ويرتبون مكعبات خشبية ملونة فوق الطاولة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952177,
+  "id": "20261129193614209c3c7dda9f40dd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129193614209c3c7dda9f40dd",
+  "usage": {
+    "completion_tokens": 75,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1226
+  }
+}

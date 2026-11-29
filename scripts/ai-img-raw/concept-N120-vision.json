@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n2) لا توجد أي أطراف مشوهة؛ الأيدي والأصابع والوجوه تبدو سليمة ومناسبة للأسلوب الفلات.\n3) بالعربية: \"رسم توضيحي مسطح يُظهر ولداً يكتب على ورقة بمساعدة رجل بالغ يبتسم بجانبه على مكتب في غرفة دراسة.\"",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951331,
+  "id": "20261129192206f086f510b6d041d1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129192206f086f510b6d041d1",
+  "usage": {
+    "completion_tokens": 108,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1259
+  }
+}

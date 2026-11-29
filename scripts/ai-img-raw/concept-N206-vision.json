@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere (the paper shows only abstract shapes: a circle and triangles).\n2) No — all hands, fingers, and faces appear intact and well-formed.\n3) يُظهر الرسم متجهي مسطح معلمًا يجلس مع طالب على مكتب في فصل دراسي ويعرض عليه ورقة تحتوي على أشكال هندسية، بينما يجلس طلاب آخرون على مكاتبهم أمام سبورة خضراء.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795951685,
+  "id": "202611291927560d3f3af998d641de",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611291927560d3f3af998d641de",
+  "usage": {
+    "completion_tokens": 114,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1265
+  }
+}

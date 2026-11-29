@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere. The paper shows only abstract gray line marks (not legible characters).\n\n2) **No** — hands, fingers, and faces all appear normal and well-formed.\n\n3) **وصف المشهد:** معلم يرتدي بدلة زرقاء يجلس مع طالب في قميص أبيض داخل فصل دراسي مشرق، ويعلّمه كتابةً على ورقة موضوعة على المكتب بينهما.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795952752,
+  "id": "20261129194548b69d8e6d44494e0f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129194548b69d8e6d44494e0f",
+  "usage": {
+    "completion_tokens": 112,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1263
+  }
+}
