@@ -1339,21 +1339,35 @@ export const CONCEPT_IMAGES_2 = new Set<string>([
 
   "N202",
 
+  "N203",
+
   "N204",
 
+  "N205",
+
   "N206",
+
+  "N207",
 
   "N208",
 
   "N209",
 
+  "N210",
+
   "N211",
+
+  "N212",
 
   "N214",
 
   "N215",
 
   "N216",
+
+  "N217",
+
+  "N218",
 
   "N219",
 
@@ -1365,6 +1379,8 @@ export const CONCEPT_IMAGES_2 = new Set<string>([
 
   "N304",
 
+  "N305",
+
   "N311",
 
   "N312",
@@ -1373,9 +1389,27 @@ export const CONCEPT_IMAGES_2 = new Set<string>([
 
   "N318",
 
+  "N401",
+
+  "N403",
+
+  "N404",
+
+  "N405",
+
+  "N406",
+
   "N407",
 
   "N408",
+
+  "N409",
+
+  "N410",
+
+  "N411",
+
+  "N413",
 
   "N414",
 
@@ -1436,6 +1470,8 @@ export const CONCEPT_IMAGES_2 = new Set<string>([
   "NC019",
 
   "NC020",
+
+  "NC021",
 
   "NC025",
 

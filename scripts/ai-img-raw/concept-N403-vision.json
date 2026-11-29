@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image (the whiteboard is blank; lines on paper are just squiggles representing writing, no actual characters).\n\n2) No, there are no distorted or broken body parts — hands, fingers, and faces all appear normal and well-formed.\n\n3) يُظهر الرسم المتجهي مجموعة من الطلاب في فصل دراسي يعملون معًا حول طاولة على نموذج جسر خشبي بينما يشرح لهم المعلم وقوفًا خلفهم.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795954639,
+  "id": "20261129201715047b9e0a93be4a0b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129201715047b9e0a93be4a0b",
+  "usage": {
+    "completion_tokens": 125,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1276
+  }
+}

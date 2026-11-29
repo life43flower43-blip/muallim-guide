@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the papers and books appear blank).\n\n2) **No** — all hands, fingers, and faces look normal and well-formed with no distortions.\n\n3) **معلم يسند بيديه على مكتب ويساعد طلابه أثناء كتابتهم في دفاترهم داخل فصل دراسي.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795954529,
+  "id": "20261129201525531d91d166d64751",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129201525531d91d166d64751",
+  "usage": {
+    "completion_tokens": 87,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1238
+  }
+}

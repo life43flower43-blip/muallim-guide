@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n2) No — all body parts look normal; the hands (shaking hands) and faces are drawn cleanly with no distortion.\n3) يصافح رجل عشر يده الابن الصغير الذي يحمل سيارة لعبة زرقاء داخل غرفة بخلفية وردية وأرضية خشبية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955281,
+  "id": "20261129202746e96fe76eaf9e492a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129202746e96fe76eaf9e492a",
+  "usage": {
+    "completion_tokens": 90,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1241
+  }
+}

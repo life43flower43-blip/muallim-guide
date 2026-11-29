@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا يوجد نص حقيقي مقروء** — الورق يحتوي على خطوط أفقية تشبه الكتابة (scribbles) لكنها ليست حروفًا أو كلمات فعلية، ولا يوجد أي نص آخر في الصورة.\n\n2) **لا توجد تشوهات واضحة** في الأيدي أو الأصابع أو الوجوه؛ جميع الأجزاء تبدو سليمة ومتناسقة (يداه خلف حامل الكتاب تبدوان طبيعيتين).\n\n3) **الوصف بالعربية:** معلم يحمل كتابًا كبيرًا على حامل خشبي ويعلّم مجموعة من الطلاب الجالسين حوله على الأرض وهم يقرأون أوراقًا في فناء مسجد بأقواس وقبة.",
+        "reasoning_content": "Papers contain line scribbles resembling text but not real letters. Hands look okay.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955226,
+  "id": "202611292026343cffd2daf4694881",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292026343cffd2daf4694881",
+  "usage": {
+    "completion_tokens": 205,
+    "completion_tokens_details": {
+      "reasoning_tokens": 18
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1356
+  }
+}

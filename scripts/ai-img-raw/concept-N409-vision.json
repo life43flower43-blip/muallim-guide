@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image.\n\n2) **No** — all body parts (faces, hands, fingers) appear well-formed and consistent with the flat vector style.\n\n3) **جملة الوصف:** مجموعة من الطلاب في الزي المدرسي يجلسون أمام مبنى المدرسة ويكتبون في دفاترهم بينما يقف المعلم بذراعيه متقاطعتين يراقبهم.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955011,
+  "id": "2026112920232589609967c18a4a3b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112920232589609967c18a4a3b",
+  "usage": {
+    "completion_tokens": 109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1260
+  }
+}

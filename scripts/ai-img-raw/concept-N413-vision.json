@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text or letters anywhere. The open book contains only squiggly lines representing writing, but no actual characters, letters, or garbled text.\n\n2) **Mostly no** — faces and hands are well-formed. The teacher's hand resting on the student's arm looks slightly ambiguous/merged, but there are no clearly distorted or broken body parts.\n\n3) **يصوّر المشهد معلماً بقميص أزرق يشرح لطالب في قاعة دراسية بينما يجلس الطلاب على مكاتبهم ويكتبون في دفاترهم.**",
+        "reasoning_content": "Books have squiggly lines representing text — garbled writing? Lines only, not letters. Answer: no readable text. Hands: teacher's hand on student's arm looks slightly odd; fingers simplified but okay. Student writing hand holds pen fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955407,
+  "id": "202611292030016af2944ffc2c4185",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292030016af2944ffc2c4185",
+  "usage": {
+    "completion_tokens": 187,
+    "completion_tokens_details": {
+      "reasoning_tokens": 50
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1338
+  }
+}

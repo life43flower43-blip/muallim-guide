@@ -23,12 +23,21 @@ def save_state():
 
 def scene_text(cid):
     """يحوّل المفهوم العربي إلى وصف مشصف إنجليزي آمن يمرّ من مرشح المحتوى"""
+    RISKY = {"numbered": "plain", "numbers": "marks", "number": "mark", "labeled": "plain",
+             "labels": "notes", "written": "blank", "letters": "marks", "digits": "marks",
+             "flashcards": "picture cards", "text": "lines", "words": "marks"}
+    def sanitize(t):
+        low = t.lower()
+        for k, v in RISKY.items():
+            low = low.replace(k, v)
+        return low
     if cid in scenes:
-        return scenes[cid]
+        return sanitize(scenes[cid])
     c = CONCEPTS[cid]
     ask = ("Translate this educational concept into ONE English sentence describing a concrete visual "
            "classroom scene (people, actions, setting). Plain visual language, no clinical or diagnostic wording. "
            "Output ONLY the English sentence, nothing else.\nConcept: " + c['title'] + "\nIdea: " + (c.get('rule') or ''))
+    scenes[cid] = "a teacher guiding students in a well-organized classroom"  # placeholder قبل المحاولة
     try:
         r = subprocess.run(["z-ai", "chat", "-p", ask], capture_output=True, text=True, timeout=120)
         out = r.stdout
@@ -42,7 +51,8 @@ def scene_text(cid):
         else:
             scenes[cid] = "a teacher guiding students in a well-organized classroom"
     except Exception:
-        scenes[cid] = "a teacher guiding students in a well-organized classroom"
+        pass
+    scenes[cid] = sanitize(scenes[cid])
     save_state()
     return scenes[cid]
 
@@ -155,7 +165,7 @@ if __name__ == "__main__":
         if done >= n:
             break
         r = process(cid)
-        if r.startswith(("OK", "SKIP")):
+        if r.startswith("OK"):
             done += 1
         print(r, flush=True)
     added = register()

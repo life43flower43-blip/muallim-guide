@@ -4,26 +4,25 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1) **نعم** — توجد خطوط تشبه الكتابة على صفحات الدفتر المفتوح، لكنها مجرد رموز/خطوط غير مفهومة (garbled)، ولا توجد كلمات أو حروف حقيقية.\n\n2) **لا** — لا توجد أطراف مشوهة؛ اليدان تبدوان طبيعيتين والوجه سليم ومتماسك.\n\n3) يظهر شاب في كرسي متحرك يكتب في دفتره بتركيز على مكتبه داخل فصل دراسي هادئ.",
-        "reasoning_content": "Notebook lines look like text-like squiggles—garbled writing yes.",
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the papers contain only blank gray placeholder lines, not actual characters).\n\n2) **No** — hands and fingers appear intact and naturally drawn; both faces are normal with no distortion.\n\n3) **يصوّر الرسم شابًا يجلس إلى مكتب يكتب على ورقة بينما يقف معلمٌ بجانبه يشرح له بمؤشر متابعة وتوجيه.**",
         "role": "assistant"
       }
     }
   ],
-  "created": 1795952136,
-  "id": "202611291935311a78b93105bf4acf",
+  "created": 1795955042,
+  "id": "202611292023585d865956c2e646bd",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "202611291935311a78b93105bf4acf",
+  "request_id": "202611292023585d865956c2e646bd",
   "usage": {
-    "completion_tokens": 145,
+    "completion_tokens": 109,
     "completion_tokens_details": {
-      "reasoning_tokens": 16
+      "reasoning_tokens": 108
     },
     "prompt_tokens": 1151,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 1296
+    "total_tokens": 1260
   }
 }

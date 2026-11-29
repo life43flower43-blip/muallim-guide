@@ -4,26 +4,26 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1) **No** — there is no readable text. The books and blackboard contain only abstract squiggly lines suggesting writing, but no actual letters or characters (even garbled ones).\n\n2) **No** — all hands, fingers, and faces appear correctly drawn and undistorted.\n\n3) معلم يرتدي نظارة يشرح الدرس لطالبين يجلسان على مقاعد الدراسة في فصل مشمس مليء بالكتب والنباتات.",
-        "reasoning_content": "Books have scribble lines, chalkboard has faint marks—no real text. Hands look fine.",
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة؛ فقط خطوط زجزاج رمزية تمثل دفاتر الكتابة.\n2) **لا** — لا توجد أي تشوهات؛ جميع الأيدي والأصابع والوجوه سليمة ومرسومة بشكل نظير ومتسق.\n3) **الوصف بالعربية:** معلم يسند على الطاولة ويساعد تلميذين يكتبان في دفاترهما بينما يجلس تلاميذ آخرون يعملون في مقاعدهم داخل فصل دراسي بأسلوب الرسم المسطح (فلات فيكتور).",
+        "reasoning_content": "The notebook lines look like scribble lines, not actual text. Answer.",
         "role": "assistant"
       }
     }
   ],
-  "created": 1795952052,
-  "id": "20261129193407ab05ee45f475457a",
+  "created": 1795954483,
+  "id": "2026112920143569a8f87e149d4f7c",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "20261129193407ab05ee45f475457a",
+  "request_id": "2026112920143569a8f87e149d4f7c",
   "usage": {
-    "completion_tokens": 123,
+    "completion_tokens": 172,
     "completion_tokens_details": {
-      "reasoning_tokens": 20
+      "reasoning_tokens": 15
     },
     "prompt_tokens": 1151,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 1274
+    "total_tokens": 1323
   }
 }

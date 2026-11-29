@@ -28,16 +28,18 @@
   "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image.  2) **No** — all faces, hands, and fingers appear intact and correctly drawn, with no distorted or broken body parts.  3) مجموعة من الأشخاص يجتمعون حول طاولة يلعبون بلعبة ملونة بينما يجلس شاب حزين بمفرده عند طاولة أخرى "
  },
  "N203": {
-  "done": false,
-  "why": "text",
-  "attempt": 2,
-  "mine": true
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image (only smudges/chalk marks on the blackboard).  2) **No clearly broken parts** — faces look normal; the hands are simplified flat-vector shapes, and the girl's raised hand on the right edge is slightly ambiguous/blurry, b"
  },
  "N205": {
-  "done": false,
-  "why": "body",
-  "attempt": 2,
-  "mine": true
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image.  2) **No** — no distorted or broken body parts; hands, fingers, and faces all appear normal and well-formed.  3) **وصف المشهد:** امرأة تقف و تتحدث بذراعين مرفوعتين أمام مجموعة من الشباب الجالسين على الكراسي في دائرة، في"
  },
  "N206": {
   "done": true,
@@ -45,12 +47,6 @@
   "attempt": 1,
   "mine": true,
   "desc": "1) No — there is no visible text, letters, or writing anywhere (the paper shows only abstract shapes: a circle and triangles). 2) No — all hands, fingers, and faces appear intact and well-formed. 3) يُظهر الرسم متجهي مسطح معلمًا يجلس مع طالب على مكتب في فصل دراسي ويعرض عليه ورقة تحتوي على أشكال هندس"
- },
- "N207": {
-  "done": false,
-  "why": "text",
-  "attempt": 2,
-  "mine": true
  },
  "N208": {
   "done": true,
@@ -60,22 +56,25 @@
   "desc": "1) لا يوجد أي نص أو حروف أو كتابات حقيقية — فقط خطوط زرقاء تشبه أسطر نص على صفحات الكتب والسبورة، دون أي حروف مقروءة.  2) لا، جميع أجزاء الجسم (الوجهان واليدان والأصابع) سليمة ومتناسقة.  3) يستخدم صبي يرتدي نظارات وقميصاً أزرق وبنت تحمل عدسة مكبرة في فصل دراسي وردي الألوان كتابات مفتوحة للمذاكرة."
  },
  "N210": {
-  "done": false,
-  "why": "body",
-  "attempt": 2,
-  "mine": true
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) لا — لا يوجد أي نص أو حروف أو كتابة في الصورة. 2) لا — الأيدي والأصابع والوجوه كلها سليمة وغير مشوهة. 3) وصف المشهد بالعربية: أب وأطفاله يلعبون معًا حول طاولة خشبية، الأب والطفل الصغير يبنيان مكعبات ملونة بينما الطفل الآخر يركب قطع بازل ملونة في غرفة مشرقة تزينها نباتات."
  },
  "N212": {
-  "done": false,
-  "why": "text",
-  "attempt": 2,
-  "mine": true
+  "done": true,
+  "why": "clean",
+  "attempt": 4,
+  "mine": true,
+  "desc": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة؛ فقط خطوط زجزاج رمزية تمثل دفاتر الكتابة. 2) **لا** — لا توجد أي تشوهات؛ جميع الأيدي والأصابع والوجوه سليمة ومرسومة بشكل نظير ومتسق. 3) **الوصف بالعربية:** معلم يسند على الطاولة ويساعد تلميذين يكتبان في دفاترهما بينما يجلس تلاميذ آخرون يعملو"
  },
  "N213": {
   "done": false,
-  "why": "text",
-  "attempt": 2,
-  "mine": true
+  "why": "body",
+  "attempt": 5,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the papers contain only blank gray placeholder lines, not actual characters).  2) **No** — hands and fingers appear intact and naturally drawn; both faces are normal with no distortion.  3) **يصوّر الرسم شابًا يجلس إلى "
  },
  "N214": {
   "done": true,
@@ -92,16 +91,18 @@
   "desc": "1) No — there is no visible text, letters, or writing anywhere (the book and paper are just blank/color shapes).  2) No — all hands, fingers, and faces are intact and well-formed; the background figure is blurred by design, not distorted.  3) في فصل دراسي، يساعد معلم طالبين وهما يبنيان برجًا من المك"
  },
  "N217": {
-  "done": false,
-  "why": "text",
-  "attempt": 2,
-  "mine": true
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere (the blackboard and notebook pages are blank; the book pages contain only line-like marks, no actual characters).  2) **No** — all hands, fingers, and faces are intact and properly drawn; the teacher's crossed arms and students' writ"
  },
  "N218": {
-  "done": false,
-  "why": "body",
-  "attempt": 2,
-  "mine": true
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) No, there is no visible text, letters, characters, or writing anywhere in the image (the frames on the wall are empty).  2) No, there are no distorted or broken body parts — hands, fingers, and faces all appear normal, though some faces are turned away and lack facial features (a common flat-illu"
  },
  "N219": {
   "done": true,
@@ -130,5 +131,102 @@
   "attempt": 1,
   "mine": true,
   "desc": "1) **No** — there is no visible text, letters, or writing anywhere. The paper shows only abstract gray line marks (not legible characters).  2) **No** — hands, fingers, and faces all appear normal and well-formed.  3) **وصف المشهد:** معلم يرتدي بدلة زرقاء يجلس مع طالب في قميص أبيض داخل فصل دراسي مشر"
+ },
+ "N207": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image (papers and the board are blank; wall posters are only abstract shapes).  2) **No** — hands and fingers are drawn correctly, and all faces look normal and well-formed.  3) مشهد ق(ctrl)صف دراسي بأسلوب الرسم المسطح يُظهر م"
+ },
+ "N305": {
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the papers and books appear blank).  2) **No** — all hands, fingers, and faces look normal and well-formed with no distortions.  3) **معلم يسند بيديه على مكتب ويساعد طلابه أثناء كتابتهم في دفاترهم داخل فصل دراسي.**"
+ },
+ "N306": {
+  "done": false,
+  "why": "body",
+  "attempt": 4,
+  "mine": true,
+  "desc": "1) No, there is no visible text, letters, or writing anywhere in the image. 2) No, all body parts appear normal; the raised hand shows a simple pointing finger typical of flat vector style, with no distortion. 3) رجل يرتدي بدلة يشرح رسماً بيانياً على لوحة بيضاء لزميل له في غرفة بخلفية وردية مع نبتة "
+ },
+ "N401": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) No visible text, letters, or writing anywhere in the image. 2) No distorted or broken body parts — hands, fingers, and faces all appear normal and well-formed. 3) مشهد توضيحي مسطح يُظهر معلمًا يقف أمام لوحة في فصل دراسي مشرق ويشير بجهته بينما يجلس أربعة طلاب على مكاتبهم يرسمون بأقلام ملونة."
+ },
+ "N403": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) No, there is no visible text, letters, or writing anywhere in the image (the whiteboard is blank; lines on paper are just squiggles representing writing, no actual characters).  2) No, there are no distorted or broken body parts — hands, fingers, and faces all appear normal and well-formed.  3) ي"
+ },
+ "N404": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) No — there is no visible text, letters, characters, or writing anywhere in the image (the maps contain only abstract shapes and a curved line, no labels).  2) No — the hands, fingers, and face all appear correctly drawn and undistorted; the character holds the pen naturally with well-formed finge"
+ },
+ "N405": {
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the book pages and papers are blank).  2) **No** — hands, fingers, and faces all appear normal and well-formed.  3) **وصف المشهد:** معلمة ترتدي حجابًا أحمر تجلس على كرسي وتقرأ من كتاب مفتوح أمام مجموعة من أربعة أطفال يج"
+ },
+ "N406": {
+  "done": true,
+  "why": "clean",
+  "attempt": 3,
+  "mine": true,
+  "desc": "1) No — there is no visible text, letters, or writing anywhere in the image (only abstract squiggly chalk marks on the blackboard).  2) No — hands, fingers, and faces are all intact and well-formed.  3) يمسك معلم بطفل يده ويرافقانه في الرسم بالألوان على الطاولة داخل فصل دراسي أمام سبورة خضراء."
+ },
+ "N409": {
+  "done": true,
+  "why": "clean",
+  "attempt": 2,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text, letters, or writing anywhere in the image.  2) **No** — all body parts (faces, hands, fingers) appear well-formed and consistent with the flat vector style.  3) **جملة الوصف:** مجموعة من الطلاب في الزي المدرسي يجلسون أمام مبنى المدرسة ويكتبون في دفاترهم بينما يق"
+ },
+ "N410": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) **لا يوجد نص حقيقي مقروء** — الورق يحتوي على خطوط أفقية تشبه الكتابة (scribbles) لكنها ليست حروفًا أو كلمات فعلية، ولا يوجد أي نص آخر في الصورة.  2) **لا توجد تشوهات واضحة** في الأيدي أو الأصابع أو الوجوه؛ جميع الأجزاء تبدو سليمة ومتناسقة (يداه خلف حامل الكتاب تبدوان طبيعيتين).  3) **الوصف بالعرب"
+ },
+ "N411": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) No — there is no visible text, letters, or writing anywhere in the image. 2) No — all body parts look normal; the hands (shaking hands) and faces are drawn cleanly with no distortion. 3) يصافح رجل عشر يده الابن الصغير الذي يحمل سيارة لعبة زرقاء داخل غرفة بخلفية وردية وأرضية خشبية."
+ },
+ "N412": {
+  "done": false,
+  "why": "text",
+  "attempt": 2,
+  "mine": true
+ },
+ "N413": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) **No** — there is no visible text or letters anywhere. The open book contains only squiggly lines representing writing, but no actual characters, letters, or garbled text.  2) **Mostly no** — faces and hands are well-formed. The teacher's hand resting on the student's arm looks slightly ambiguous"
+ },
+ "NC021": {
+  "done": true,
+  "why": "clean",
+  "attempt": 1,
+  "mine": true,
+  "desc": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة مقروءة أو مشوّهة في الصورة (فقط خطوط زرقاء باهتة مجردة على الدفتر تُمثّل سطورًا فارغة).  2) **لا** — لا توجد أجزاء جسم مشوهة؛ الأيدي والأصابع والوجوه كلها سليمة ومكتملة بشكل صحيح.  3) **وصف المشهد بالعربية:** يوضح الرسم المُسطّح طفلًا يجلس على مكتب يكتب في "
  }
 }

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the book pages and papers are blank).\n\n2) **No** — hands, fingers, and faces all appear normal and well-formed.\n\n3) **وصف المشهد:** معلمة ترتدي حجابًا أحمر تجلس على كرسي وتقرأ من كتاب مفتوح أمام مجموعة من أربعة أطفال يجلسون حولها في فصل دراسي ويكتبون في دفاترهم.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955101,
+  "id": "20261129202456b95318acf8324ea4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129202456b95318acf8324ea4",
+  "usage": {
+    "completion_tokens": 112,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1263
+  }
+}

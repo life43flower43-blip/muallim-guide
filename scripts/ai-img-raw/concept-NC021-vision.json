@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة مقروءة أو مشوّهة في الصورة (فقط خطوط زرقاء باهتة مجردة على الدفتر تُمثّل سطورًا فارغة).\n\n2) **لا** — لا توجد أجزاء جسم مشوهة؛ الأيدي والأصابع والوجوه كلها سليمة ومكتملة بشكل صحيح.\n\n3) **وصف المشهد بالعربية:** يوضح الرسم المُسطّح طفلًا يجلس على مكتب يكتب في دفتر مفتوح بينما يقف معلّم بجوارنه ينحني لمساعدته وتوجيهه في غرفة مشرقة تزينها نباتات ولوحات ورفوف كتب.",
+        "reasoning_content": "The notebook has faint line-like marks resembling writing but no actual text.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955452,
+  "id": "202611292030443a376b18dfac4b64",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292030443a376b18dfac4b64",
+  "usage": {
+    "completion_tokens": 205,
+    "completion_tokens_details": {
+      "reasoning_tokens": 14
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1356
+  }
+}

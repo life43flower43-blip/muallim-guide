@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (only abstract squiggly chalk marks on the blackboard).\n\n2) No — hands, fingers, and faces are all intact and well-formed.\n\n3) يمسك معلم بطفل يده ويرافقانه في الرسم بالألوان على الطاولة داخل فصل دراسي أمام سبورة خضراء.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955145,
+  "id": "202611292025395bba262e3f4a4567",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292025395bba262e3f4a4567",
+  "usage": {
+    "completion_tokens": 88,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1239
+  }
+}

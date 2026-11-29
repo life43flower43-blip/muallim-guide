@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no legible text, letters, or characters anywhere. The blackboard contains only abstract white lines, dots, and bar-chart shapes, and the papers show only blank/scribble line marks (no actual writing, even garbled).\n\n2) **No** — all visible hands, fingers, and faces appear intact and properly drawn (the teacher's pointing hand and students' writing hands are anatomically fine for a flat vector style).\n\n3) **وصف المشهد:** معلم يقف أمام سبورة خضراء يشير إلى رسم بياني بينما يجلس ثلاثة طلاب على مكاتبهم يدوّنون الملاحظات في فصل دراسي.",
+        "reasoning_content": "Check text: chalkboard has abstract lines/bars, no actual letters. Papers have faint scribbles maybe line marks. Strictly: no legible text. Hands look fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795955363,
+  "id": "202611292029176b45b93d36e245e4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292029176b45b93d36e245e4",
+  "usage": {
+    "completion_tokens": 186,
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1337
+  }
+}

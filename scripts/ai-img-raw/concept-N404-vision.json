@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image (the maps contain only abstract shapes and a curved line, no labels).\n\n2) No — the hands, fingers, and face all appear correctly drawn and undistorted; the character holds the pen naturally with well-formed fingers.\n\n3) صورة متجهية مسطحة تُظهر طالبًا مبتسمًا يجلس في فصل دراسي يكتب في دفتر مفتوح أمامه، وخلفه خرائط عالم وأحواب مدرسية عليها كتب مفتوحة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795954743,
+  "id": "202611292018589ee6c8f879474598",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292018589ee6c8f879474598",
+  "usage": {
+    "completion_tokens": 133,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1284
+  }
+}

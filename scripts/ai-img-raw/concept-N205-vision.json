@@ -4,18 +4,18 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) No, all body parts (hands, fingers, faces) appear intact and properly drawn with no distortions.\n\n3) مجموعة من الأشخاص يجلسون على كراسي خشبية في دائرة أثناء جلسة نقاش أو علاج جماعي، تتحدث فيها امرأة بذلة رمادية ترفع يدها.",
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image.\n\n2) **No** — no distorted or broken body parts; hands, fingers, and faces all appear normal and well-formed.\n\n3) **وصف المشهد:** امرأة تقف و تتحدث بذراعين مرفوعتين أمام مجموعة من الشباب الجالسين على الكراسي في دائرة، في ما يبدو أنه جلسة نقاش أو اجتماع جماعي.",
         "role": "assistant"
       }
     }
   ],
-  "created": 1795951622,
-  "id": "202611291926585a720573596f49f2",
+  "created": 1795953606,
+  "id": "20261129200002653603b591f34da5",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "202611291926585a720573596f49f2",
+  "request_id": "20261129200002653603b591f34da5",
   "usage": {
-    "completion_tokens": 99,
+    "completion_tokens": 107,
     "completion_tokens_details": {
       "reasoning_tokens": 0
     },
@@ -23,6 +23,6 @@
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 1250
+    "total_tokens": 1258
   }
 }
