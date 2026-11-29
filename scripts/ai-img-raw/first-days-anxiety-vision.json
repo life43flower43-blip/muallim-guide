@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image (the clock has tick marks only, no numbers).\n\n2) No — all body parts look correct; hands, fingers, and faces are well-formed and undistorted.\n\n3) يسأم والد أبوانهماً بجلب أحذية، فالوصف: صورة توضيحية مسطحة تُظهر ولداً صغيراً بحقيبة مدرسية يودّع والديه أمام مبنى المدرسة في صباح مشمس.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793177,
+  "id": "2026112723261340c60341a37643dd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112723261340c60341a37643dd",
+  "usage": {
+    "completion_tokens": 126,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1277
+  }
+}

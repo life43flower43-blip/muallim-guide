@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image.\n\n2) No, all body parts (faces, hands, fingers) appear intact and well-drawn — the pointing hand of the father and the boy's hands are all normal.\n\n3) رجل وطفل يجلسان على العشب في حقل أخضر، بينما يشير الرجل إلى التنين الأخضر الطائر فوقهم، مع قلعة على سحابة وصاروخ في السماء.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795792774,
+  "id": "202611272319310b6cde53f6d04857",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611272319310b6cde53f6d04857",
+  "usage": {
+    "completion_tokens": 110,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1261
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing anywhere in the image.\n\n2) No distorted or broken body parts; hands, fingers, and faces all appear normal and consistent.\n\n3) وصف المشهد: تجتمع عائلة في منزلهم، حيث تهنئ الجدة طفلها الصغير الذي بدت عليه السعادة، بينما يراقب الشابان الموقف بابتسامة في أجواء دافئة ومبهجة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793917,
+  "id": "202611272338347aba23bf14184036",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611272338347aba23bf14184036",
+  "usage": {
+    "completion_tokens": 98,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1249
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No** — hands, fingers, and faces all appear normal and well-formed (the couple's hands rest on the table, and the child in the background looks correct).\n\n3) **زوجان يجلسان على طاولة في غرفة المعيشة ووجهاه يعبران عن القلق والحزن، بينما يلعب طفلهما بألعاب ملونة في الخلفية.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793565,
+  "id": "20261127233241a9cf12f22c764357",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233241a9cf12f22c764357",
+  "usage": {
+    "completion_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1266
+  }
+}

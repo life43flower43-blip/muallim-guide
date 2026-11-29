@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n2) لا، لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والوجوه تبدو طبيعية وسليمة.\n3) فتاة صغيرة تبتسم بفخر أمام لوحة أشكال ملوّنة بينما تحيط بها امرأة تصفّق لها بابتسامة في غرفة مشرقة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793682,
+  "id": "20261127233438fba36dbc659d4a62",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233438fba36dbc659d4a62",
+  "usage": {
+    "completion_tokens": 106,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1257
+  }
+}

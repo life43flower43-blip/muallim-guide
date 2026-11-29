@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image.\n\n2) No, hands, fingers, and faces all appear intact and well-formed (though slightly simplified, as is typical of flat vector style).\n\n3) أم تجلس مع ابنها الصغير في غرفة النوم ويعرضان ملابس على علاقات (قميص وردي وأصفر) أمام لابتوبين، وكأنهما يتسوقان عبر الإنترنت.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795794393,
+  "id": "20261127234629efa5cbb713aa47b0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127234629efa5cbb713aa47b0",
+  "usage": {
+    "completion_tokens": 104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1255
+  }
+}

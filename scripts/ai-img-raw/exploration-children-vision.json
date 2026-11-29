@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text or letters; the document on the desk only has placeholder lines (no real writing).\n2) No distorted body parts — hands, fingers, and faces all look intact and well-formed.\n3) يوضح الرسم أبًا وطفله يعملان معًا على تركيب روبوت صغير على مكتب بجوار حاسوب، تحت إضاءة مصباح معلّق.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793396,
+  "id": "2026112723295314f00b6ea7c74979",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112723295314f00b6ea7c74979",
+  "usage": {
+    "completion_tokens": 92,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1243
+  }
+}

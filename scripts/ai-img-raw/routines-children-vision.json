@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere (book pages and spines are blank).\n\n2) No — hands, fingers, and faces appear intact and well-formed; the woman's raised index finger and both characters' faces are normal.\n\n3) أم تشرح لابنها درساً وهو يجلس إلى الطاولة مع كتاب مفتوح في غرفة منزلية مريحة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793871,
+  "id": "20261127233749650e4b2653ac4639",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233749650e4b2653ac4639",
+  "usage": {
+    "completion_tokens": 94,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1245
+  }
+}

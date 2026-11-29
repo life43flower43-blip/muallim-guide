@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No** — no distorted or broken body parts; hands, fingers, and faces all appear well-formed (the clasped hands look natural for the flat style).\n\n3) **وصف المشهد:** أم وابنتها الصغيرة تمشيان معتزقتين بيد بعضهما على طريق رملٍ في حديقة زاهية مليئة بالأشجار الملونة والزهور تحت سماء صافية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793602,
+  "id": "20261127233319c0c78078a00e4556",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233319c0c78078a00e4556",
+  "usage": {
+    "completion_tokens": 119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1270
+  }
+}

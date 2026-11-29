@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n2) لا، لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه تبدو طبيعية وسليمة.\n3) أب وابنته الصغيرة يطعمان قطًا برتقالياً في مطبخ منزلي دافئ بأسلوب رسم متجهي مسطح.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793830,
+  "id": "20261127233707a10e90acb1bd42db",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233707a10e90acb1bd42db",
+  "usage": {
+    "completion_tokens": 104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 103
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1255
+  }
+}

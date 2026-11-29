@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — hands, fingers, and faces all appear normal and well-formed (no distortions).\n\n3) يظهر في الصورة ابنٌ سعيد يحمل حقيبة ويصعد الدرج بجانب كومة من الكتب بينما يشجعه والده بابتسامة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793782,
+  "id": "2026112723361952a41921dd33450a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112723361952a41921dd33450a",
+  "usage": {
+    "completion_tokens": 83,
+    "completion_tokens_details": {
+      "reasoning_tokens": 82
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1234
+  }
+}

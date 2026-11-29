@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image.\n\n2) **No** — body parts appear normal; hands (the boy's hand on the bubble wand, the woman's folded hands) and faces are clean and well-formed.\n\n3) **وصف المشهد بالعربية:** طفل صغير ينفخ فقاعات صابون ملونة أمام امرأة مبتسمة تجلس بجانبه في غرفة وردية اللغة تحتوي على نباتات ولوحات وشاشة حاسوب على طاولة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795792988,
+  "id": "20261127232304b370115da4774df4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127232304b370115da4774df4",
+  "usage": {
+    "completion_tokens": 126,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1277
+  }
+}

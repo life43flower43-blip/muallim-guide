@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة مرئية في أي مكان بالصورة.\n\n2) **لا** — لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه تظهر سليمة ومتماسكة.\n\n3) **الوصف بالعربية:** ثلاثة أشخاص يجلسون على مقاعد خشبية في غرفة مضيئة ومرتبة بالنباتات، يرسم كل منهم على لوحة قماشية مثبتة على حامل أمامهم.",
+        "reasoning_content": "No text visible; hands/faces look fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795794486,
+  "id": "202611272348025a629c4fa9ad4676",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611272348025a629c4fa9ad4676",
+  "usage": {
+    "completion_tokens": 140,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1291
+  }
+}

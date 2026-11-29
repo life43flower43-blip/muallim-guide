@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — hands, fingers, and faces all appear intact and properly drawn (the boy's hands gripping the backpack straps and the woman's clapping hands are anatomically fine).\n\n3) يصطف طفل مدرسي سعيد بحقيبة ظهر وهو يتسلق درجات مكعبات ملونة نحو علم أحمر على القمة بينما تصفق له امرأة بابتسامة تحت سماء زرقاء مليئة بالغيوم.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793499,
+  "id": "2026112723313514909e2ca7794ce2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112723313514909e2ca7794ce2",
+  "usage": {
+    "completion_tokens": 118,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1269
+  }
+}

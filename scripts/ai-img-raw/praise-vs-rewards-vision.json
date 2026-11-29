@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing anywhere in the image.\n\n2) No distorted or broken body parts; hands and faces are well-drawn (the father's clapping hands are slightly simplified/stylized, but that's consistent with flat vector style).\n\n3) وصف المشهد: أب يجلس على الأرض يصفّق بابتسامة بينما ابنته الصغيرة تبنِ برجًا من المكعبات الملونة في غرفة معيشة دافئة عليها سجادة وكنبة ونباتات.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793727,
+  "id": "2026112723352396399de668874765",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112723352396399de668874765",
+  "usage": {
+    "completion_tokens": 116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1267
+  }
+}

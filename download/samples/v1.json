@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **النص:** لا توجد أي حروف أو كلمات أو كتابة حقيقية ظاهرة. الورقة التي تحملها المعلمة تحتوي فقط على خطوط أفقية تمثل نصًا رمزيًا (squelch lines)، وليست كتابة فعلية.\n\n2) **تشوهات الجسم:** لا توجد تشوهات واضحة. جميع الأيدي والأصابع والوجوه تبدو سليمة ومناسبة للأسلوب الكرتوني.\n\n3) **وصف المشهد بالعربية:** معلمة توزع أوراقًا على تلاميذ سعداء يجلسون على مكاتبهم داخل فصل دراسي مضاء.",
+        "reasoning_content": "Paper has line marks resembling text but no actual letters.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795792027,
+  "id": "202611272307027826f81305614aa3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611272307027826f81305614aa3",
+  "usage": {
+    "completion_tokens": 171,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11
+    },
+    "prompt_tokens": 1153,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1324
+  }
+}

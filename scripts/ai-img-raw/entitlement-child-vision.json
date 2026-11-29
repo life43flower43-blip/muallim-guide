@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) No — hands and fingers look simple but intact, faces are clean and symmetrical with no distortion.\n\n3) طفلان يتبادلان دبدوبًا في الحديقة بينما يجلس الوالدان على مقعدين خشبيين خلفهما.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793080,
+  "id": "20261127232436f173b88244424208",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127232436f173b88244424208",
+  "usage": {
+    "completion_tokens": 84,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1235
+  }
+}

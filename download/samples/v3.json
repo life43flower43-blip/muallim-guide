@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، الأجزاء الظاهرة (الوجهان واليدان) تبدو سليمة وغير مشوهة، بأسلوب رسم مسطح للرسوم التوضيحية.\n\n3) تجلس امرأة على الأرض بجانب طفل يجلس على كرسي صغير يرتدي سماعات رأس وتضعه عليها بيده في غرفة منزلية دافئة الإضاءة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795792040,
+  "id": "2026112723071635ca09d2679b4b02",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026112723071635ca09d2679b4b02",
+  "usage": {
+    "completion_tokens": 120,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1153,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1273
+  }
+}

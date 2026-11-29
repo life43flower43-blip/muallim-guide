@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No text** — there is no visible text, letters, or writing anywhere in the image (the books, notebook, and picture frames are all blank or contain only abstract shapes).\n\n2) **No distorted body parts** — the boy's hands, fingers, and face all look normal and well-formed.\n\n3) **الوصف بالعربية:** يجلس طفل صغير مبتسم على أرض غرفة نومه وهو يرتدّ حقيبة ظل زرقاء على ظهره استعدادًا للمدرسة، وفي الخلفية يظهر سرير ونافذة إشراقية وطاولة عليها كتب.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795792036,
+  "id": "20261127230712af28c23e1e7648a7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127230712af28c23e1e7648a7",
+  "usage": {
+    "completion_tokens": 141,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1153,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1294
+  }
+}

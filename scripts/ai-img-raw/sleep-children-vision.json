@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (the book cover is blank).\n\n2) No — all body parts (hands, fingers, faces) are intact and properly drawn in a simple flat vector style.\n\n3) أب يجلس بجانب سرير ابنته الصغيرة ليقرأ لها قصة من كتاب قبل النوم تحت ضوء هلال لطيف.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795794292,
+  "id": "20261127234449c78b2c4f14874ef6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127234449c78b2c4f14874ef6",
+  "usage": {
+    "completion_tokens": 88,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1239
+  }
+}

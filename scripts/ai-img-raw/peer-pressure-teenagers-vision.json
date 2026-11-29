@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n2) No — all hands, fingers, and faces appear intact and properly formed (the raised waving hand has five well-defined fingers).\n3) مجموعة من الطلاب السعداء بحقائبهم المدرسية يقفون أمام مبنى المدرسة في ملعبها، ويحيي أحدهم بيده المرفوعة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793642,
+  "id": "20261127233359a41f4b6eb72a4bf8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233359a41f4b6eb72a4bf8",
+  "usage": {
+    "completion_tokens": 93,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1244
+  }
+}

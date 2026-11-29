@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، جميع أجزاء الجسم (اليدين، الأصابع، الوجوه) تبدو سليمة وغير مشوهة.\n\n3) أمٌ تلعب مع ابنها الصغير وتعطيه \"خمسًا\" في غرفة معيشة مريحة تنتشر فيها الألعاب الملونة ونافذة تطل على سماء صافية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795794124,
+  "id": "202611272341570541f5aa7bc341ae",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611272341570541f5aa7bc341ae",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1262
+  }
+}

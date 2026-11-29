@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه تبدو سليمة ومتناسقة.\n\n3) طفل يلعب كرة السلة في ساحة منزلية بينما يجلس رجل على كرسي يراقبه.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795794446,
+  "id": "20261127234722e7592628549f4ffb",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127234722e7592628549f4ffb",
+  "usage": {
+    "completion_tokens": 92,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1243
+  }
+}

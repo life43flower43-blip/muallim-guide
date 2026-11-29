@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — hands, fingers, and faces are all well-formed and intact, with no distortions.\n\n3) تحضن الأم طفلتها الصغيرة بحنان في يوم أول المدرسة داخل فصل دراسي، بينما تلوّح امرأة من خلف الباب الزجاجي.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795793954,
+  "id": "20261127233911035ba56a54614b06",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261127233911035ba56a54614b06",
+  "usage": {
+    "completion_tokens": 88,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1239
+  }
+}
