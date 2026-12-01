@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **Text:** No visible text, letters, or writing — the paper and notebook show only abstract gray lines representing text.\n\n2) **Body parts:** No distorted or broken body parts; hands, fingers, and faces all appear normal and well-formed.\n\n3) **الوصف:** في فصل دراسي، يميل معلم بقميص أزرق وربطة عنق فوق طالب يجلس على مقعده ويكتب في كتاب مفتوح بينما يعرض المعلم عليه ورقة، مع سبورة خضراء ونوافذ ومكاتب في الخلفية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795958172,
+  "id": "20261129211606cb6ee3c5532d4335",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129211606cb6ee3c5532d4335",
+  "usage": {
+    "completion_tokens": 128,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1279
+  }
+}

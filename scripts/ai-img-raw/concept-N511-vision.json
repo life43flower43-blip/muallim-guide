@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — hands and faces appear intact and well-formed; the boy's and man's fingers are rendered normally without distortion.\n\n3) جالسٌ على طاولة خشبية صبيٌّ يرتدي قميصًا أزرق يرتب حجارة صغيرة بينما يقف رجل بالبدلة الرمادية منحنيًا نحوه باسم مبسوط في غرفة مضيئة بها نباتات.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795983958,
+  "id": "202611300425551c6242e9ca53497e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300425551c6242e9ca53497e",
+  "usage": {
+    "completion_tokens": 120,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1271
+  }
+}

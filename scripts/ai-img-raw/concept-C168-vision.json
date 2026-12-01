@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or characters — the paper contains only blank lines, and the picture frame is empty.\n\n2) No — the hands and fingers are intact (the left hand resting on the paper is slightly simplified, with somewhat merged fingers, but not broken or distorted), and the face is normal.\n\n3) يجلس شاب على مكتب في غرفة مشرقة ينظر بقلق إلى عنكبوت على شبكته عند النافذة، بينما توجد ورقة أمام يده على الطاولة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079976,
+  "id": "202612010706124f2dfc77707d45e5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010706124f2dfc77707d45e5",
+  "usage": {
+    "completion_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1266
+  }
+}

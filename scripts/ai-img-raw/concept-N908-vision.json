@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابات مرئية في الصورة.\n2) لا توجد أطراف أو وجوه مشوهة؛ الأيدي والأصابع والوجوه تبدو سليمة وطبيعية.\n3) يجلس رجلان متقابلان في غرفة مضيئة، أحدهما يشير إلى كتاب مفتوح على الطاولة بينما يضع الآخر يديه على ركبتيه، ووعاء نبات سرخس أخضر في المنتصف.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796072656,
+  "id": "202612010504135fb2cd09f71d4d7f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010504135fb2cd09f71d4d7f",
+  "usage": {
+    "completion_tokens": 117,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1268
+  }
+}

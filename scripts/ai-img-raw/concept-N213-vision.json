@@ -4,25 +4,25 @@
       "finish_reason": "stop",
       "index": 0,
       "message": {
-        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the papers contain only blank gray placeholder lines, not actual characters).\n\n2) **No** — hands and fingers appear intact and naturally drawn; both faces are normal with no distortion.\n\n3) **يصوّر الرسم شابًا يجلس إلى مكتب يكتب على ورقة بينما يقف معلمٌ بجانبه يشرح له بمؤشر متابعة وتوجيه.**",
+        "content": "1) No visible text or letters — only abstract gray lines resembling writing on paper.\n\n2) No distorted or broken body parts; hands, fingers, and faces all look normal.\n\n3) فتاة تجلس على مكتب تكتب على ورقة بينما يقف معلم بجوارها يشرح لها الورق في مشهد تعليمي.",
         "role": "assistant"
       }
     }
   ],
-  "created": 1795955042,
-  "id": "202611292023585d865956c2e646bd",
+  "created": 1795957244,
+  "id": "20261129210041230610be9f1044ba",
   "model": "glm-5.3-flash",
   "object": "chat.completion",
-  "request_id": "202611292023585d865956c2e646bd",
+  "request_id": "20261129210041230610be9f1044ba",
   "usage": {
-    "completion_tokens": 109,
+    "completion_tokens": 77,
     "completion_tokens_details": {
-      "reasoning_tokens": 108
+      "reasoning_tokens": 0
     },
     "prompt_tokens": 1151,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "total_tokens": 1260
+    "total_tokens": 1228
   }
 }

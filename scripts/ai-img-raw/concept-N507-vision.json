@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (the papers on the table are blank/just line marks, no actual writing).\n\n2) No — hands and fingers on both figures are intact and well-formed; both faces are clean and undistorted.\n\n3) يجلس شخصان متقابلان على طاولة خشبية، أحدهما يرتدي سترة رسمية والآخر قميصًا أبيض، ويتحدثان ودّيًا حول أصيص نصل أخضر موضوع في منتصف الطاولة مع أوراق أمام كل منهما في غرفة مضاءة بإضاءة هادئة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795983297,
+  "id": "20261130041452875f335a7b3849e1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130041452875f335a7b3849e1",
+  "usage": {
+    "completion_tokens": 148,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1299
+  }
+}

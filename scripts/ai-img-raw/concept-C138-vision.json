@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n2) No — all hands, fingers, and faces appear normal and well-formed.\n3) تعرض الرسمة امرأة تُعلّم ثلاثة أطفال صناعة الفخار على عجلة الدوّار داخل ورشة مضاءة بنور النافذة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074889,
+  "id": "202612010541269a39b5e0d8bc4bbc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010541269a39b5e0d8bc4bbc",
+  "usage": {
+    "completion_tokens": 82,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1233
+  }
+}

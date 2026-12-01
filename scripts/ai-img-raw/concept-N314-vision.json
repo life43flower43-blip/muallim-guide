@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text or letters; the paper on the table has only faint squiggly lines suggesting writing, not actual legible or garbled characters.\n\n2) No major distortions — faces look normal; the pointing hand is slightly soft/imprecise in finger definition but not broken or malformed.\n\n3) يجلس رجل شاب يوجّه إصبعه بغضب نحو فتى آخر عبر طاولة في غرفة مطلة على حرم جامعي أخضر، في مشهد يوحي بنصيحة أو مواجهة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795983876,
+  "id": "202611300424320d0379b71ae24332",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300424320d0379b71ae24332",
+  "usage": {
+    "completion_tokens": 124,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1275
+  }
+}

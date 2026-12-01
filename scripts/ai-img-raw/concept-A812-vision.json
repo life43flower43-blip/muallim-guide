@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — hands, fingers, and faces all appear intact and well-formed with no distortions.\n\n3) صبي يقوم بسقي نبتة بوعاء ماء أزرق قرب النافذة بينما يقف شاب مبتسم بجانبه ويراقبه.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985004,
+  "id": "20261130044319d06f421a7b554045",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130044319d06f421a7b554045",
+  "usage": {
+    "completion_tokens": 84,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1235
+  }
+}

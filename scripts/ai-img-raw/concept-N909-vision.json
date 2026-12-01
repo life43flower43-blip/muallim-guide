@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing anywhere in the image.\n2) No distorted or broken body parts; the hand and face are well-formed and consistent with the flat vector style.\n3) شاب مبتسم بقميص أبيض يقف بجانب مكاتب في فصل دراسي مضيء قرب نافذة كبيرة تظهر من خلالها الأشجار، مع نبتة في أصيص على حافة النافذة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795986331,
+  "id": "2026113005052890953a7ed91a46ee",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026113005052890953a7ed91a46ee",
+  "usage": {
+    "completion_tokens": 103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1254
+  }
+}

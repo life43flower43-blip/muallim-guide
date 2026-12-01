@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No** — all body parts (hands, fingers, faces) appear intact and well-formed; both characters have anatomically normal hands with clearly defined fingers.\n\n3) **الوصف بالعربية:** يجلس رجلان متقابلان على طاولة خشبية ويشيران بأصابعهما نحو بعضهما البعض بتعابير غاضبة، مع وجود نبتة في أصيص في منتصف الطاولة ونافذة تطل على سماء غائمة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074747,
+  "id": "2026120105390302a16a66e3054857",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120105390302a16a66e3054857",
+  "usage": {
+    "completion_tokens": 136,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1287
+  }
+}

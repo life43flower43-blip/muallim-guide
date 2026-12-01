@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — hands and fingers are drawn cleanly and consistently, and both faces look normal with no distortion.\n\n3) في فصل دراسي، ينحني المعلم فوق مكتب ليعرض نبتة في أصيص على تلميذ يجلس ويشير إليها بابتسامة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795982622,
+  "id": "20261130040339f293bc1e21864ac4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130040339f293bc1e21864ac4",
+  "usage": {
+    "completion_tokens": 86,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1237
+  }
+}

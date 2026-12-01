@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image (the papers on the table appear blank/white).\n\n2) No — all hands, fingers, and faces are intact and correctly drawn in a consistent flat vector style (the raised hand of the standing woman has clean, well-formed fingers).\n\n3) وصف المشهد بالعربية: امرأة واقفة ترفع يدها وتتحدث إلى مجموعة من الزملاء الجالسين حول طاولة اجتماعات ورقائقهم مفتوحة أمامهم، في أسلوب رسم متجهي مسطح بألوان دافئة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079778,
+  "id": "20261201070255e4d6b4e8c09d43d4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201070255e4d6b4e8c09d43d4",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1289
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، جميع أجزاء الجسم (اليدين والأصابع والوجوه) تبدو سليمة وغير مشوهة.\n\n3) رجل يرتدي بدلة يضع عملات معدنية في وعاء خشبي على طاولة بينما يجلس شاب أمام ويشاهد باهتمام في مشهد يبدو أنه درس عن الادخار أو المال.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985672,
+  "id": "2026113004542982a290ea590f4f9c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026113004542982a290ea590f4f9c",
+  "usage": {
+    "completion_tokens": 113,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1264
+  }
+}

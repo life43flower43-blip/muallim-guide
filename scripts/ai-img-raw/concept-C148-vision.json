@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image.\n\n2) **No** — the body parts are intact and normal; the hands have well-formed fingers (fingers are simplified due to flat style, but not distorted or broken), and the face is clean and symmetrical.\n\n3) رجل شاب يبتسم وهو يعتني بنبتة خضراء في أصيص موضوعة على حافة النافذة في غرفة بألوان وردية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079319,
+  "id": "202612010655150827e38813474c25",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010655150827e38813474c25",
+  "usage": {
+    "completion_tokens": 110,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1261
+  }
+}

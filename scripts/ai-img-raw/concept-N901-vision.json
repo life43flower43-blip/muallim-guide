@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing anywhere in the image (the papers on the desks contain only blank line markings).\n\n2) No distorted or broken body parts — hands, fingers, and faces all appear normal and well-formed (the pointing hand has clearly drawn fingers, and the writing hand is correct).\n\n3) وصف المشهد: يظهر معلم يرتدي بدلة داكنة ينحني ويشير بيده نحو نافذة الفصل الدراسي بينما يجلس طالب على مقعد يكتب على ورقة، في فصل مدرسي مضيء به نباتات ومقاعد خشبية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985914,
+  "id": "202611300458307b7653d735ee4bc4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300458307b7653d735ee4bc4",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1289
+  }
+}

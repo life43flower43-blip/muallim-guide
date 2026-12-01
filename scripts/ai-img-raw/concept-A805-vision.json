@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، لا توجد تشوهات في أجزاء الجسم؛ الأيدي والأصابع والوجوه تبدو سليمة ومناسبة للأسلوب المسطح.\n\n3) فتاة على كرسي متحرك تصنع وعاء فخارياً على دولاب الطين بينما يجلس شاب متقاطع الأرجل على الأرض بجانبها يلعب بمكعبات خشبية وحجارة في ورشة فنية بأسلوب رسم متسطح.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795984623,
+  "id": "202611300436597d8b5f6efb3049df",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300436597d8b5f6efb3049df",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1289
+  }
+}

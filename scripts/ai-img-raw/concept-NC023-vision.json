@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (book spines and the framed picture are blank/garbled-free).\n\n2) No — all hands, fingers, and faces appear normal and well-formed for the flat vector style.\n\n3) معلم ينحني بلطف فوق أربعة أطفال يجلسون على سجادة في غرفة صفية مشرقة يلعبون بمكعبات خشبية ملونة بينما تراقبهم ابتسامةً راضية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795957461,
+  "id": "202611292104178ef27a5547094403",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292104178ef27a5547094403",
+  "usage": {
+    "completion_tokens": 114,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1265
+  }
+}

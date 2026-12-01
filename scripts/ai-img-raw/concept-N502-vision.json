@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابات مرئية في الصورة.\n2) لا، جميع أجزاء الجسم (الوجوه، الأيدي، الأصابع) تبدو سليمة ومتناسقة دون تشوهات.\n3) يصوّر الرسم المسطح معلماً واقفاً يشرح بابتسامة أمام طلاب جالسين على مقاعد الدراسة يعتمدون على كتب مفتوحة داخل فصل دراسي بجوار بنفسجية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795980799,
+  "id": "20261130033315cc387d6c90584757",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130033315cc387d6c90584757",
+  "usage": {
+    "completion_tokens": 122,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1273
+  }
+}

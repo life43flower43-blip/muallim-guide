@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image. The papers on the desk contain only blank/gray horizontal line strokes suggesting text, but no actual legible or garbled characters.\n\n2) **No** — the body parts appear normal. Both hands are intact with correctly drawn fingers, and the face is well-formed with no distortions.\n\n3) **رجل ببدلة رسمية يجلس إلى مكتب خشبي ويمد يده نحو نبتة على حافة النافذة بينما تطفو شرارات لامعة فوق راحة يده.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795983997,
+  "id": "202611300426345d34a0bc3b34477b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300426345d34a0bc3b34477b",
+  "usage": {
+    "completion_tokens": 134,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1285
+  }
+}

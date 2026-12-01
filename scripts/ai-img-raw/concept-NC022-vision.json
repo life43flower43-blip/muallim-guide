@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or characters. The writing on the blackboard is represented only by abstract horizontal lines (placeholder-style), and the charts are simple line graphs.\n\n2) **No** — hands, fingers, and faces appear intact and undistorted. The teacher's pointing hand has correctly rendered fingers, and all students' faces and hands look normal.\n\n3) وصف المشهد: مدرس يقف أمام سبورة سوداء ويرسم بيانه بالرسوم البيانية بينما يجلس الطلاب على مقاعدهم ويكتبون في الفصل.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795958370,
+  "id": "202611292119266bfc2b9fd9dd4f86",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292119266bfc2b9fd9dd4f86",
+  "usage": {
+    "completion_tokens": 130,
+    "completion_tokens_details": {
+      "reasoning_tokens": 129
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1281
+  }
+}

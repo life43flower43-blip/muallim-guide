@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere (the chalkboard is blank).\n\n2) No — hands, fingers, and faces all appear normal and well-formed; the teacher's hand near the window is slightly simplified but not distorted or broken.\n\n3) في فصل دراسي مضيء يجلس طالب يرتدي بدلة زرقاء أمام مكتب وعلى المكتب حجر تنبت منه ورقة خضراء بينما يقف المعلم قرب النافذة في الخلف.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079064,
+  "id": "20261201065101374af321e3c747ee",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201065101374af321e3c747ee",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1262
+  }
+}

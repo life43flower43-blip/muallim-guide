@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing anywhere in the image (the clock shows only marks and hands, the blackboard is blank).\n\n2) No distorted or broken body parts; hands and faces are simple, consistent with flat vector style and look normal.\n\n3) وصف المشهد بالعربية: يوضّح الرسم المتجه المسطّح فصلًا دراسيًا يقف فيه مدرس أمام سبورة خضراء فارغة يشرح لخمسة طلاب جالسين على مقاعد كتابهم.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795983029,
+  "id": "20261130041025402fa69dd1024908",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130041025402fa69dd1024908",
+  "usage": {
+    "completion_tokens": 116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1267
+  }
+}

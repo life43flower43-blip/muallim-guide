@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (the paper on the desk shows only blank gray lines, no readable or garbled characters).\n\n2) No — hands, fingers, and faces all appear normal and well-formed; no distortions or broken body parts.\n\n3) في فصل دراسي، يجلس معلم بقميص أزرق وربطة عنق يحمل ورقة شجرة خضراء ويشرحها لتلميذ يجلس على أحد الطاولات.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079103,
+  "id": "20261201065139edc6a8b9be5d47b8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201065139edc6a8b9be5d47b8",
+  "usage": {
+    "completion_tokens": 114,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1265
+  }
+}

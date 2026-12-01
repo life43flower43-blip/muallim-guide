@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (only abstract geometric shapes resembling a floor plan on the whiteboard).\n\n2) **No** — all body parts (hands, fingers, faces) appear intact and properly drawn; the pointing hand is well-formed.\n\n3) رجل يرتدي بدلة رسمية يشير إلى مخطط هندسي على سبورة بيضاء أثناء عرض تقديمي أمام مجموعة من الزملاء في قاعة اجتماعات مكتبية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795980506,
+  "id": "20261130032822a9e7ce6e2d6f48c9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130032822a9e7ce6e2d6f48c9",
+  "usage": {
+    "completion_tokens": 112,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1263
+  }
+}

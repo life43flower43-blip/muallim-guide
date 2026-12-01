@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere. The papers on the desks contain only blank/garbled gray line strokes representing writing, but no actual readable characters.\n\n2) **No** — all body parts appear normal. Hands and fingers are simplified but well-formed, and all four faces are intact and undistorted.\n\n3) **يوضح المشهد معلماً ينحني لمساعدة طالب في كتابة ورقته داخل فصل دراسي، بينما تجلس طالبتان على الطاولة يكتبن بتركيز.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795958021,
+  "id": "20261129211335bfeeb067ea1341a1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129211335bfeeb067ea1341a1",
+  "usage": {
+    "completion_tokens": 128,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1279
+  }
+}

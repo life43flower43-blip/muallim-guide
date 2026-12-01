@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة — السبورة فارغة تماماً والورقة على المكتب بيضاء.\n\n2) لا، لا توجد أجزاء جسم مشوهة؛ الأيدي والأصابع والوجوه كلها سليمة ورسمة بشكل صحيح.\n\n3) **وصف المشهد بالعربية:** في فصل دراسي مضيء يرفع طالب يجلس على مكتبه يده بحماس، بينما يجثو معلمه على الأرض قرب السبورة الخضراء الفارغة ليلتقط شيئاً صغيراً.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074706,
+  "id": "20261201053823d4ccd70d28ef42c1",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201053823d4ccd70d28ef42c1",
+  "usage": {
+    "completion_tokens": 147,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1298
+  }
+}

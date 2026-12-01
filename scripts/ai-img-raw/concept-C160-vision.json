@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) No, there are no distorted or broken body parts; both figures have intact hands, fingers, and faces drawn in a consistent flat style.\n\n3) في غرفة صف مشمسة، يجلس رجل على الأرض يرتّب مكعبات ملونة بينما يقف رجل آخر ببدلة ويستند إلى النافذة ويتفاعل معه.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079025,
+  "id": "20261201065022f1d09007eafb43bc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201065022f1d09007eafb43bc",
+  "usage": {
+    "completion_tokens": 104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1255
+  }
+}

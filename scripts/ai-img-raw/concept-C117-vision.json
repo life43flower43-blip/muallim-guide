@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) **لا** — الأيدي والأصابع والوجوه تبدو سليمة وغير مشوهة (الأيدي مرسومة بأسلوب مسطح مبسط لكنها متماسكة).\n\n3) **وصف المشهد بالعربية:** مجموعة من ستة أشخاص يجلسون حول طاولة اجتماعات خلفهم لوح أبيض، بينما يقدم رجل ببدلة زارةً نبتة داخل أصيص لزميله في أجواء عمل ودودة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796072930,
+  "id": "20261201050846271bb9cd37254002",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201050846271bb9cd37254002",
+  "usage": {
+    "completion_tokens": 140,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1291
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (the chalkboard shows only faint abstract smudges).\n\n2) No — the man's hands, fingers, and face are drawn cleanly, and the robot arm's claw fingers are also well-formed; no distorted or broken body parts.\n\n3) رجل يجلس بجانب نافذة في فصل دراسي بينما ذراع روبوتية تتفاعل مع مكعبات ملونة على الطاولة أمامه.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795984841,
+  "id": "20261130044038974b1b9f67c041d7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130044038974b1b9f67c041d7",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1262
+  }
+}

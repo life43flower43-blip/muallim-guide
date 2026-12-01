@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1) النص:** لا، لا يوجد أي نص أو حروف أو كتابة مرئية في الصورة إطلاقًا.\n\n**2) تشوهات الجسم:** لا توجد تشوهات واضحة؛ الوجهان طبيعيان، لكن أصابع اليد الممدودة للرجل واليد المتدلية للفتى تبدو مبسطة بطريقة \"المصلى\" النمطية (ثلاثة أصابع) وهي مقصودة في الرسم المسطح، وليست عيوبًا.\n\n**3) الوصف بالعربية:** رجل يخرج من نافذة مفتوحة يشير بإصبعه نحو فتى حافي القدم يقف داخل دائرة مرسومة على الأرض في مشهد يبدو أنه أ hưởng أو تعليمي.",
+        "reasoning_content": "Boy has extra finger? Looks like 3 fingers visible—hard. Answer honestly.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079145,
+  "id": "202612010652209d8ad56ce93c47c0",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010652209d8ad56ce93c47c0",
+  "usage": {
+    "completion_tokens": 201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 18
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1352
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No major distortions** — the faces look normal and clean. The hands and fingers are mostly well-formed, though the hands touching the wood in the center are slightly crowded/overlapping (the man's and boy's hands blend together a bit around the marking area), but no broken or malformed fingers are clearly visible.\n\n3) **وصف المشهد بالعربية:** يوضّح الرسم المُسطّح رجلاً وشاباً يجلسان معاً على طاولة خشبية، ينظران بتركيز إلى لوح خشبي طويل أمامهما وكأنهما يقومان بقياسه أو تعليمه للنشر في ورشة نجارة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985180,
+  "id": "2026113004461684829d635b3d49a4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026113004461684829d635b3d49a4",
+  "usage": {
+    "completion_tokens": 177,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1328
+  }
+}

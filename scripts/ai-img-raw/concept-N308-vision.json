@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text or letters — the whiteboard and papers contain only abstract colored bars/shapes with no readable writing.\n\n2) No distorted or broken body parts — hands, fingers, and faces are all clean and well-formed (the pointing hand has visible simplified fingers but nothing broken).\n\n3) يوضح ثلاثة رجال عرضاً في فصل دراسي، حيث يشير أحدهم بعصا التدريس إلى مخطط على السبورة بينما يحمل آخر حافظة ورق.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795958613,
+  "id": "20261129212329c5d405ac0dc448ac",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129212329c5d405ac0dc448ac",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1262
+  }
+}

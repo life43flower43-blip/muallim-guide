@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة (السبورة ولوحة الإطار فارغتان).\n\n2) لا، لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه تبدو سليمة ومتسقة.\n\n3) يقوم شخصان يرتديان القمصان وروابط العنق ببناء برج من الكتل الخشبية فوق طاولة في فصل دراسي.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074308,
+  "id": "20261201053145a0e5a365499d4ebe",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201053145a0e5a365499d4ebe",
+  "usage": {
+    "completion_tokens": 114,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1265
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n2) لا، لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه تبدو سليمة.\n3) في فصل دراسي مضيء، يميل شاب لكي يقدم أصيص نبات لفتاة تجلس راكعة على الأرض بين المقاصف المدرسية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796073868,
+  "id": "202612010524252edb7e41fa044336",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010524252edb7e41fa044336",
+  "usage": {
+    "completion_tokens": 103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1254
+  }
+}

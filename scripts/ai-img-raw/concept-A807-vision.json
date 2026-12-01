@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة (الإطار على الجدار فارغ).\n\n2) لا توجد تشوهات واضحة؛ الأيادي والوجوه تبدو سليمة، على أن أصابع يد الرجل المُشيرة بسيطة ومبسّطة بأسلوب الفلات فيكتور دون أخطاء فادحة.\n\n3) رجل يُشير إلى نبتة مزروعة في أصيص فوق طاولة خشبية بينما تجلس بجانبه امرأة تبدو حزينة في غرفة منزلية.",
+        "reasoning_content": "Fingers: man's pointing hand has a slightly odd hand but fine. Woman's arm hidden. No text.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795984666,
+  "id": "20261130043740e36b96f8ce984778",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130043740e36b96f8ce984778",
+  "usage": {
+    "completion_tokens": 161,
+    "completion_tokens_details": {
+      "reasoning_tokens": 23
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1312
+  }
+}

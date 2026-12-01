@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text — the notebook contains only abstract squiggly lines representing writing, not actual letters or characters.\n\n2) No — hands, fingers, and faces all appear well-formed and anatomically correct (the boy's writing hand and the man's pointing hand are both intact).\n\n3) يحاول فتى يكتب في دفتر على مكتب خشبي بينما يقف معلمه بجانبه يشير إلى الدفتر ليشرح له الدرس.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795980483,
+  "id": "2026113003280095123a107f0048f6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026113003280095123a107f0048f6",
+  "usage": {
+    "completion_tokens": 102,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1253
+  }
+}

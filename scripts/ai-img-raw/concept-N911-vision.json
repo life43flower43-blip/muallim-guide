@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف واضحة في الصورة (الورقة تحمل خطوطًا افتراضية فقط تمثل كتابة).\n\n2) لا توجد أجزاء جسدية مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه تبدو سليمة ومناسبة للأسلوب.\n\n3) يشرح معلم طالبًا جالسًا يكتب على ورقة داخل فصل دراسي بأسلوب الرسم المسطح.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796072790,
+  "id": "202612010506271f70d1623e684d93",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010506271f70d1623e684d93",
+  "usage": {
+    "completion_tokens": 116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 115
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1267
+  }
+}

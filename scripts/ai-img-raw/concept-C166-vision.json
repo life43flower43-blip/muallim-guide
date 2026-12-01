@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the book pages appear blank).\n\n2) **No** — all visible hands, fingers, and faces appear normal and undistorted (some faces in the background are softly blurred, but not broken).\n\n3) **الوصف بالعربية:** طالب شاب يقف في فصل دراسي مضيء يضع يده على كتاب مفتوح فوق مكتب بينما يجلس زملاؤه خلفهم يدرسون بجانب نافذة تطل على نباتات خضراء.",
+        "reasoning_content": "Not flat vector actually, but answer strictly.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796079857,
+  "id": "20261201070413dc403906e07e4c5e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201070413dc403906e07e4c5e",
+  "usage": {
+    "completion_tokens": 141,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1292
+  }
+}

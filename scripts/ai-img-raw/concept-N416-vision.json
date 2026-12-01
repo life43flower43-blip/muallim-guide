@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere. The book only contains blank squiggly placeholder lines representing writing.\n\n2) **No** — all body parts look normal; hands and fingers are stylized and simplified (typical flat vector style) but not distorted or broken, and faces are clean.\n\n3) **وصف المشهد:** يعلّم أبٌ ابنه الصغير في المنزل، حيث يجلس الطفل يكتب بالقلم في دفتر مفتوح فوق الطاولة بينما يوجّهه والده بإصبعه بابتسامة.",
+        "reasoning_content": "Book has scribble lines, not text. Hands slightly simplified but not broken.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795957601,
+  "id": "202611292106370a23b31525614e91",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292106370a23b31525614e91",
+  "usage": {
+    "completion_tokens": 149,
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1300
+  }
+}

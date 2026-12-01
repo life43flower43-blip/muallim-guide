@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة في الصورة.\n\n2) **لا** — لا توجد تشوهات في أجزاء الجسم؛ اليدان والوجهان مرسومتان بشكل سليم ومتسق (الأصابع مبسطة بأسلوب الفلات فيكتور لكنها ليست مشوهة أو مكسورة).\n\n3) **الوصف**: يجلس رجلان على كرسيين متقابلين ويتبادلمان الإمساك بوعاء زهري يحتوي على نبتة خضراء بينهما في مشهد ودود بأسلوب الرسم المسطح.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795982193,
+  "id": "20261130035629268ac5bcda40469a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130035629268ac5bcda40469a",
+  "usage": {
+    "completion_tokens": 147,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1298
+  }
+}

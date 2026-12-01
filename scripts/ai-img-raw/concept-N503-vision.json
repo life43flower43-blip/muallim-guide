@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing — the whiteboard contains only abstract line shapes/diagrams with no readable characters.\n\n2) No distorted or broken body parts — hands, fingers, and faces all appear correctly drawn (the teacher's pointing hand has all five fingers, and the students' writing hands look normal).\n\n3) مشهد تعليمي بأسلوب مسطح يُظهر معلقاً بنظارة وربطة عنق يشير نحو الكتب على طاولة بينما يجلس أربعة طلاب متبسمين حوله في فصل دراسي.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795980886,
+  "id": "202611300334434777896574c64d54",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300334434777896574c64d54",
+  "usage": {
+    "completion_tokens": 127,
+    "completion_tokens_details": {
+      "reasoning_tokens": 126
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1278
+  }
+}

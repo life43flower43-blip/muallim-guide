@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (the paper on the desk appears blank).\n\n2) No — the hands and face appear intact and well-drawn, with no distorted or broken body parts (fingers are slightly simplified, consistent with the flat vector style, but not distorted).\n\n3) رجل يقف في فصل دراسي مضيء بجانب نافذة وينظر إلى مرطبان زجاجي مملوء بالماء موضوع على طاولة خشبية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796072710,
+  "id": "20261201050507101004c5949f4e48",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201050507101004c5949f4e48",
+  "usage": {
+    "completion_tokens": 116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1267
+  }
+}

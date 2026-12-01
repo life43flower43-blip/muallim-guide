@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image (the notebook pages are blank).\n\n2) No — hands and face are well-formed and undistorted; all fingers are intact and the face is clean.\n\n3) شاب يرتدي قميصًا أزرق ينحني فوق مقعد في فصل دراسي ليمس أصيص نبات عصاري بجانب دفتر ملاحظات، مع نوافذ مضاءة بالشمس ومكاتب خشبية في الخلفية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796077882,
+  "id": "20261201063118f56a21b530894fb7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201063118f56a21b530894fb7",
+  "usage": {
+    "completion_tokens": 122,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1273
+  }
+}

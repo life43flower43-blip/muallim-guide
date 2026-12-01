@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text — the paper on the desk appears blank.\n2) No distorted body parts; hands, fingers, and faces all look natural.\n3) لمعلم يجلس مع طالب صغير وشاب آخر حول مكتب في فصل دراسي، يبدو أنهما يقدمان له الدعم والتوجيه.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795958077,
+  "id": "202611292114340ae95a96dc3e49cc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292114340ae95a96dc3e49cc",
+  "usage": {
+    "completion_tokens": 72,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1223
+  }
+}

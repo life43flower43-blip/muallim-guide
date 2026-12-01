@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n2) لا، جميع أجزاء الجسم سليمة وواضحة دون تشوهات.\n3) معلمة ببدلة رسمية تشير إلى نباتزرة على حافة النافذة بينما يجلس الطلاب على مقاعدهم في فصل دراسي وردي اللون.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985871,
+  "id": "202611300457390e3e6810d9344e29",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300457390e3e6810d9344e29",
+  "usage": {
+    "completion_tokens": 91,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1242
+  }
+}

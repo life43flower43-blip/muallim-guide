@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No visible text, letters, or writing anywhere.\n\n2) No distorted or broken body parts; faces and hands appear normal, though the group has somewhat generic, uniform facial features typical of flat vector art.\n\n3) ستة أشخاص يجلسون حول طاولة في فصل دراسي أمام سبورة خضراء، ويضعون أيديهم معًا على الطاولة بروح التعاون والعمل الجماعي.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074074,
+  "id": "202612010527519704e12fa3d54b70",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010527519704e12fa3d54b70",
+  "usage": {
+    "completion_tokens": 94,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1245
+  }
+}

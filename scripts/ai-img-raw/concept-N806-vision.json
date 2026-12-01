@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No** — all body parts (hands, fingers, faces) appear intact and well-formed; the simplified flat vector style renders them cleanly without distortion.\n\n3) **الوصف:** مجموعة من الناس يجلسون على الأرض في ورشة فخار مشرقة، يشكلون بطمأنينة الجرار الفخارية على عجلات الفخار بينما ترشدهم معلمة واقفة بابتسامة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985236,
+  "id": "20261130044713e1c59c136fa640e6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130044713e1c59c136fa640e6",
+  "usage": {
+    "completion_tokens": 120,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1271
+  }
+}

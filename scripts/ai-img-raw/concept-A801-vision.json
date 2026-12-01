@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) **لا** — لا توجد أجزاء جسد مشوهة أو مكسورة؛ الأيدي والأصابع والوجوه كلها سليمة ومرسومة بشكل متناسق.\n\n3) رجل واقف يقدم عرضاً أو شرحاً لأربعة زملاء يجلسون حول طاولة بيضاوية بأجهزة حاسوب محمولة وأكواب قهوة في قاعة اجتماعات مشرقة تظهر منها نوافذ ونباتات.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795984395,
+  "id": "202611300433120fe200bb9b1b4f17",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300433120fe200bb9b1b4f17",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1289
+  }
+}

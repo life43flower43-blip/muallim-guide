@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, or writing anywhere in the image.\n\n2) No — the hands, fingers, and face are all rendered cleanly and naturally without distortion (the woman's visible hand resting on the windowsill has well-formed fingers, and her face is smooth and symmetrical).\n\n3) امرأة ذات شعر داكن ترتدي قميصًا أبيض تقف بجانب نافذة مضيئة وتمدّ يدها نحو حافة النافذة التي توضع عليها نباتات خضراء في أصص فخارية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796078018,
+  "id": "20261201063335f5903bf1165f46e6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201063335f5903bf1165f46e6",
+  "usage": {
+    "completion_tokens": 133,
+    "completion_tokens_details": {
+      "reasoning_tokens": 132
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1284
+  }
+}

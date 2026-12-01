@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) No, there are no distorted or broken body parts; hands, fingers, and faces all appear normal.\n\n3) ولد يمارس تمرين البلانك فوق سجادة وهو يزحف تحت قوس خشبي بينما يجلس صديقه بجانبه يشاهده، مع مكعب خشبي وخلفية جدار خرساني.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796073922,
+  "id": "20261201052518941f2ba9b17941db",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201052518941f2ba9b17941db",
+  "usage": {
+    "completion_tokens": 102,
+    "completion_tokens_details": {
+      "reasoning_tokens": 101
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1253
+  }
+}

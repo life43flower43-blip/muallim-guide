@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، الأجزاء المرسومة تبدو سليمة؛ الأيدي والأصابع والوجوه واضحة وغير مشوهة (على الرغم من أن بعض الأصابع مبسطة بأسلوب الفلات فيكتور، فهي طبيعية المظهر).\n\n3) رجل يصبّ الماء من إبريق على نبتة صغيرة في أصيص فوق كرسي خشبي بينما ينظر رجل آخر يرتدي بدلة إلى النبتة عن قرب من خلال عدسة مكبّرة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074211,
+  "id": "2026120105300710023552cd5a45e2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120105300710023552cd5a45e2",
+  "usage": {
+    "completion_tokens": 147,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1298
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة مرئية في الصورة.\n\n2) لا توجد أطراف مشوهة؛ اليدان والوجوه سليمة وواضحة (يد الولد الجالس على خده مرسومة بشكل صحيح).\n\n3) في فصل دراسي مضيء بنافذة تطل على شجرة، يقف معلم أو زميل ببدلة خلف طالب جالس يبدو حزينًا ويستند على يده.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796080013,
+  "id": "202612010706509900e666f5d340e8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010706509900e666f5d340e8",
+  "usage": {
+    "completion_tokens": 119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1270
+  }
+}

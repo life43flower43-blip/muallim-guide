@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة؛ الكتاب على المكتب فارغ تمامًا.\n\n2) **No** — لا توجد تشوهات؛ اليد المرفوعة بإصبع واحد واضح، واليد الأخرى على الكتاب تبدو طبيعية، والوجه سليم.\n\n3) **الوصف:** ولد يجلس في فصل دراسي ويشير بابتسامة إلى كرة أرضية كبيرة متوهجة تطفو أمامه بينما تكمن أمامه كتاب مفتوح على المكتب.",
+        "reasoning_content": "Book appears blank, no text. Hands fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796077842,
+  "id": "2026120106303883525ec3dec64224",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120106303883525ec3dec64224",
+  "usage": {
+    "completion_tokens": 143,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1294
+  }
+}

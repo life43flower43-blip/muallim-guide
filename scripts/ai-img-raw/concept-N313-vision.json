@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image.\n\n2) No distorted or broken body parts — hands, fingers, and faces are all well-formed and consistent with the flat vector style.\n\n3) رجل يرقد على ركبته ممتداً يده نحو صبي صغير يقف أمامه في غرفة مضيئة تشرق منها أشعة الشمس عبر النافذة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795982685,
+  "id": "20261130040439ba7b7e96b08742ae",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130040439ba7b7e96b08742ae",
+  "usage": {
+    "completion_tokens": 96,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1247
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No** — the man's hands, fingers, and face are all well-formed and undistorted; the robotic hand also looks intact.\n\n3) **رجل يقف على ركبته في فصل دراسي ويتعاون مع ذراع روبوتية لجمع حبال متشابكة من الأرض بجانب تروس وسبورة بيضاء.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796073658,
+  "id": "2026120105205444a1d671cd7b43f6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120105205444a1d671cd7b43f6",
+  "usage": {
+    "completion_tokens": 109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1260
+  }
+}

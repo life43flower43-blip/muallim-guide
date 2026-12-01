@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image.\n2) No, there are no distorted or broken body parts — the hands, fingers, and face all look normal and well-formed.\n3) يجلس شاب حزين في فصل دراسي وردي وهو يحتضن زهرة برسيم ( الهندباء ) بيضاء بنظرة تفكير وقلق.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796077971,
+  "id": "20261201063249bb1562e52d364e1f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201063249bb1562e52d364e1f",
+  "usage": {
+    "completion_tokens": 94,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1245
+  }
+}

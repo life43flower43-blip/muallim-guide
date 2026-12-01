@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image (the book pages and board appear blank or with only vague shapes).\n\n2) No, all body parts (hands, fingers, faces) appear correct and well-formed, with no distortions.\n\n3) وصف المشهد: مدرس يقف بين طلاب يجلسون على مقاعد الدراسة في فصل دراسي، يكتبون في دفاترهم بينما يشرح لهم بجوار سبورة خضراء.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795981444,
+  "id": "202611300344006f9f49b750794b98",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300344006f9f49b750794b98",
+  "usage": {
+    "completion_tokens": 112,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1263
+  }
+}

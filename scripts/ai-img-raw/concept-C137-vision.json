@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) **No obvious distortions** — faces look normal. However, some hands are slightly suspect: the woman in the yellow shirt has fingers that appear somewhat merged/unclear, and the pointing hand of the man in the red shirt looks slightly awkward in finger definition. No broken limbs or distorted faces.\n\n3) **الوصف بالعربية:** مجموعة من الطلاب ومعلمهم يجتمعون حول حوض زجاجي مملوء بالنباتات الخضراء والتراب في فصل دراسي، يراقبون نمو النباتات باهتمام.\n\n*(ملاحظة: الصورة ليست رسمًا متجهيًا مسطحًا كما ذُكر، بل صورة واقعية — يبدو أنها مولّدة بالذكاء الاصطناعي.)*",
+        "reasoning_content": "Note: it's not flat vector, it's photorealistic AI image. Answer strictly.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796074791,
+  "id": "2026120105394468104f977deb4297",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120105394468104f977deb4297",
+  "usage": {
+    "completion_tokens": 221,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1372
+  }
+}

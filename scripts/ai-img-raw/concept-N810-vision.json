@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, or writing anywhere in the image.\n\n2) No obviously broken body parts; faces are clean, and hands are mostly well-formed, though the right man's hand touching the bridge model looks slightly awkward (fingertip merging oddly with the model), and the left man's hand is simplified with a vaguely defined pointing finger — minor, not severe distortion.\n\n3) شخصان يجلسان على طاولة خشبية يناقشان ويفحصان مجسماً لجسر معلق مصنوع من مادة فضية اللون في رسم توضيحي متجهي مسطح.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985821,
+  "id": "20261130045656712582cebfbd43e5",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130045656712582cebfbd43e5",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1289
+  }
+}

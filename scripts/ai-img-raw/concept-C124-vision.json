@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere (the flask/beaker markings are just abstract tick lines).\n\n2) **No** — hands and fingers are well-formed and proportionate on both characters; faces are clean and undistorted.\n\n3) **وصف المشهد بالعربية:** يوضح الرسم المسطح عالمًا بمعطف أبيض يضع ميزان حرارة داخل دورق ماء، بجانب عالم آخر ينظر عبر عدسة مكبرة إلى كوب فيه مكعبات ثلج، فوق طاولة خشبية بخلفية وردية.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796073787,
+  "id": "202612010523034793927ef23846b2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010523034793927ef23846b2",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1289
+  }
+}

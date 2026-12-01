@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف مكتوبة؛ فقط خطوط رمادية مجردة تمثل أسطراً على الكتاب والورق.\n\n2) **لا** — جميع أجزاء الجسم (اليدوان، الأصابع، الوجوه) تبدو سليمة ومتسقة.\n\n3) **وصف المشهد بالعربية:** فتاة تجلس على طاولة تقرأ كتاباً مفتوحاً بينما فتاة أخرى تقف بجانبها تمتد يديها نحو نبتة متسلقة متدلية، في غرفة مشرقة بنوافذ كبيرة ونباتات على حافة النافذة.",
+        "reasoning_content": "Lines on book/pages are not text per se.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795984958,
+  "id": "20261130044233e2697513930a4b73",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130044233e2697513930a4b73",
+  "usage": {
+    "completion_tokens": 169,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1320
+  }
+}

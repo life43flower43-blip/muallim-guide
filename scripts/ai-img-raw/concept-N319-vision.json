@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — there is no visible text, letters, characters, or writing anywhere in the image.\n\n2) No — all body parts (hands, fingers, faces) appear normal and well-formed, with no distortions or breaks.\n\n3) تقف مجموعة من الطلاب مع معلمين أمام مبنى المدرسة في يوم مشمس.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795958484,
+  "id": "202611292121218c9e80e993e842e2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292121218c9e80e993e842e2",
+  "usage": {
+    "completion_tokens": 75,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1226
+  }
+}

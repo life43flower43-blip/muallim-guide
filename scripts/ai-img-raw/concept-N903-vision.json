@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، الأجزاء الجسدية تبدو سليمة؛ الأيدي والأصابع والوجوه مرسومة بشكل طبيعي دون تشوه أو تشقق.\n\n3) رجل واقف يشرح لفريق من أربعة زملاء يجلسون حول طاولة مستديرة ويستمعون إليه باهتمام في قاعة اجتماعات مضيئة بنوافذ كبيرة ونباتات مزخرفة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796072537,
+  "id": "20261201050213c65a35a1427b4156",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201050213c65a35a1427b4156",
+  "usage": {
+    "completion_tokens": 124,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1275
+  }
+}

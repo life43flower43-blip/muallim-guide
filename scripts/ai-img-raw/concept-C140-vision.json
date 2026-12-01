@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة (الأوراق على الطاولة فارغة دون كتابة مقروءة أو مشوّهة).\n\n2) لا توجد تشوهات واضحة؛ الأيدي والأصابع والوجوه مرسومة بشكل سليم نسبيًا، مع ملاحظة أن يد الرجل الواقف مغموطة داخل جيبه فلا تظهر أصابعها.\n\n3) رجل يجلس إلى مكتب يرفع يده في إشارة رفض أو توقف بينما يميل رجل آخر يقف أمام المكتب ويدا في جيبه وهو ينظر إلى نبتة في أصيص موضوعة على الطاولة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796077798,
+  "id": "2026120106295411bf282e5bf14e02",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026120106295411bf282e5bf14e02",
+  "usage": {
+    "completion_tokens": 165,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1316
+  }
+}

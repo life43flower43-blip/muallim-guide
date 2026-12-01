@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابات ظاهرة في الصورة.\n\n2) لا، لا توجد أي تشوهات في أجزاء الجسم؛ الأيدي والأصابع والوجوه تبدو سليمة ومتسقة مع الأسلوب الفلات.\n\n3) يظهر رجل يحمل طفلاً في ذراعه بينما طفل آخر يصل إلى الكتب على رفّ منخفض، في مكتبة منزلية دافئة مليئة برفوف الكتب الملونة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795957735,
+  "id": "20261129210850fce9c6c4e9f7403a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261129210850fce9c6c4e9f7403a",
+  "usage": {
+    "completion_tokens": 122,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1273
+  }
+}

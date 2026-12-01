@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No — لا يوجد أي نص أو حروف أو كتابة مرئية في الصورة.\n\n2) No — الأيدي والأصابع والوجوه تبدو سليمة وغير مشوهة، والأيدي التي تمسك الأقلام والورق مرسومة بشكل صحيح.\n\n3) مجموعة من سبعة أشخاص يجلسون في دائرة على الكراسي ويكتبون على الأوراق بينما يشرح لهم رجل بالقميص الأبيض وربطة العنق في منتصفهم، فيما يبدو أنه جلسة تدريب أو اجتماع جماعي.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795957934,
+  "id": "202611292112096efe1efdb2ab4a82",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611292112096efe1efdb2ab4a82",
+  "usage": {
+    "completion_tokens": 139,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1290
+  }
+}

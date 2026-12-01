@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **لا** — لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة (السبورة فارغة).\n\n2) **لا** — لا توجد أجزاء جسم مشوهة أو مكسورة؛ الأيدي والأوجه تبدو سليمة.\n\n3) في فصل دراسي مضاء بنور الشمس يجلس طالب على كرسي بينما يسقي طالب آخر نبتة في أصيص موضوعة على حافة النافذة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795985576,
+  "id": "20261130045253383c6de1cec741a9",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261130045253383c6de1cec741a9",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 110
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1262
+  }
+}

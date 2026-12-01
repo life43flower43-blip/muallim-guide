@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، الأجزاء الظاهرة من الجسم (الوجه واليد) تبدو سليمة وغير مشوهة.\n\n3) فتى يقف في فصل دراسي بجانب النافذة وينظر إلى عنكبوت متسلق على الزجاج بينما تظهر خلفه سبورة ومقاعد المدرسة.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796078115,
+  "id": "20261201063512092987fbd1a04bb2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201063512092987fbd1a04bb2",
+  "usage": {
+    "completion_tokens": 105,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1256
+  }
+}

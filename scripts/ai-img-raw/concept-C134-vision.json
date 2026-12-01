@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image (the books and picture frames show no readable or garbled text).\n\n2) **No** — all body parts appear intact and anatomically correct; both characters have well-formed hands, fingers, and faces (the kneeling woman's raised hand has five clear fingers, and the man's hands are properly rendered).\n\n3) **جاثية امرأة سعيدة على أرض غرفة معيشة مضيئة بينما يقف شاب بجانبها ويشير بيدك إلى نافذة تظهر عليها شبكة عنكبوت مع نباتات ولوحات وأريكة في الخلفية.**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796077718,
+  "id": "202612010628338c00c735ff544750",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010628338c00c735ff544750",
+  "usage": {
+    "completion_tokens": 154,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1305
+  }
+}

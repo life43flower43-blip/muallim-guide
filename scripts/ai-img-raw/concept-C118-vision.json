@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No, there is no visible text, letters, characters, or writing anywhere in the image — the documents/notebooks show only blank lines or abstract marks.\n\n2) No, there are no distorted or broken body parts; all hands, fingers, and faces appear normal and well-formed.\n\n3) يصوّر الرسم متجهي المسطح رجل أعمال واقفًا يلقي عرضًا أمام مجموعة من الزملاء الجالسين حول طاولة مستديرة ويدوّنون الملاحظات في قاعة اجتماعات مضيئة بنوافذ كبيرة ونباتات.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796073019,
+  "id": "202612010510154c84dcac2c664a08",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612010510154c84dcac2c664a08",
+  "usage": {
+    "completion_tokens": 135,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1286
+  }
+}

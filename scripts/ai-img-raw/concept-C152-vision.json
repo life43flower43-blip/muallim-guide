@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **No** — there is no visible text, letters, or writing anywhere in the image.\n\n2) **No** — hands, fingers, and faces all appear normal and well-formed; no distortions or broken body parts.\n\n3) **الوصف:** فتاة حزين يجلس على مكتب في فصل دراسي أمام وعاء طعام، بينما تقف معلمة وأضعفت يدها على كتفه لتواسيها.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796078420,
+  "id": "20261201064017bcff163119e843ab",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261201064017bcff163119e843ab",
+  "usage": {
+    "completion_tokens": 101,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1252
+  }
+}

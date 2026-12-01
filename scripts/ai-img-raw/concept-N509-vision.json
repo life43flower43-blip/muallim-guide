@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) لا، لا يوجد أي نص أو حروف أو كتابة ظاهرة في الصورة.\n\n2) لا، جميع أجزاء الجسم تبدو سليمة ومتسقة، والأيدي والأوجه مرسومة بشكل طبيعي.\n\n3) وصف المشهد بالعربية: رجل يقف وأمامه قائد اجتماع في قاعة مضيئة، بينما ستة موظفين يجلسون حول طاولة دائرية بيضاء مع حاسوب محمول وفناجين قهوة ونباتات، بأسلوب رسم متجهي مسطح.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795983414,
+  "id": "202611300416504497374278524e1f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202611300416504497374278524e1f",
+  "usage": {
+    "completion_tokens": 133,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1284
+  }
+}
