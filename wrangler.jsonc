@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // الموقع ملفات ثابتة من out/، والخادم يجيب /api فقط ويشغّل المهام المجدولة
+  "name": "tarbawye",
+  "main": "worker/api.ts",
+  "account_id": "4cc03db9757dfa71bda1a3db7f57f7b8",
+  "minify": true,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/connect"]
+  },
+  "alias": {
+    "next/server": "./worker/shims/next-server.ts",
+    "next/headers": "./worker/shims/next-headers.ts",
+    "@/lib/db": "./worker/shims/db.ts",
+    "nodemailer": "./worker/shims/nodemailer.ts"
+  },
+  "triggers": {
+    "crons": ["30 5 * * *", "30 9 * * *", "30 13 * * *", "30 17 * * *", "17 7 * * 5", "0 6 * * *", "0 11 * * *", "0 16 * * *"]
+  },
+  "observability": { "enabled": true }
+}

@@ -110,8 +110,9 @@ function parse(slug: string, raw: string): Article {
 let cache: Article[] | null = null;
 
 /** كل ملفات المقالات، ومنها المجدولة التي لم يحن موعدها */
-function everyArticle(): Article[] {
-  cache ??= readdirSync(DIR)
+export function everyArticle(): Article[] {
+  // في خادم كلاودفلير تُحمَّل بيانات المقالات (بلا نصوصها) مسبقًا في __articles
+  cache ??= (globalThis as { __articles?: Article[] }).__articles ?? readdirSync(DIR)
     .filter((f) => f.endsWith(".md"))
     .map((f) => parse(f.replace(/\.md$/, ""), readFileSync(path.join(DIR, f), "utf8")))
     .sort((a, b) => b.date.localeCompare(a.date));

@@ -102,7 +102,7 @@ function Report({ questions, answers }: { questions: SiteQ[]; answers: boolean[]
 /** مشاركة النتيجة: نص قصير برابط النموذج، عبر المشاركة في الجوال أو واتساب */
 function ShareResult({ pct, right, total }: { pct: number; right: number; total: number }) {
   const text = `حصلت على ${ad(pct)}٪ (${ad(right)} من ${ad(total)}) في نموذج اختبار الرخصة المهنية على موقع تربوي. جرّب نفسك:`;
-  const url = "https://muallim-guide.vercel.app/practice-test";
+  const url = "https://tarbawye.com/practice-test";
   const share = async () => {
     if (navigator.share) {
       try { await navigator.share({ text, url }); return; } catch { return; }

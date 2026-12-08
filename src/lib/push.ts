@@ -35,13 +35,17 @@ export type PushPayload = { title: string; body: string; url?: string; tag?: str
 export async function sendPush(sub: { endpoint: string; p256dh: string; auth: string }, payload: PushPayload): Promise<'ok' | 'gone' | 'error'> {
   setup()
   try {
-    await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: 6 * 3600, urgency: 'high' }) // أولوية عالية في FCM: يصل فورًا ويوقظ الجوال
-    return 'ok'
+    // التشفير من web-push، والإرسال بـ fetch فيعمل في Node وفي خادم كلاودفلير
+    const req = webpush.generateRequestDetails({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: 6 * 3600, urgency: 'high' }) // أولوية عالية في FCM: يصل فورًا ويوقظ الجوال
+    const headers = Object.fromEntries(Object.entries(req.headers).map(([k, v]) => [k, String(v)]))
+    delete headers['Content-Length']
+    const res = await fetch(req.endpoint, { method: req.method, headers, body: req.body as unknown as BodyInit })
+    if (res.ok) return 'ok'
+    lastPushError = `${res.status} ${new URL(sub.endpoint).host} ${(await res.text().catch(() => '')).slice(0, 300)}`
+    return res.status === 404 || res.status === 410 ? 'gone' : 'error'
   } catch (e) {
-    const code = (e as { statusCode?: number }).statusCode
-    const body = String((e as { body?: unknown }).body ?? (e as Error).message ?? '').slice(0, 300)
-    lastPushError = `${code ?? '-'} ${new URL(sub.endpoint).host} ${body}`
-    return code === 404 || code === 410 ? 'gone' : 'error'
+    lastPushError = `- ${new URL(sub.endpoint).host} ${String((e as Error).message ?? e).slice(0, 300)}`
+    return 'error'
   }
 }
 

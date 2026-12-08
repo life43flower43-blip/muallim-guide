@@ -274,7 +274,7 @@ export default function ProfileView({ onGoTab }: { onGoTab: (t: Tab) => void }) 
           </MenuGroup>
           <MenuGroup title="تابعنا">
             {/* رابط الموقع من التطبيق، بوسوم UTM يعرف بها Google Analytics أن الزيارة جاءت من التطبيق */}
-            <MenuRow icon={Globe} color="#14857B" title="موقع تربوي" sub="مقالات ومفاهيم وأدوات للمعلم" href="https://muallim-guide.vercel.app/?utm_source=turbawy_app&utm_medium=app&utm_campaign=app_to_site" onClick={() => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "open_site_from_app")} />
+            <MenuRow icon={Globe} color="#14857B" title="موقع تربوي" sub="مقالات ومفاهيم وأدوات للمعلم" href="https://tarbawye.com/?utm_source=turbawy_app&utm_medium=app&utm_campaign=app_to_site" onClick={() => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "open_site_from_app")} />
             <MenuRow icon={Send} color="#0EA5E9" title="قناة تيليجرام" sub="معلومة وأسئلة يومية" href="https://t.me/MuallimExam" />
             <MenuRow icon={Users} color="#1D4ED8" title="صفحة فيسبوك" sub="جديد تربوي" href="https://www.facebook.com/share/1CHdqGvYz5/" />
             {process.env.NEXT_PUBLIC_LINKEDIN_URL && <MenuRow icon={Users} color="#0A66C2" title="لينكدإن" sub="تابعنا مهنيًا" href={process.env.NEXT_PUBLIC_LINKEDIN_URL} />}

@@ -26,7 +26,7 @@ import { withConceptLinks, conceptIdsInText } from "@/lib/concept-links";
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
 export const revalidate = 3600;
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 export function generateStaticParams() {
   return allArticles().map((a) => ({ slug: a.slug }));
 }

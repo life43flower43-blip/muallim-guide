@@ -7,6 +7,9 @@ import type { Question } from '@/lib/types'
 let cache: Promise<Map<string, Question>> | null = null
 
 async function load(): Promise<Map<string, Question>> {
+  // في خادم كلاودفلير تُحمَّل الإجابات مسبقًا في __answers
+  const pre = (globalThis as { __answers?: Record<string, string> }).__answers
+  if (pre) return new Map(Object.entries(pre).map(([id, correct]) => [id, { id, correct } as Question]))
   const file = path.join(process.cwd(), 'public', 'data', 'qbank.json')
   const raw = JSON.parse(await readFile(file, 'utf8')) as { questions: Question[] }
   return new Map(raw.questions.map((q) => [q.id, q]))

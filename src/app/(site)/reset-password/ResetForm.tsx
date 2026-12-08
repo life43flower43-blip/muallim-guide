@@ -1,7 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-export default function ResetForm({ token }: { token: string }) {
+// الرمز يُقرأ من رابط البريد في المتصفح (الصفحة ثابتة)
+const noop = () => () => {};
+export default function ResetForm() {
+  const token = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get("token") ?? "", () => "");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // عنوان الموقع الفعلي: منه تُبنى روابط صورة المشاركة والروابط الأساسية
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://turbawy.app")
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://tarbawye.com")
   ),
   title: "تربوي | الإعداد المهني للمعلم",
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
