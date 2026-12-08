@@ -16,6 +16,9 @@
 
 ## مهام المشرف (كلود)
 
+- تذكير صاحبة المشروع بالخطوات المؤجلة بعد النقل إلى كلاودفلير: مفتاح بوت تيليجرام (BotFather) ← `TELEGRAM_BOT_TOKEN` و`TELEGRAM_CHANNEL`، وكلمة مرور تطبيق Gmail ← `GMAIL_USER` و`GMAIL_APP_PASSWORD`، والدخول بـ Google (رابط العودة https://tarbawye.com/api/auth/google/callback) ← `GOOGLE_CLIENT_ID` و`GOOGLE_CLIENT_SECRET`. ثم «تغيير العنوان» في Search Console بعد أن يعمل تحويل Vercel، ومتابعة مراجعة AdSense.
+- الفيديوهات (السبورة البيضاء وفيديو التعريف وصوت Gemini «Kore»): القوالب والقواعد في فرع `media-voice` ← `media/README.md`. أي فيديو جديد يُبنى منها.
+
 - مراجعة كل طلب دمج من المطور لغويًا وتقنيًا، ودمجه أو رده بملاحظات.
 - كل أسبوعين: تحسين الصفحات التي تظهر في Google دون نقرات، حسب تقرير Search Console.
 - تطوير التطبيق وتصميمه وأي تعديل في الواجهة.
