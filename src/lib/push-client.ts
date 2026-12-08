@@ -14,7 +14,8 @@ const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
 
 function read(): PushState {
-  if (typeof window === 'undefined' || !VAPID || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'unsupported'
+  // المفتاح العام يأتي من الخادم (/api/push/key)، فلا يُشترط وجوده وقت البناء
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'unsupported'
   if (Notification.permission === 'denied') return 'denied'
   try {
     return localStorage.getItem(KEY) && Notification.permission === 'granted' ? 'on' : 'off'
