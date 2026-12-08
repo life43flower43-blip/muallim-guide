@@ -40,7 +40,9 @@ function getJwtSecret(): string {
   return 'turbawy-dev-secret-not-for-production-use-only-32chars'
 }
 
-const secretKey = new TextEncoder().encode(getJwtSecret())
+// يُحسب عند أول استعمال لا عند تحميل الملف (كلاودفلير يمنع توليد الأرقام العشوائية خارج الطلب)
+let _key: Uint8Array | null = null
+const secretKey = () => (_key ??= new TextEncoder().encode(getJwtSecret()))
 
 /** رقم إصدار الجلسات: يزيد عند «الخروج من كل الأجهزة» وتغيير كلمة المرور، فتبطل الرموز القديمة */
 async function tokenVersionOf(userId: string): Promise<number> {
@@ -57,12 +59,12 @@ export async function createToken(userId: string, tv?: number): Promise<string> 
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime(TOKEN_EXPIRY)
-    .sign(secretKey)
+    .sign(secretKey())
 }
 
 export async function verifyToken(token: string): Promise<{ userId: string; tv: number } | null> {
   try {
-    const { payload } = await jwtVerify(token, secretKey)
+    const { payload } = await jwtVerify(token, secretKey())
     return typeof payload.userId === 'string' ? { userId: payload.userId, tv: typeof payload.tv === 'number' ? payload.tv : 0 } : null
   } catch {
     return null
