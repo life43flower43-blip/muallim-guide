@@ -16,6 +16,8 @@ const CONTENT_UPDATED = "2026-11-10";
 // آخر تحديث فعلي لصفحات الدروس والمقارنات: أوصاف جديدة لكلها، وشرح معمق لـ٦٦ درسًا
 const CONCEPTS_UPDATED = "2026-11-23";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const b = publicBank();
   const fixed = ["", "/learn", "/articles", "/practice-test", "/license-questions", "/license-guide", "/standards", "/license-calculator", "/weekly-test", "/teacher-exams", "/specialized", ...SPECIALTIES.map((x) => `/specialized/${x.slug}`), "/tatbeeq", "/misconceptions", "/classroom-problems", "/mind-maps", "/comparisons", "/glossary", "/sections", ...APP_SECTIONS.map((s) => `/sections/${s.slug}`), "/about", "/editorial-policy", "/privacy", "/terms", "/contact"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" as const, priority: p === "/learn" ? 0.9 : 0.5 }));

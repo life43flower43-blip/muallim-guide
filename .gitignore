@@ -64,3 +64,8 @@ server.log
 /public/data/qbank-core.json
 /public/data/qbank-detail.json
 .auth/
+
+# كلاودفلير
+.dev.vars
+.wrangler
+/out

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# بناء الموقع لكلاودفلير: نسخة ثابتة كاملة في out/، ومسارات /api و/connect يخدمها worker/api.ts
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+node scripts/split-bank.mjs
+node scripts/cf-routes.mjs
+
+# مسارات الخادم لا تدخل النسخة الثابتة: تُنقل جانبًا أثناء البناء ثم تعود
+ASIDE=$(mktemp -d)
+restore() { for d in api connect; do [ -d "$ASIDE/$d" ] && rm -rf "src/app/$d" && mv "$ASIDE/$d" "src/app/$d"; done; rm -rf "$ASIDE"; }
+trap restore EXIT
+mv src/app/api "$ASIDE/api"
+mv src/app/connect "$ASIDE/connect"
+
+rm -rf out .next
+STATIC_EXPORT=1 NEXT_PUBLIC_BUILD_ID="${NEXT_PUBLIC_BUILD_ID:-${GITHUB_SHA:-}}" npx next build
+restore
+trap - EXIT
+
+# ملفات التنقل المسبق (.txt) لا تلزم: عند غيابها ينتقل المتصفح بتحميل الصفحة كاملة.
+# حذفها يُبقي عدد الملفات بعيدًا عن حد كلاودفلير المجاني (٢٠ ألف ملف)
+find out -name '*.txt' ! -path 'out/ads.txt' ! -path 'out/robots.txt' -delete
+find out -type d -empty -delete
+
+cat > out/_headers <<'H'
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache
+
+/wd/*
+  Cache-Control: no-store
+H
+
+echo "files: $(find out -type f | wc -l)"

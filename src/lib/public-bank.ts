@@ -7,11 +7,12 @@ type Bank = { courses: Record<string, string>; concepts: Concept[]; questions: Q
 let bank: Bank | null = null;
 
 export function publicBank(): Bank {
-  bank ??= JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "qbank.json"), "utf8")) as Bank;
+  // في خادم كلاودفلير يُحمَّل بنك مختصر مسبقًا في __bank (لا نظام ملفات هناك)
+  bank ??= (globalThis as { __bank?: Bank }).__bank ?? JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "qbank.json"), "utf8")) as Bank;
   return bank;
 }
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://turbawy.app")).replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://tarbawye.com")).replace(/\/$/, "");
 export const SITE_NAME = "تربوي";
 /** قناة تيليجرام العامة (يمكن تغييرها من NEXT_PUBLIC_TELEGRAM_URL) */
 export const FACEBOOK_URL = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/share/1CHdqGvYz5/";

@@ -1,8 +1,10 @@
 # تربوي — تعليمات العمل على المشروع
 
 تطبيق وموقع عربي للمعلمين (الاستعداد لاختبار الرخصة المهنية).
-- الموقع: https://muallim-guide.vercel.app — التطبيق: /app — تطبيق أندرويد (TWA) يُبنى من GitHub Actions.
-- Next.js 16 وPrisma وPostgres (Neon)، والنشر تلقائي على Vercel من `main`.
+- الموقع: https://tarbawye.com — التطبيق: /app — تطبيق أندرويد (TWA) يُبنى من GitHub Actions.
+- Next.js 16 وPrisma وPostgres (Neon)، والنشر مجاني على كلاودفلير من `main` (`.github/workflows/cloudflare.yml`، ويُعاد البناء كل ليلة للمقالات المجدولة).
+- الموقع نسخة ثابتة (`scripts/cf-build.sh` ← `out/`)، و`/api` و`/connect` يخدمهما `worker/api.ts` بملفات route.ts نفسها. أي مسار جديد يقرأ ملفات أو `searchParams` في الخادم لن يعمل: اقرأ في المتصفح.
+- الأسرار تُضاف في GitHub Secrets وتُنقل إلى الخادم عند النشر. أعطال النشر تُكتب في Issue «تعطل النشر على كلاودفلير».
 - الموقع في `src/app/(site)` و`src/components/site`، والتطبيق في `src/components/app`. انتبه أي الاثنين يقصده صاحب المشروع.
 
 ## طريقة العمل لكل تعديل
