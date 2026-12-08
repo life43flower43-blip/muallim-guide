@@ -71,7 +71,7 @@ export function SiteHeader() {
             </span>
           </Link>
           <div className="ms-auto hidden max-w-md flex-1 md:block"><SearchBox /></div>
-          <Link prefetch={false} href="/app" className="ms-auto hidden whitespace-nowrap rounded-xl bg-[#7C5CFF] px-5 py-2.5 text-[15px] font-bold text-white md:ms-0 md:inline-block">
+          <Link prefetch={false} href="/app" className="ms-auto hidden whitespace-nowrap rounded-xl bg-[#168477] px-5 py-2.5 text-[15px] font-bold text-white md:ms-0 md:inline-block">
             ابدأ التدريب مجانًا
           </Link>
           {/* أزرار الهاتف: بحث وقائمة */}
@@ -147,7 +147,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-2 text-[13.5px] leading-7">دليل عربي مجاني للمعلمين وطلاب كليات التربية، للاستعداد لاختبار الرخصة المهنية والتوظيف.</p>
           </div>
-          <Link prefetch={false} href="/tatbeeq" className="inline-flex h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-[#7C5CFF] px-5 text-[14px] font-bold text-white md:self-auto">
+          <Link prefetch={false} href="/tatbeeq" className="inline-flex h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-[#168477] px-5 text-[14px] font-bold text-white md:self-auto">
             <Smartphone className="h-4 w-4" /> حمّل تطبيق تربوي
           </Link>
         </div>

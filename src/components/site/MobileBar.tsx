@@ -1,7 +1,8 @@
 "use client";
 
 // أزرار الهاتف في رأس الموقع: زر بحث يفتح شريط بحث بعرض الشاشة، وزر قائمة يفتح درجًا جانبيًا من اليمين
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AlertTriangle, BookOpen, ChevronDown, ChevronLeft, ClipboardCheck, Compass, Home, Info, Layers, LayoutGrid, Library, Network, Newspaper, School, Search, Smartphone, X, Scale, ListChecks, Calculator, CalendarDays, GraduationCap, Mail, Globe } from "lucide-react";
@@ -31,6 +32,8 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   "/contact": Mail,
 };
 
+const noop = () => () => {};
+
 function Burger({ open }: { open: boolean }) {
   // ثلاثة خطوط بأطوال مختلفة تتحول إلى علامة إغلاق
   return (
@@ -44,6 +47,7 @@ function Burger({ open }: { open: boolean }) {
 
 export default function MobileBar({ nav, groups = [], courses, menuOnly = false }: { nav: L[]; groups?: { title: string; items: L[] }[]; courses: L[]; menuOnly?: boolean }) {
   const [panel, setPanel] = useState<"none" | "search" | "menu">("none");
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
   const [showCourses, setShowCourses] = useState(false);
   const path = usePathname();
   // إغلاق اللوحة عند الانتقال إلى صفحة أخرى
@@ -76,8 +80,9 @@ export default function MobileBar({ nav, groups = [], courses, menuOnly = false 
         </div>
       )}
 
-      {/* الدرج الجانبي */}
-      <div className={`fixed inset-0 z-50 ${panel === "menu" ? "" : "pointer-events-none"}`} aria-hidden={panel !== "menu"}>
+      {/* الدرج الجانبي: يُرسم في body، فلا يقصّه الشريط المختصر عند النزول */}
+      {mounted && createPortal(
+      <div className={`fixed inset-0 z-[60] ${panel === "menu" ? "" : "pointer-events-none"}`} aria-hidden={panel !== "menu"}>
         <button type="button" aria-label="إغلاق القائمة" onClick={close} className={`absolute inset-0 bg-[#0B2A23]/50 transition-opacity ${panel === "menu" ? "opacity-100" : "opacity-0"}`} />
         <aside className={`absolute inset-y-0 start-0 flex w-[84%] max-w-[340px] flex-col bg-white transition-transform duration-300 ${panel === "menu" ? "translate-x-0" : "translate-x-full"}`}>
           <div className="bg-[linear-gradient(135deg,#0E4F42,#136F5C)] px-5 pb-5 pt-4 text-white">
@@ -139,12 +144,13 @@ export default function MobileBar({ nav, groups = [], courses, menuOnly = false 
           </nav>
 
           <div className="border-t border-[#E2ECE6] p-4">
-            <Link prefetch={false} href="/app" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#7C5CFF] font-bold text-white">
+            <Link prefetch={false} href="/app" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#168477] font-bold text-white">
               <Smartphone className="h-5 w-5" /> ابدأ التدريب مجانًا
             </Link>
           </div>
         </aside>
-      </div>
+      </div>,
+      document.body)}
     </div>
   );
 }
