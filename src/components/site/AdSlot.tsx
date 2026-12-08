@@ -4,20 +4,23 @@
 // وفي صفحات المحتوى العامة وحدها، بعيدًا عن أزرار التطبيق (سياسة النقرات العرضية).
 import { useEffect } from "react";
 
-const CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+import { ADSENSE_CLIENT as CLIENT } from "@/lib/ads";
+
+// بلا رقم وحدة إعلانية لا مساحة يدوية؛ الإعلانات التلقائية تكفي
+const SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT;
 
 export default function AdSlot({ slot }: { slot?: string }) {
   useEffect(() => {
-    if (!CLIENT) return;
+    if (!CLIENT || !SLOT) return;
     try {
       ((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle ||= []).push({});
     } catch {}
   }, []);
-  if (!CLIENT) return null;
+  if (!CLIENT || !SLOT) return null;
   return (
     <div className="my-8">
       <p className="mb-1 text-center text-xs text-muted-foreground">إعلان</p>
-      <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-client={CLIENT} data-ad-slot={slot ?? process.env.NEXT_PUBLIC_ADSENSE_SLOT} data-ad-format="auto" data-full-width-responsive="true" />
+      <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-client={CLIENT} data-ad-slot={slot ?? SLOT} data-ad-format="auto" data-full-width-responsive="true" />
     </div>
   );
 }
