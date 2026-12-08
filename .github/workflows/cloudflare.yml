@@ -86,8 +86,10 @@ jobs:
           '
           set -o pipefail
           trap 'rm -f "$RUNNER_TEMP/s.json"' EXIT
+          # الأسرار أولًا (إن كان الخادم موجودًا) فلا يمنعها تعثر في المواعيد المجدولة
+          npx wrangler secret bulk "$RUNNER_TEMP/s.json" 2>&1 | tee -a "$RUNNER_TEMP/log.txt" || true
           npx wrangler deploy 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
-          npx wrangler secret bulk "$RUNNER_TEMP/s.json" 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          npx wrangler secret bulk "$RUNNER_TEMP/s.json" 2>&1 | tail -3
         shell: bash
       # عند الفشل: آخر سطور السجل في Issue «تعطل النشر على كلاودفلير» ليُقرأ دون فتح Actions
       - name: تسجيل الفشل
