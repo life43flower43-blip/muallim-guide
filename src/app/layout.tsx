@@ -1,3 +1,4 @@
+import { ADSENSE_CLIENT } from "@/lib/ads";
 import type { Metadata, Viewport } from "next";
 import { Tajawal } from "next/font/google";
 import "./globals.css";
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
   other: {
     // حظر نهائي على ترجمة الصفحة آليًا — المترجم التلقائي يشوّه النص العربي تمامًا
     google: "notranslate",
+    // إثبات ملكية الموقع لـ AdSense
+    "google-adsense-account": ADSENSE_CLIENT,
   },
   description:
     "موقع عربي مجاني للمعلمين: استراتيجيات التدريس والتعلم النشط، وإدارة الصف، والتقويم، ونظريات التعلم، مع بنك أسئلة واختبارات محاكية للرخصة المهنية.",
