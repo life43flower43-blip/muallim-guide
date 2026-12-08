@@ -5,6 +5,8 @@
   "main": "worker/api.ts",
   "account_id": "4cc03db9757dfa71bda1a3db7f57f7b8",
   "minify": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "tarbawye.com", "custom_domain": true }],
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
