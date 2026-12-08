@@ -1,41 +1,14 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/telegram?slot=tip",
-      "schedule": "30 5 * * *"
-    },
-    {
-      "path": "/api/cron/telegram?slot=q1",
-      "schedule": "30 9 * * *"
-    },
-    {
-      "path": "/api/cron/telegram?slot=promo",
-      "schedule": "30 13 * * *"
-    },
-    {
-      "path": "/api/cron/telegram?slot=q2",
-      "schedule": "30 17 * * *"
-    },
-    {
-      "path": "/api/cron/digest",
-      "schedule": "17 7 * * 5"
-    },
-    {
-      "path": "/api/push/cron?slot=morning",
-      "schedule": "0 6 * * *"
-    },
-    {
-      "path": "/api/push/cron?slot=noon",
-      "schedule": "0 11 * * *"
-    },
-    {
-      "path": "/api/push/cron?slot=evening",
-      "schedule": "0 16 * * *"
-    }
-  ],
   "git": {
     "deploymentEnabled": {
       "ccr-c7a0c810-dkja7f": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://tarbawye.com/:path*",
+      "permanent": true
+    }
+  ]
 }
