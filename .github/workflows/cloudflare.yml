@@ -77,13 +77,22 @@ jobs:
           S_GMAIL_USER: ${{ secrets.GMAIL_USER }}
           S_GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          # الأسرار الموجودة فقط تُرسل إلى الخادم، دون طباعة أي قيمة
+          # الأسرار الموجودة فقط تُرسل إلى الخادم، دون طباعة أي قيمة.
+          # ما لا يُعرف من الأسرار الأساسية (قيم Vercel المخفية) يُولَّد مرة واحدة ويبقى في الخادم
+          npx wrangler secret list --format json > "$RUNNER_TEMP/have.json" 2>/dev/null || echo "[]" > "$RUNNER_TEMP/have.json"
           node -e '
+            const fs = require("fs"), crypto = require("crypto");
+            let have = [];
+            try { have = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/have.json", "utf8")).map((x) => x.name); } catch {}
             const o = { NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_BUILD_ID: process.env.NEXT_PUBLIC_BUILD_ID };
             for (const [k, v] of Object.entries(process.env)) if (k.startsWith("S_") && v) o[k.slice(2)] = v;
-            require("fs").writeFileSync(process.env.RUNNER_TEMP + "/s.json", JSON.stringify(o));
-            console.log("أسرار:", Object.keys(o).length);
-          '
+            const missing = (k) => !o[k] && !have.includes(k);
+            for (const k of ["CRON_SECRET", "JWT_SECRET"]) if (missing(k)) o[k] = crypto.randomBytes(32).toString("hex");
+            if (missing("VAPID_PRIVATE_KEY")) o.VAPID_PRIVATE_KEY = require("web-push").generateVAPIDKeys().privateKey;
+            fs.writeFileSync(process.env.RUNNER_TEMP + "/s.json", JSON.stringify(o));
+            console.log("أسرار مرسلة:", Object.keys(o).join(" "));
+            console.log("أسرار سابقة:", have.join(" "));
+          ' 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           set -o pipefail
           trap 'rm -f "$RUNNER_TEMP/s.json"' EXIT
           # الأسرار أولًا (إن كان الخادم موجودًا) فلا يمنعها تعثر في المواعيد المجدولة
