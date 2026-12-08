@@ -69,16 +69,15 @@ async function handle(request: Request, env: Env): Promise<Response> {
 }
 
 // المهام المجدولة (كانت في vercel.json): كل موعد يستدعي مساره كما كان يفعل Vercel
-const CRONS: Record<string, string[]> = {
-  "30 5 * * *": ["/api/cron/telegram?slot=tip"],
-  "30 9 * * *": ["/api/cron/telegram?slot=q1"],
-  "30 13 * * *": ["/api/cron/telegram?slot=promo"],
-  "30 17 * * *": ["/api/cron/telegram?slot=q2"],
-  "17 7 * * 5": ["/api/cron/digest"],
-  "0 6 * * *": ["/api/push/cron?slot=morning"],
-  "0 11 * * *": ["/api/push/cron?slot=noon"],
-  "0 16 * * *": ["/api/push/cron?slot=evening"],
-};
+// الخطة المجانية تسمح بخمسة مواعيد فقط، فجُمعت في ثلاثة، والساعة تحدد المسار
+const SLOT_BY_HOUR: Record<number, string> = { 5: "tip", 9: "q1", 13: "promo", 17: "q2", 6: "morning", 11: "noon", 16: "evening" };
+function cronPaths(cron: string, now: Date): string[] {
+  const slot = SLOT_BY_HOUR[now.getUTCHours()];
+  if (cron === "30 5,9,13,17 * * *" && slot) return [`/api/cron/telegram?slot=${slot}`];
+  if (cron === "0 6,11,16 * * *" && slot) return [`/api/push/cron?slot=${slot}`];
+  if (cron === "17 7 * * 5") return ["/api/cron/digest"];
+  return [];
+}
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
@@ -90,10 +89,10 @@ const worker = {
       return Response.json({ error: "server_error" }, { status: 500 });
     }
   },
-  async scheduled(event: { cron: string }, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
+  async scheduled(event: { cron: string; scheduledTime: number }, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
     g.__waitUntil = (p) => ctx.waitUntil(p);
     const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://tarbawye.com").replace(/\/$/, "");
-    for (const p of CRONS[event.cron] ?? []) {
+    for (const p of cronPaths(event.cron, new Date(event.scheduledTime))) {
       const req = new Request(site + p, { headers: { authorization: `Bearer ${process.env.CRON_SECRET ?? ""}`, "user-agent": "cloudflare-cron" } });
       const res = await handle(req, env);
       console.log(event.cron, p, res.status, (await res.text()).slice(0, 300));
