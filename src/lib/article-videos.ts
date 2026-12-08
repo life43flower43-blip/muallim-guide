@@ -18,4 +18,12 @@ export const ARTICLE_VIDEOS: Record<string, ArticleVideo> = {
     uploadDate: "2026-11-25",
     duration: "PT51S",
   },
+  "bloom-taxonomy-revised": {
+    src: "/videos/bloom-creating-q1.mp4",
+    poster: "/videos/bloom-creating-q1.jpg",
+    title: "سؤال محلول: تحليل أم إبداع في تصنيف بلوم؟",
+    description: "طلبت معلمة من طالباتها تصميم تجربة جديدة تقيس أثر الضوء في نمو النبات. إلى أي مستوى في تصنيف بلوم المعدّل ينتمي الهدف؟ الإجابة مع سبب خطأ كل خيار.",
+    uploadDate: "2026-12-08",
+    duration: "PT49S",
+  },
 };
