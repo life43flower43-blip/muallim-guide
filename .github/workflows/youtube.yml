@@ -15,8 +15,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
-      - run: python3 scripts/yt_upload.py "${{ inputs.file }}" "${{ inputs.title }}" "${{ inputs.description }}"
+      - run: python3 scripts/yt_upload.py "$VFILE" "$VTITLE" "$VDESC"
         env:
+          VFILE: ${{ inputs.file }}
+          VTITLE: ${{ inputs.title }}
+          VDESC: ${{ inputs.description }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
