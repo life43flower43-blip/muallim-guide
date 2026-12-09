@@ -13,8 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
+      - run: git fetch -q origin "$VREF" && git checkout FETCH_HEAD -- "$VFILE"
+        env:
+          VREF: ${{ inputs.ref }}
+          VFILE: ${{ inputs.file }}
       - run: python3 scripts/yt_upload.py "$VFILE" "$VTITLE" "$VDESC"
         env:
           VFILE: ${{ inputs.file }}
