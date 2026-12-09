@@ -7,130 +7,98 @@ html,body{width:720px;height:1280px;overflow:hidden;background:#d9dde0;font-fami
 .cam{position:absolute;inset:0}
 svg{position:absolute;inset:0;overflow:visible}
 .s{fill:none;stroke:#1f2a30;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-.b{stroke:#168477}.r{stroke:#d9534f}
-.fg{fill:#168477}.fl{fill:#C5E5DF}.fw{fill:#fff}.fk{fill:#1f2a30}
+.b{stroke:#168477}.r{stroke:#d9534f}.o{stroke:#79BFB3}.y{stroke:#79BFB3}
 .t{position:absolute;white-space:nowrap;color:#1f2a30;font-weight:800;clip-path:inset(0 0 0 100%);text-align:right;line-height:1.5}
 .box{position:absolute;right:50px;width:580px;height:78px;border:3.5px solid #1f2a30;border-radius:18px;opacity:0;background:#fbfbf8}
 .L{position:absolute;inset:0;opacity:0;background:#fbfbf8;box-shadow:0 0 0 400px #fbfbf8}
 .ap{opacity:0}
+.chip{position:absolute;opacity:0;border-radius:22px;font-weight:800;text-align:center}
 </style></head><body>
 <div class="frame"><div class="cam" id="cam">
 
-<!-- السؤال في الأعلى من أول إطار -->
-<div class="t" id="q3" style="top:44px;right:50px;font-size:46px;width:580px;color:#168477;clip-path:inset(0 0 0 0)">ما نوع هذا التقويم؟</div>
+<!-- ١ الموقف: سبورة أسئلة وطلاب يرفعون أيديهم ومعلمة تعدّل شرحها -->
+<div id="scene" style="position:absolute;inset:0;transform-origin:50% 0;transform:scale(.5) translate(0,10px)">
 <svg viewBox="0 0 680 1240" width="680" height="1240">
- <path class="s b" d="M52 122 H628" style="stroke-width:6;stroke-dasharray:none;stroke-dashoffset:0"/>
-</svg>
-
-<!-- ١ الموقف: معلمة تتجول بين الطلاب، تلاحظ وتدوّن على لوحة ملاحظات، وطالب يرفع بطاقة إجابة -->
-<div id="scene" style="position:absolute;inset:0">
-<svg viewBox="0 0 680 1240" width="680" height="1240">
- <!-- حلقة التغذية الراجعة -->
- <g id="g_loop">
-  <path class="s b" d="M300 196 a52 52 0 0 1 84 -34" style="stroke-width:6"/>
-  <path class="s b" d="M392 140 l-4 26 l-24 -12" style="stroke-width:6"/>
-  <path class="s b" d="M396 214 a52 52 0 0 1 -84 34" style="stroke-width:6"/>
-  <path class="s b" d="M304 270 l4 -26 l24 12" style="stroke-width:6"/>
-  <path class="s b" d="M348 186 v44 M330 212 l18 18 l18 -18" style="stroke-width:6"/>
+ <g id="g_board">
+  <path class="s" d="M90 170 H470 V470 H90 Z"/>
+  <path class="s b" d="M200 250 q0 -46 50 -46 q50 0 50 44 q0 28 -34 44 q-18 10 -18 34 M248 360 v6" style="stroke-width:9"/>
+  <path class="s b" d="M340 262 h90 M340 310 h90 M340 358 h60" style="stroke-width:6"/>
+  <path class="s" d="M130 510 h300 M170 470 v40 M390 470 v40"/>
  </g>
- <!-- المعلمة: شعر مربوط، فستان أخضر، تمشي وتحمل لوحة ملاحظات -->
  <g id="g_tch">
-  <path class="s fl" d="M466 492 L458 382 q4 -62 62 -76 q58 14 62 76 l8 110 z"/>
-  <path class="s" d="M520 252 a46 46 0 1 0 0.1 0"/>
-  <path class="s fk" d="M520 192 a16 16 0 1 0 0.1 0"/><path class="s fk" d="M476 242 q4 -44 44 -44 q40 0 44 44 q-20 -18 -44 -18 q-24 0 -44 18 z"/>
-  <path class="s" d="M502 254 a4 4 0 1 0 0.1 0 M538 254 a4 4 0 1 0 0.1 0 M506 276 q14 12 28 0"/>
-  
-  <path class="s" d="M470 330 L414 388"/>
-  <path class="s" d="M572 330 L624 392"/>
-  <path class="s" d="M492 492 L462 548 M548 492 L584 542"/>
-  <path class="s" d="M462 548 h-24 M584 542 h26"/>
+  <path class="s" d="M580 290 a40 40 0 1 0 0.1 0"/>
+  <path class="s" d="M544 282 q36 -52 72 0"/>
+  <path class="s" d="M566 296 a3 3 0 1 0 0.1 0 M594 296 a3 3 0 1 0 0.1 0 M570 316 q10 8 20 0"/>
+  <path class="s b" d="M580 372 q-52 8 -56 76 l-6 150 h124 l-6 -150 q-4 -68 -56 -76"/>
+  <path class="s" d="M530 420 L476 360"/>
  </g>
- <!-- لوحة الملاحظات بعلامات صح -->
- <g id="g_clip">
-  <path class="s fw" d="M330 356 h96 v128 h-96 z"/>
-  <path class="s b" d="M360 356 v-12 h36 v12" style="stroke-width:6"/>
-  <path class="s" d="M346 392 h64 M346 424 h64 M346 456 h44"/>
-  <path class="s b" d="M348 382 l8 8 l14 -16 M348 414 l8 8 l14 -16" style="stroke-width:5"/>
-  <path class="s b" d="M400 396 l24 -32 l10 8 l-24 32 l-14 4 z"/>
+ <g id="g_stu">
+  <path class="s" d="M150 700 a34 34 0 1 0 0.1 0"/><path class="s b" d="M96 800 q10 -56 54 -56 q44 0 54 56"/>
+  <path class="s" d="M340 700 a34 34 0 1 0 0.1 0"/><path class="s b" d="M286 800 q10 -56 54 -56 q44 0 54 56"/>
+  <path class="s" d="M530 700 a34 34 0 1 0 0.1 0"/><path class="s b" d="M476 800 q10 -56 54 -56 q44 0 54 56"/>
  </g>
- <!-- طالب يرفع بطاقة إجابة -->
- <g id="g_s1">
-  <path class="s fw" d="M66 168 h118 v86 h-118 z"/>
-  <path class="s b" d="M104 196 l16 16 l30 -34" style="stroke-width:8"/>
-  <path class="s" d="M150 254 L168 318"/>
-  <path class="s" d="M150 348 a38 38 0 1 0 0.1 0"/>
-  <path class="s fk" d="M113 342 q2 -36 37 -36 q35 0 37 36 q-18 -14 -37 -14 q-19 0 -37 14 z"/>
-  <path class="s" d="M136 352 a3.5 3.5 0 1 0 0.1 0 M164 352 a3.5 3.5 0 1 0 0.1 0 M138 372 q12 10 24 0"/>
-  <path class="s fl" d="M150 400 q-44 8 -48 56 v36 h96 v-36 q-4 -48 -48 -56 z"/>
-  <path class="s" d="M108 430 L84 478"/>
+ <g id="g_hands">
+  <path class="s" d="M118 770 q-30 -60 -4 -120 M114 650 v-24 M126 646 v-28 M102 654 v-20"/>
+  <path class="s" d="M562 770 q30 -60 4 -120 M566 650 v-24 M554 646 v-28 M578 654 v-20"/>
  </g>
- <!-- طالبة تكتب على ورقتها -->
- <g id="g_s2">
-  <path class="s" d="M268 372 a36 36 0 1 0 0.1 0"/>
-  <path class="s fk" d="M232 376 q-4 -46 36 -48 q40 2 36 48 l-4 30 q-6 -36 -32 -38 q-26 2 -32 38 z"/>
-  <path class="s" d="M254 378 a3.5 3.5 0 1 0 0.1 0 M282 378 a3.5 3.5 0 1 0 0.1 0 M256 396 q12 10 24 0"/>
-  <path class="s fl" d="M268 422 q-42 8 -46 54 v20 h92 v-20 q-4 -46 -46 -54 z"/>
-  <path class="s" d="M300 448 L322 482"/>
-  <path class="s b" d="M322 482 l20 -18 l8 8 l-20 18 l-12 3 z"/>
- </g>
- <path class="s" id="desk" d="M52 496 H640 M76 496 V548 M616 496 V548"/>
- <path class="s fw" id="paper" d="M238 462 h88 v32 h-88 z M250 474 h64 M250 486 h46" style="stroke-width:4"/>
+ <path class="s" id="desk" d="M60 830 H620"/>
 </svg>
 </div>
 
-<div class="box" id="b1" style="top:566px"></div><div class="t" id="o1" style="top:575px;right:80px;font-size:38px">أ) التشخيصي</div>
-<div class="box" id="b2" style="top:659px"></div><div class="t" id="o2" style="top:668px;right:80px;font-size:38px">ب) الختامي</div>
-<div class="box" id="b3" style="top:752px"></div><div class="t" id="o3" style="top:761px;right:80px;font-size:38px">ج) التكويني</div>
-<div class="box" id="b4" style="top:845px"></div><div class="t" id="o4" style="top:854px;right:80px;font-size:38px">د) المعياري</div>
+<div class="t" id="q3" style="top:520px;right:50px;font-size:40px;width:580px;color:#168477">ما نوع هذا التقويم؟</div>
+<div class="box" id="b1" style="top:585px"></div><div class="t" id="o1" style="top:594px;right:80px;font-size:38px">أ) التشخيصي</div>
+<div class="box" id="b2" style="top:678px"></div><div class="t" id="o2" style="top:687px;right:80px;font-size:38px">ب) الختامي</div>
+<div class="box" id="b3" style="top:771px"></div><div class="t" id="o3" style="top:780px;right:80px;font-size:38px">ج) التكويني</div>
+<div class="box" id="b4" style="top:864px"></div><div class="t" id="o4" style="top:873px;right:80px;font-size:38px">د) المعياري</div>
 <svg viewBox="0 0 680 1240" width="680" height="1240">
- <path class="s b" id="tick" d="M88 792 l26 28 l52 -62" style="stroke-width:9"/>
- <path class="s r" id="x1" d="M95 585 l40 40 M135 585 l-40 40" style="stroke-width:7"/>
- <path class="s r" id="x2" d="M95 678 l40 40 M135 678 l-40 40" style="stroke-width:7"/>
- <path class="s r" id="x4" d="M95 864 l40 40 M135 864 l-40 40" style="stroke-width:7"/>
- <!-- وجه الطالب المفكر -->
- <g id="g_kid"><path class="s" d="M128 1092 a48 48 0 1 0 0.1 0"/>
-  <path class="s fk" d="M82 1088 q-16 -14 -6 -34 q0 -26 24 -28 q10 -24 38 -14 q26 -12 38 10 q26 4 22 32 q12 20 -8 34 q-8 -30 -32 -38 q-42 -12 -76 38 z"/>
-  <path class="s" d="M110 1112 a4 4 0 1 0 0.1 0 M146 1112 a4 4 0 1 0 0.1 0"/>
-  <path class="s fl" d="M128 1192 q-46 8 -52 48 h104 q-6 -40 -52 -48 z"/></g>
- <path class="s" id="kN" d="M116 1148 h24"/>
- <path class="s ap" id="kC" d="M114 1152 q8 -8 14 0 q8 8 14 0"/>
- <path class="s ap" id="kH" d="M110 1142 q18 18 36 0"/>
- <path class="s ap" id="kO" d="M128 1142 a8 9 0 1 0 0.1 0"/>
- <!-- فقاعة نظيفة بلا خطوط متداخلة، والمؤقت منفصل عنها تماماً -->
- <path class="s b fw" id="bub" d="M252 952 h368 q22 0 22 22 v104 q0 22 -22 22 h-296 l-44 36 v-36 h-28 q-22 0 -22 -22 v-104 q0 -22 22 -22 z" style="stroke-width:5"/>
- <path class="s b" id="timer" d="M128 972 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0" style="stroke-width:8"/>
+ <path class="s b" id="tick" d="M90 811 l26 28 l52 -62" style="stroke-width:9"/>
+ <path class="s r" id="x1" d="M95 605 l40 40 M135 605 l-40 40" style="stroke-width:7"/>
+ <path class="s r" id="x2" d="M95 698 l40 40 M135 698 l-40 40" style="stroke-width:7"/>
+ <path class="s r" id="x4" d="M95 884 l40 40 M135 884 l-40 40" style="stroke-width:7"/>
+ <g id="g_kid"><path class="s" d="M130 1060 a48 48 0 1 0 0.1 0"/>
+  <path class="s" d="M82 1050 q-16 -10 -6 -30 q-4 -26 22 -30 q12 -22 38 -12 q26 -12 38 10 q26 4 22 32 q12 20 -8 32"/>
+  <path class="s" d="M112 1082 a4 4 0 1 0 0.1 0 M148 1082 a4 4 0 1 0 0.1 0"/>
+  <path class="s o" d="M130 1160 q-44 8 -50 52 h100 q-6 -44 -50 -52"/></g>
+ <path class="s" id="kN" d="M118 1118 h24"/>
+ <path class="s ap" id="kC" d="M116 1122 q8 -8 14 0 q8 8 14 0"/>
+ <path class="s ap" id="kH" d="M112 1112 q18 18 36 0"/>
+ <path class="s ap" id="kO" d="M130 1112 a8 9 0 1 0 0.1 0"/>
+ <path class="s b" id="bub" d="M250 990 h370 q20 0 20 20 v110 q0 20 -20 20 h-300 l-40 34 v-34 h-30 q-20 0 -20 -20 v-110 q0 -20 20 -20 z" style="stroke-width:5"/>
+ <path class="s b" id="timer" d="M285 1065 m-28 0 a28 28 0 1 0 56 0 a28 28 0 1 0 -56 0" style="stroke-width:8"/>
 </svg>
-<div class="t" id="cm1" style="top:972px;right:92px;font-size:36px;width:400px;color:#168477">اكتب إجابتك</div>
-<div class="t" id="cm2" style="top:1028px;right:92px;font-size:36px;width:400px">في التعليقات</div>
-<div class="t" id="nA" style="top:968px;right:50px;font-size:33px;width:420px">التشخيصي: قبل التدريس</div>
-<div class="t" id="nB" style="top:1024px;right:50px;font-size:33px;width:420px">الختامي: أحكام نهائية</div>
-<div class="t" id="nD" style="top:1080px;right:50px;font-size:33px;width:420px">المعياري: مقارنة بمعايير</div>
+<div class="t" id="cm1" style="top:1010px;right:80px;font-size:32px;width:330px;color:#168477">اكتب إجابتك</div>
+<div class="t" id="cm2" style="top:1062px;right:80px;font-size:32px;width:330px">في التعليقات</div>
+<div class="t" id="nA" style="top:990px;right:50px;font-size:33px;width:420px;color:#d9534f">التشخيصي: قبل التدريس</div>
+<div class="t" id="nB" style="top:1045px;right:50px;font-size:33px;width:420px;color:#d9534f">الختامي: أحكام نهائية</div>
+<div class="t" id="nD" style="top:1100px;right:50px;font-size:33px;width:420px;color:#d9534f">المعياري: مقارنة بمعايير</div>
 
 <div class="L" id="explain">
  <svg viewBox="0 0 680 1240" width="680" height="1240">
-  <path class="s" id="pyr" d="M64 330 H616 M565 296 v68 M340 296 v68 M115 296 v68" style="stroke-width:6"/>
-  <path class="s b fl" id="top" d="M340 330 m-36 0 a36 36 0 1 0 72 0 a36 36 0 1 0 -72 0" style="stroke-width:8"/>
-  <path class="s b" id="topc" d="M322 330 l13 13 l24 -28" style="stroke-width:7"/>
+  <path class="s" id="pyr" d="M60 300 H620" style="stroke-width:6"/>
+  <path class="s" id="tk1" d="M110 270 v60 M340 270 v60 M570 270 v60" style="stroke-width:6"/>
+  <path class="s b" id="top" d="M340 300 m-46 0 a46 46 0 1 0 92 0 a46 46 0 1 0 -92 0" style="stroke-width:8"/>
+  <path class="s o" id="arr" d="M570 430 q-110 56 -230 0 M352 414 l-14 16 l22 6" style="stroke-width:5"/>
  </svg>
- <div class="t" id="p1" style="top:206px;right:20px;font-size:30px;width:190px;text-align:center">قبل الدرس</div>
- <div class="t" id="p2" style="top:396px;right:20px;font-size:30px;width:190px;text-align:center">تشخيصي</div>
- <div class="t" id="p3" style="top:202px;right:245px;font-size:32px;width:190px;text-align:center;color:#168477">أثناء الدرس</div>
- <div class="t" id="p4" style="top:396px;right:245px;font-size:32px;width:190px;text-align:center;color:#168477">تكويني</div>
- <div class="t" id="p5" style="top:206px;right:470px;font-size:30px;width:190px;text-align:center">بعد الدرس</div>
- <div class="t" id="p6" style="top:396px;right:470px;font-size:30px;width:190px;text-align:center">ختامي</div>
- <div class="t" id="e0" style="top:600px;right:50px;font-size:46px;width:580px;color:#168477">✔ التكويني</div>
- <div class="t" id="e1" style="top:684px;right:50px;font-size:38px;width:580px">أثناء التعلم، تغذية راجعة في وقتها</div>
- <div class="t" id="e2" style="top:756px;right:50px;font-size:38px;width:580px;color:#168477">لتعديل التدريس وتحسين التعلم</div>
+ <div class="t" id="p1" style="top:180px;right:30px;font-size:28px;width:170px;text-align:center">قبل الدرس</div>
+ <div class="t" id="p2" style="top:180px;right:255px;font-size:28px;width:170px;text-align:center;color:#168477">أثناء الدرس ★</div>
+ <div class="t" id="p3" style="top:180px;right:482px;font-size:28px;width:170px;text-align:center">بعد الدرس</div>
+ <div class="t" id="p4" style="top:350px;right:30px;font-size:30px;width:200px;text-align:center">تشخيصي</div>
+ <div class="t" id="p5" style="top:350px;right:240px;font-size:30px;width:200px;text-align:center;color:#168477">تكويني</div>
+ <div class="t" id="p6" style="top:350px;right:450px;font-size:30px;width:200px;text-align:center">ختامي</div>
+ <div class="t" id="e0" style="top:560px;right:50px;font-size:46px;width:580px;color:#168477">✔ التكويني</div>
+ <div class="t" id="e1" style="top:640px;right:50px;font-size:38px;width:580px">يحدث أثناء التعلم،</div>
+ <div class="t" id="e1b" style="top:698px;right:50px;font-size:38px;width:580px">وتغذية راجعة في وقتها</div>
+ <div class="t" id="e2" style="top:776px;right:50px;font-size:38px;width:580px;color:#168477">لتعديل التدريس وتحسين التعلم</div>
 </div>
 
 <div class="L" id="rem">
  <svg viewBox="0 0 680 1240" width="680" height="1240">
-  <path class="s b fl" id="bulb" d="M340 360 q-70 0 -70 -70 q0 -70 70 -70 q70 0 70 70 q0 70 -70 70 M310 360 v30 h60 v-30 M318 410 h44" style="stroke-width:6"/>
-  <path class="s b" id="rays" d="M340 180 v-40 M230 290 h-40 M450 290 h40 M262 210 l-28 -28 M418 210 l28 -28"/>
+  <path class="s o" id="bulb" d="M340 360 q-70 0 -70 -70 q0 -70 70 -70 q70 0 70 70 q0 70 -70 70 M310 360 v30 h60 v-30 M318 410 h44" style="stroke-width:6"/>
+  <path class="s o" id="rays" d="M340 180 v-40 M230 290 h-40 M450 290 h40 M262 210 l-28 -28 M418 210 l28 -28"/>
   <path class="s b" id="frame2" d="M40 490 H640 V770 H40 Z" style="stroke-width:5"/>
  </svg>
  <div class="t" id="r1" style="top:520px;right:76px;font-size:42px;width:540px">تذكّر:</div>
- <div class="t" id="r2" style="top:590px;right:76px;font-size:42px;width:540px">أثناء التعلم • تغذية راجعة • تعديل</div>
+ <div class="t" id="r2" style="top:590px;right:76px;font-size:42px;width:540px">أثناء التعلم • تغذية • تعديل</div>
  <div class="t" id="r3" style="top:660px;right:76px;font-size:42px;width:540px;color:#168477">= تكويني ✔</div>
 </div>
 
@@ -138,53 +106,56 @@ svg{position:absolute;inset:0;overflow:visible}
  <img id="logo" src="logo.png" style="width:170px;height:170px">
  <div style="font-size:64px;font-weight:800;color:#168477;margin-top:16px">تربوي</div>
  <div style="font-size:34px;font-weight:700;color:#1f2a30;margin-top:8px">سؤال جديد كل يوم</div>
- <div id="sub" style="margin-top:34px;padding:18px 46px;border-radius:40px;background:#168477;color:#fff;font-size:40px;font-weight:800">تابعنا</div>
+ <div id="sub" style="margin-top:34px;padding:18px 46px;border-radius:40px;background:#d9534f;color:#fff;font-size:40px;font-weight:800">تابعنا 🔔</div>
 </div>
 </div></div>
 <script>
-// توقيتات مؤقتة على نمط q3؛ المطور يضبطها من ملف كلمات q4 بعد توليد الصوت
-const K=1.1,GAP=2.0,CUT=18.2,START=0.3;
+// t = توقيت الصوت الأصلي؛ يحوَّل إلى توقيت الفيديو (تسريع ١٫١ ووقفة تفكير ثانيتين قبل الحل)
+const K=1.1,GAP=2.0,CUT=17.0,START=0.3;
 const V=t=>START+t/K+(t>=CUT?GAP:0);
 const $=id=>document.getElementById(id);const at=(t,f)=>setTimeout(f,V(t)*1000);
 const atv=(v,f)=>setTimeout(f,v*1000);
-document.querySelectorAll('path.s').forEach(p=>{if(p.style.strokeDasharray==='none')return;const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.l=L;p.style.fillOpacity=0});
-const drawEl=(p,t,d)=>at(t,()=>p.animate([{strokeDashoffset:p.dataset.l,fillOpacity:0},{strokeDashoffset:0,fillOpacity:1}],{duration:d*1000/K,fill:'forwards',easing:'ease-in-out'}));
+document.querySelectorAll('path.s:not(.ap)').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.l=L});
+const drawEl=(p,t,d)=>at(t,()=>p.animate([{strokeDashoffset:p.dataset.l},{strokeDashoffset:0}],{duration:d*1000/K,fill:'forwards',easing:'ease-in-out'}));
 const draw=(sel,t,d)=>{const ps=[...document.querySelectorAll(sel)];const e=d/ps.length;ps.forEach((p,i)=>drawEl(p,t+i*e,e))};
 const write=(id,t,d)=>at(t,()=>$(id).animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],{duration:d*1000/K,fill:'forwards'}));
 const show=(id,t,how)=>at(t,()=>{const k={fade:[{opacity:0},{opacity:1}],left:[{opacity:1,transform:'translateX(-200%)'},{opacity:1,transform:'none'}],pop:[{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'scale(1)'}]}[how||'fade'];$(id).animate(k,{duration:450,fill:'forwards',easing:'cubic-bezier(.3,1.2,.5,1)'})});
 const out=(id,t,how)=>at(t,()=>$(id).animate(how==='right'?[{opacity:1,transform:'none'},{opacity:1,transform:'translateX(200%)'}]:[{opacity:1},{opacity:0}],{duration:400,fill:'forwards',easing:'cubic-bezier(.6,0,.4,1)'}));
 const shake=t=>at(t,()=>$('cam').animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'7px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:320}));
-const kid=(m,t)=>at(t,()=>['kN','kC','kH','kO'].forEach(x=>{$(x).style.opacity=x===m?1:0;$(x).style.strokeDasharray='none';$(x).style.strokeDashoffset=0;$(x).style.fillOpacity=1}));
+const swap=(a,b,t)=>at(t,()=>{$(a).style.opacity=0;$(b).style.opacity=1});
+const kid=(m,t)=>at(t,()=>['kN','kC','kH','kO'].forEach(x=>{$(x).style.opacity=x===m?1:0;$(x).style.strokeDasharray='none'}));
 const fade=(ids,t)=>at(t,()=>ids.forEach(x=>$(x).animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'})));
 
-// ١ الموقف: معلمة تلاحظ وتدوّن، طالب يرفع بطاقة إجابة، طالبة تكتب (السؤال ظاهر من أول إطار)
-draw('#g_tch path',0.05,0.7); draw('#g_clip path',0.75,0.5); draw('#g_loop path',1.25,0.5);
-draw('#g_s1 path',1.6,0.6); draw('#g_s2 path',2.0,0.6); draw('#desk',2.5,0.3); draw('#paper',2.8,0.4);
-at(5.4,()=>$('g_loop').animate([{rotate:'0deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:900,transformOrigin:'348px 205px'}));
-// ٢ الخيارات
-[[1,11.10],[2,12.34],[3,13.42],[4,14.30]].forEach(([i,t])=>{show('b'+i,t,'pop');write('o'+i,t+0.05,0.7)});
+// ١ الموقف
+draw('#g_board path',0.1,1.4); draw('#g_tch path',1.5,1.2); draw('#g_stu path',2.7,1.4);
+draw('#g_hands path',4.2,1.0); draw('#desk',5.2,0.4);
+at(5.8,()=>$('scene').animate([{rotate:'0deg'},{rotate:'-1deg'},{rotate:'0deg'}],{duration:800}));
+// ٢ السؤال والخيارات
+write('q3',6.92,1.6);
+[[1,9.28],[2,10.34],[3,11.48],[4,12.70]].forEach(([i,t])=>{show('b'+i,t,'pop');write('o'+i,t+0.05,0.7)});
 // ٣ اكتب إجابتك في التعليقات
-draw('#g_kid path,#kN',14.7,0.7); kid('kC',15.2);
-draw('#bub',15.06,0.6); write('cm1',15.06,0.6); write('cm2',16.5,0.8);
-atv(V(16.3),()=>{const p=$('timer');p.animate([{strokeDashoffset:p.dataset.l,fillOpacity:0},{strokeDashoffset:0,fillOpacity:1}],{duration:(V(CUT)-V(16.3))*1000,fill:'forwards'})});
+draw('#g_kid path,#kN',13.6,0.6); kid('kC',13.9);
+draw('#bub',13.92,0.6); write('cm1',13.92,0.6); write('cm2',15.0,0.8);
+atv(V(15.2),()=>{const p=$('timer');p.animate([{strokeDashoffset:p.dataset.l},{strokeDashoffset:0}],{duration:(V(CUT)-V(15.2))*1000,fill:'forwards'})});
 fade(['bub','timer','cm1','cm2'],CUT);
 // ٤ الإجابة
-draw('#tick',18.44,0.4); kid('kH',18.44); shake(18.44);
-at(18.44,()=>{$('b3').style.borderColor='#168477';$('b3').style.background='#16847718'});
-show('explain',20.9,'left'); draw('#pyr',21.0,1.0);
-['p1','p2','p3','p4','p5'].forEach((p,i)=>write(p,21.2+i*0.2,0.3)); draw('#top,#topc',22.3,0.5); write('p6',22.3,0.4);
-write('e0',21.0,0.8); write('e1',21.9,2.6); write('e2',25.32,1.8);
+draw('#tick',CUT+0.1,0.4); kid('kH',CUT+0.1); shake(CUT+0.1);
+at(19.12,()=>{$('b3').style.borderColor='#168477';$('b3').style.background='#16847718'});
+show('explain',20.0,'left'); draw('#pyr',20.1,0.6); draw('#tk1',20.5,0.5);
+write('p1',20.6,0.5); write('p2',20.9,0.5); write('p3',21.2,0.5); draw('#top',21.4,0.5);
+write('p4',21.6,0.4); write('p5',21.9,0.4); write('p6',22.2,0.4); draw('#arr',22.6,0.5);
+write('e0',20.3,0.8); write('e1',22.3,1.4); write('e1b',23.8,1.8); write('e2',25.56,2.4);
 // ٥ لماذا البقية خطأ
-out('explain',27.1,'right');
-draw('#x1',27.34,0.4); kid('kO',27.4); write('nA',28.08,1.6);
-draw('#x2',31.66,0.4); kid('kC',31.7); write('nB',32.42,1.4);
-draw('#x4',35.04,0.4); kid('kO',35.1); write('nD',35.74,1.6); shake(35.1);
+out('explain',27.0,'right');
+draw('#x1',27.12,0.4); kid('kO',27.15); write('nA',27.9,1.6);
+draw('#x2',32.60,0.4); kid('kC',32.65); write('nB',33.4,1.4);
+draw('#x4',38.18,0.4); kid('kO',38.2); write('nD',38.9,1.8); shake(38.2);
 // ٦ تذكّر
-show('rem',39.6,'pop'); draw('#bulb',39.7,0.7); draw('#rays',40.2,0.4); draw('#frame2',39.8,0.7);
-write('r1',39.94,0.5); write('r2',40.94,1.3); write('r3',42.9,0.8);
+show('rem',44.5,'pop'); draw('#bulb',44.6,0.7); draw('#rays',45.1,0.4); draw('#frame2',44.7,0.7);
+write('r1',44.62,0.5); write('r2',45.48,3.4); write('r3',49.30,0.8);
 // ٧ الختام: متابعة
-show('end',44.0,'pop');
-at(44.1,()=>$('logo').animate([{transform:'rotate(-12deg) scale(.6)'},{transform:'rotate(0) scale(1)'}],{duration:700,fill:'forwards',easing:'cubic-bezier(.3,1.5,.5,1)'}));
-at(44.8,()=>$('sub').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:600,iterations:3}));
-at(49.6,()=>setTimeout(()=>window.DONE=true,1200));
+show('end',50.4,'pop');
+at(50.5,()=>$('logo').animate([{transform:'rotate(-12deg) scale(.6)'},{transform:'rotate(0) scale(1)'}],{duration:700,fill:'forwards',easing:'cubic-bezier(.3,1.5,.5,1)'}));
+at(51.4,()=>$('sub').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:600,iterations:3}));
+at(56.4,()=>setTimeout(()=>window.DONE=true,1200));
 </script></body></html>
