@@ -14,8 +14,8 @@ jobs:
       - run: python3 media/voice/tts.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LINES: lines-q4.json
-          OUT: q4.wav
+          LINES: lines-q3.json
+          OUT: q3.wav
           SEP: " ... "
           STYLE: "اقرأ بالعربية الفصحى بصوت دافئ وحماسي وواضح، كإعلان قصير، بإيقاع سريع ونشيط: "
       - run: |
