@@ -20,6 +20,9 @@ privacy = os.environ.get("PRIVACY", "private")
 meta = {"snippet": {"title": title[:100], "description": desc,
                     "categoryId": "27", "defaultLanguage": "ar"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+if os.environ.get("PUBLISH_AT"):
+    meta["status"]["privacyStatus"] = "private"
+    meta["status"]["publishAt"] = os.environ["PUBLISH_AT"]
 data = open(path, "rb").read()
 r = post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
          json.dumps(meta).encode(),
