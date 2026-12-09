@@ -40,7 +40,8 @@ export const metadata: Metadata = {
     title: "تربوي",
   },
   icons: {
-    icon: "/favicon-app.png",
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icons/icon-192-v4.png", sizes: "192x192", type: "image/png" }, { url: "/icons/icon-512-v4.png", sizes: "512x512", type: "image/png" }],
+    shortcut: "/favicon.ico",
     apple: "/icons/apple-touch-icon-v4.png",
   },
 };
