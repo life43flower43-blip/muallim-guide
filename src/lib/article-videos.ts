@@ -24,6 +24,6 @@ export const ARTICLE_VIDEOS: Record<string, ArticleVideo> = {
     title: "سؤال محلول: تحليل أم إبداع في تصنيف بلوم؟",
     description: "طلبت معلمة من طالباتها تصميم تجربة جديدة تقيس أثر الضوء في نمو النبات. إلى أي مستوى في تصنيف بلوم المعدّل ينتمي الهدف؟ الإجابة مع سبب خطأ كل خيار.",
     uploadDate: "2026-12-08",
-    duration: "PT48S",
+    duration: "PT45S",
   },
 };
