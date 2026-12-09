@@ -21,5 +21,5 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add media/voice/c_*.wav media/voice/q1.wav media/voice/q2.wav media/voice/q3.wav media/voice/q4.wav
+          git add media/voice/*.wav
           git commit -m "التعليق الصوتي للفيديو" && git push || echo "لا جديد"
