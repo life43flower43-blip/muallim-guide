@@ -12,6 +12,9 @@ tok = json.load(post("https://oauth2.googleapis.com/token", {
     "refresh_token": os.environ["YT_REFRESH_TOKEN"],
     "grant_type": "refresh_token"}))["access_token"]
 
+if sys.argv[1] == "check":
+    print("الرمز يعمل")
+    sys.exit(0)
 path, title, desc = sys.argv[1], sys.argv[2], sys.argv[3]
 privacy = os.environ.get("PRIVACY", "private")
 meta = {"snippet": {"title": title[:100], "description": desc,
