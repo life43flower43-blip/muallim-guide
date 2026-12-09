@@ -1,0 +1,19 @@
+name: رفع فيديو إلى يوتيوب
+on:
+  workflow_dispatch:
+    inputs:
+      file: {description: "مسار الفيديو", required: true, default: "public/videos/bloom-creating-q1.mp4"}
+      title: {description: "العنوان", required: true}
+      description: {description: "الوصف", required: true}
+      privacy: {description: "الخصوصية", required: true, default: "private"}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/yt_upload.py "${{ inputs.file }}" "${{ inputs.title }}" "${{ inputs.description }}"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PRIVACY: ${{ inputs.privacy }}
