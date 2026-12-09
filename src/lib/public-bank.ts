@@ -16,6 +16,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL
 export const SITE_NAME = "تربوي";
 /** قناة تيليجرام العامة (يمكن تغييرها من NEXT_PUBLIC_TELEGRAM_URL) */
 export const FACEBOOK_URL = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/share/1CHdqGvYz5/";
+export const YOUTUBE_URL = process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://www.youtube.com/@muallimedu-k3u";
 export const TELEGRAM_URL = process.env.NEXT_PUBLIC_TELEGRAM_URL || "https://t.me/MuallimExam";
 
 export const chapterLabel = (ch: string) => ch.replace(/^[أ-ي]ـ?\.\s*/, "");

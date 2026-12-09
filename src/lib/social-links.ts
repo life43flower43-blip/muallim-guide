@@ -1,8 +1,8 @@
 // كل منصات تربوي في مكان واحد: تُستخدم في الموقع والتطبيق ومنشورات القنوات حتى تعلن كل منصة عن الأخرى.
 // لينكدإن وX تظهران فقط حين يُضاف رابطهما في Vercel (NEXT_PUBLIC_LINKEDIN_URL / NEXT_PUBLIC_X_URL).
-import { SITE_URL, FACEBOOK_URL, TELEGRAM_URL } from "@/lib/public-bank";
+import { SITE_URL, FACEBOOK_URL, TELEGRAM_URL, YOUTUBE_URL } from "@/lib/public-bank";
 
-export type Platform = "site" | "app" | "telegram" | "facebook" | "linkedin" | "x";
+export type Platform = "site" | "app" | "telegram" | "facebook" | "youtube" | "linkedin" | "x";
 export type SocialLink = { id: Platform; name: string; emoji: string; url: string; pitch: string };
 
 export function socialLinks(): SocialLink[] {
@@ -11,6 +11,7 @@ export function socialLinks(): SocialLink[] {
     { id: "app", name: "التطبيق", emoji: "📱", url: `${SITE_URL}/tatbeeq`, pitch: "آلاف الأسئلة ومحاكي الاختبار" },
     { id: "telegram", name: "تيليجرام", emoji: "✈️", url: TELEGRAM_URL, pitch: "معلومة وسؤالان كل يوم" },
     { id: "facebook", name: "فيسبوك", emoji: "📘", url: FACEBOOK_URL, pitch: "أسئلة ونقاشات المعلمين" },
+    { id: "youtube", name: "يوتيوب", emoji: "▶️", url: YOUTUBE_URL, pitch: "فيديوهات أسئلة محلولة" },
     process.env.NEXT_PUBLIC_LINKEDIN_URL ? { id: "linkedin", name: "لينكدإن", emoji: "💼", url: process.env.NEXT_PUBLIC_LINKEDIN_URL, pitch: "مقالات للتطوير المهني" } : null,
     process.env.NEXT_PUBLIC_X_URL ? { id: "x", name: "X", emoji: "✖️", url: process.env.NEXT_PUBLIC_X_URL, pitch: "فائدة سريعة كل يوم" } : null,
   ];

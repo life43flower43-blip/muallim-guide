@@ -3,7 +3,7 @@ import { ADSENSE_CLIENT } from "@/lib/ads";
 import type { Viewport } from "next";
 import Script from "next/script";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { SITE_URL } from "@/lib/public-bank";
+import { SITE_URL, YOUTUBE_URL, TELEGRAM_URL, FACEBOOK_URL } from "@/lib/public-bank";
 import AppBar from "@/components/site/AppBar";
 import CopyGuard from "@/components/site/CopyGuard";
 
@@ -35,7 +35,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               inLanguage: "ar",
               potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
             },
-            { "@context": "https://schema.org", "@type": "EducationalOrganization", name: "تربوي", url: `${SITE_URL}/`, logo: `${SITE_URL}/icons/icon-512-v4.png` },
+            { "@context": "https://schema.org", "@type": "EducationalOrganization", name: "تربوي", url: `${SITE_URL}/`, logo: `${SITE_URL}/icons/icon-512-v4.png`, sameAs: [YOUTUBE_URL, TELEGRAM_URL, FACEBOOK_URL] },
           ]),
         }}
       />

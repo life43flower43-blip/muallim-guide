@@ -1,7 +1,7 @@
 // رأس الموقع وتذييله بالنمط المعتاد للمواقع: شريط علوي، ثم الشعار والبحث، ثم قائمة الأقسام
 import Link from "next/link";
 import { Search, Menu, ChevronDown, Smartphone, Rss, Send } from "lucide-react";
-import { courseList, FACEBOOK_URL, TELEGRAM_URL } from "@/lib/public-bank";
+import { courseList, FACEBOOK_URL, TELEGRAM_URL, YOUTUBE_URL } from "@/lib/public-bank";
 import { socialLinks } from "@/lib/social-links";
 import { courseMeta } from "@/lib/site-nav";
 import TodayDate from "./TodayDate";
@@ -178,6 +178,7 @@ export function SiteFooter() {
             {TELEGRAM_URL && (
               <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-1.5 text-[13.5px] font-bold text-[#A7F3D0] hover:text-white"><Send className="h-4 w-4" /> قناتنا على تيليجرام: سؤال كل يوم</a>
             )}
+            <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-1.5 text-[13.5px] font-bold text-[#A7F3D0] hover:text-white"><Send className="h-4 w-4" /> قناتنا على يوتيوب</a>
             <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-1.5 text-[13.5px] font-bold text-[#A7F3D0] hover:text-white"><Send className="h-4 w-4" /> صفحتنا على فيسبوك</a>
             {socialLinks().filter((x) => x.id === "linkedin" || x.id === "x").map((x) => (
               <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-1.5 text-[13.5px] font-bold text-[#A7F3D0] hover:text-white"><Send className="h-4 w-4" /> حسابنا على {x.name}</a>
