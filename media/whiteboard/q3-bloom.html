@@ -16,20 +16,6 @@ svg{position:absolute;inset:0;overflow:visible}
 </style></head><body>
 <div class="frame"><div class="cam" id="cam">
 
-<!-- ٠ الافتتاحية -->
-<div class="L" id="hook" style="opacity:1">
- <div class="chip" id="badge" style="top:90px;right:190px;width:300px;height:64px;line-height:64px;font-size:32px;background:#168477;color:#fff">اختبار الرخصة</div>
- <div class="t" id="hk1" style="top:220px;right:50px;width:580px;text-align:center;font-size:58px">تصميم تجربة:</div>
- <div class="chip" id="hA" style="top:360px;right:360px;width:250px;height:150px;line-height:150px;font-size:56px;border:5px solid #1f2a30;background:#fff">تحليل؟</div>
- <div class="chip" id="hB" style="top:360px;right:70px;width:250px;height:150px;line-height:150px;font-size:56px;border:5px solid #e8962e;color:#e8962e;background:#fff">إبداع؟</div>
- <svg viewBox="0 0 680 1240" width="680" height="1240">
-  <path class="s o" id="hq" d="M300 700 q0 -60 50 -60 q50 0 50 50 q0 34 -50 46 v34 M350 840 v4" style="stroke-width:12"/>
-  <path class="s r" id="bolt" d="M120 640 l-40 90 h50 l-30 90 l90 -120 h-52 l32 -60 z" style="stroke-width:6"/>
-  <path class="s r" id="bolt2" d="M580 640 l-40 90 h50 l-30 90 l90 -120 h-52 l32 -60 z" style="stroke-width:6"/>
- </svg>
- <div class="t" id="hk2" style="top:960px;right:50px;width:580px;text-align:center;font-size:44px;color:#d9534f">سؤال يُربك كثيرين!</div>
-</div>
-
 <!-- ١ الموقف -->
 <div id="scene" style="position:absolute;inset:0;transform-origin:50% 0;transform:scale(.5) translate(0,10px)">
 <svg viewBox="0 0 680 1240" width="680" height="1240">
@@ -122,7 +108,7 @@ svg{position:absolute;inset:0;overflow:visible}
 </div></div>
 <script>
 // t = توقيت الصوت الأصلي؛ يحوَّل إلى توقيت الفيديو (تسريع ١٫١ ووقفة تفكير ثانيتين قبل الحل)
-const K=1.1,GAP=2.0,CUT=22.9,START=0.3;
+const K=1.1,GAP=2.0,CUT=18.2,START=0.3;
 const V=t=>START+t/K+(t>=CUT?GAP:0);
 const $=id=>document.getElementById(id);const at=(t,f)=>setTimeout(f,V(t)*1000);
 const atv=(v,f)=>setTimeout(f,v*1000);
@@ -137,41 +123,35 @@ const swap=(a,b,t)=>at(t,()=>{$(a).style.opacity=0;$(b).style.opacity=1});
 const kid=(m,t)=>at(t,()=>['kN','kC','kH','kO'].forEach(x=>{$(x).style.opacity=x===m?1:0;$(x).style.strokeDasharray='none'}));
 const fade=(ids,t)=>at(t,()=>ids.forEach(x=>$(x).animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'})));
 
-// ٠ الافتتاحية: من أول ثانية
-show('badge',0,'pop'); write('hk1',0,0.55);
-show('hA',1.2,'pop'); show('hB',2.2,'pop'); draw('#bolt,#bolt2',2.4,0.4); shake(2.3);
-draw('#hq',2.7,0.6); write('hk2',2.74,1.6);
-at(4.0,()=>{$('hA').animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:500});$('hB').animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:600})});
-out('hook',5.55,'right');
-// ١ الموقف: معلم ونبتة وطالبتان تصممان
-draw('#g_tch path',5.7,1.3); draw('#g_lamp path',7.0,0.9); draw('#g_plant path',7.9,0.9);
-draw('#g_s1 path',8.3,1.0); draw('#g_s2 path',9.0,1.0); draw('#desk',9.6,0.4); draw('#paper',9.9,0.6);
-at(10.9,()=>$('scene').animate([{rotate:'0deg'},{rotate:'-1deg'},{rotate:'0deg'}],{duration:800}));
+// ١ الموقف: معلم ونبتة وطلاب يصممون تجربة (يبدأ الفيديو بالموضوع مباشرة)
+draw('#g_tch path',0.1,1.2); draw('#g_lamp path',1.3,0.9); draw('#g_plant path',2.2,0.9);
+draw('#g_s1 path',2.6,1.0); draw('#g_s2 path',3.4,1.0); draw('#desk',4.2,0.4); draw('#paper',4.6,0.6);
+at(5.4,()=>$('scene').animate([{rotate:'0deg'},{rotate:'-1deg'},{rotate:'0deg'}],{duration:800}));
 // ٢ السؤال والخيارات
-write('q3',12.26,2.6);
-[[1,16.22],[2,17.24],[3,18.28],[4,19.16]].forEach(([i,t])=>{show('b'+i,t,'pop');write('o'+i,t+0.05,0.7)});
+write('q3',6.8,2.6);
+[[1,11.10],[2,12.34],[3,13.42],[4,14.30]].forEach(([i,t])=>{show('b'+i,t,'pop');write('o'+i,t+0.05,0.7)});
 // ٣ اكتب إجابتك في التعليقات
-draw('#g_kid path,#kN',19.9,0.7); kid('kC',20.4);
-draw('#bub',20.06,0.6); write('cm1',20.06,0.6); write('cm2',21.18,0.8);
-atv(V(21.5),()=>{const p=$('timer');p.animate([{strokeDashoffset:p.dataset.l},{strokeDashoffset:0}],{duration:(V(22.9)-V(21.5))*1000,fill:'forwards'})});
-fade(['bub','timer','cm1','cm2'],22.9);
+draw('#g_kid path,#kN',14.7,0.7); kid('kC',15.2);
+draw('#bub',15.06,0.6); write('cm1',15.06,0.6); write('cm2',16.5,0.8);
+atv(V(16.3),()=>{const p=$('timer');p.animate([{strokeDashoffset:p.dataset.l},{strokeDashoffset:0}],{duration:(V(18.2)-V(16.3))*1000,fill:'forwards'})});
+fade(['bub','timer','cm1','cm2'],18.2);
 // ٤ الإجابة
-draw('#tick',22.94,0.4); kid('kH',22.94); shake(22.94);
-at(22.94,()=>{$('b3').style.borderColor='#168477';$('b3').style.background='#16847718'});
-show('explain',24.6,'left'); draw('#pyr',24.7,1.0);
-['p1','p2','p3','p4','p5'].forEach((p,i)=>write(p,24.9+i*0.2,0.3)); draw('#top',26.0,0.5); write('p6',26.0,0.4);
-write('e0',24.72,0.8); write('e1',25.6,2.6); write('e2',28.68,1.8);
+draw('#tick',18.44,0.4); kid('kH',18.44); shake(18.44);
+at(18.44,()=>{$('b3').style.borderColor='#168477';$('b3').style.background='#16847718'});
+show('explain',20.9,'left'); draw('#pyr',21.0,1.0);
+['p1','p2','p3','p4','p5'].forEach((p,i)=>write(p,21.2+i*0.2,0.3)); draw('#top',22.3,0.5); write('p6',22.3,0.4);
+write('e0',21.0,0.8); write('e1',21.9,2.6); write('e2',25.32,1.8);
 // ٥ لماذا البقية خطأ
-out('explain',31.1,'right');
-draw('#x1',31.24,0.4); kid('kO',31.3); write('nA',32.0,1.6);
-draw('#x2',35.12,0.4); kid('kC',35.2); write('nB',35.92,1.4);
-draw('#x4',38.24,0.4); kid('kO',38.3); write('nD',39.08,1.6); shake(38.3);
+out('explain',27.1,'right');
+draw('#x1',27.34,0.4); kid('kO',27.4); write('nA',28.08,1.6);
+draw('#x2',31.66,0.4); kid('kC',31.7); write('nB',32.42,1.4);
+draw('#x4',35.04,0.4); kid('kO',35.1); write('nD',35.74,1.6); shake(35.1);
 // ٦ تذكّر
-show('rem',42.7,'pop'); draw('#bulb',42.8,0.7); draw('#rays',43.3,0.4); draw('#frame2',42.9,0.7);
-write('r1',42.84,0.5); write('r2',43.76,1.3); write('r3',45.28,0.8);
+show('rem',39.6,'pop'); draw('#bulb',39.7,0.7); draw('#rays',40.2,0.4); draw('#frame2',39.8,0.7);
+write('r1',39.94,0.5); write('r2',40.94,1.3); write('r3',42.9,0.8);
 // ٧ الختام: متابعة
-show('end',46.1,'pop');
-at(46.2,()=>$('logo').animate([{transform:'rotate(-12deg) scale(.6)'},{transform:'rotate(0) scale(1)'}],{duration:700,fill:'forwards',easing:'cubic-bezier(.3,1.5,.5,1)'}));
-at(46.9,()=>$('sub').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:600,iterations:3}));
-at(51.4,()=>setTimeout(()=>window.DONE=true,1200));
+show('end',44.0,'pop');
+at(44.1,()=>$('logo').animate([{transform:'rotate(-12deg) scale(.6)'},{transform:'rotate(0) scale(1)'}],{duration:700,fill:'forwards',easing:'cubic-bezier(.3,1.5,.5,1)'}));
+at(44.8,()=>$('sub').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:600,iterations:3}));
+at(49.6,()=>setTimeout(()=>window.DONE=true,1200));
 </script></body></html>
