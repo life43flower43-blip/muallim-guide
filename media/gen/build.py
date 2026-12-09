@@ -33,6 +33,8 @@ def timings(s, W):
     T['q'] = W[min(i + 1, len(W) - 1)][0]
     stem_n = len(s['vstem'].split())
     pos = i + 1 + stem_n; T['opts'] = []
+    j0 = find(W, s['vstem'].split()[-1], i + 1, 0.8)
+    if j0 is not None and j0 <= i + stem_n + 2: pos = j0 + 1
     for o in s['opts']:
         j = find(W, o.split()[0], pos, 0.72)
         if j is None: warn.append('opt ' + o); j = pos
@@ -50,11 +52,16 @@ def timings(s, W):
     for _ in range(3):
         j = None
         for q in range(p, len(W)):
-            if ratio(W[q][2], 'ليس') >= 0.8 or ratio(W[q][2], 'وليس') >= 0.8: j = q; break
+            nw = norm(W[q][2])
+            if nw.startswith('ليس') or nw.startswith('وليس') or ratio(W[q][2], 'ليس') >= 0.8: j = q; break
         if j is None: warn.append('wrong'); j = p
         ws.append(W[j][0]); p = j + 1
     T['wrong'] = ws
-    r = find(W, 'تذكر', p, 0.75); r = p if r is None else r
+    r = find(W, 'تذكر', p, 0.75)
+    if r is None:
+        r = find(W, s['r2'].split()[0], p, 0.7)
+        if r is None: warn.append('rem'); r = min(p + 8, len(W) - 10)
+        else: r = max(p, r - 1)
     T['rem'] = W[r][0]
     e = find(W, 'تابعنا', r, 0.8); e = len(W) - 8 if e is None else e
     T['end'] = W[e][0]; T['dur'] = W[-1][1]
@@ -67,7 +74,7 @@ def build(vid):
     s = next(x for x in S if x['id'] == vid)
     W = load(vid); T, warn = timings(s, W)
     h = open('../whiteboard/q4-formative.html', encoding='utf-8').read()
-    h = h.replace('transform:scale(.5) translate(0,10px)', 'transform:scale(.68) translate(0,-90px)')
+    h = h.replace('transform:scale(.5) translate(0,10px)', 'transform:scale(.86) translate(0,-165px)')
     # المشهد
     a = h.index('<g id="g_board">'); b = h.index(' <path class="s" id="desk"')
     h = h[:a] + '<g id="g_sc">\n' + scene(s['scene']) + '\n </g>\n' + h[b:]
