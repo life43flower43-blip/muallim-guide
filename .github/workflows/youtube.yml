@@ -6,14 +6,19 @@ on:
       title: {description: "العنوان", required: true}
       description: {description: "الوصف", required: true}
       privacy: {description: "الخصوصية", required: true, default: "private"}
+      ref: {description: "الفرع", required: false, default: "main"}
+      publish_at: {description: "موعد النشر UTC مثل 2026-12-11T15:00:00Z", required: false, default: ""}
 jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - run: python3 scripts/yt_upload.py "${{ inputs.file }}" "${{ inputs.title }}" "${{ inputs.description }}"
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           PRIVACY: ${{ inputs.privacy }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
