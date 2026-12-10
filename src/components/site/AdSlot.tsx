@@ -6,8 +6,8 @@ import { useEffect } from "react";
 
 import { ADSENSE_CLIENT as CLIENT } from "@/lib/ads";
 
-// بلا رقم وحدة إعلانية لا مساحة يدوية؛ الإعلانات التلقائية تكفي
-const SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT;
+// رقم الوحدة الإعلانية «تربوي» (ليس سرًّا)؛ يمكن تغييره بالمتغير NEXT_PUBLIC_ADSENSE_SLOT
+const SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT || "4725010651";
 
 export default function AdSlot({ slot }: { slot?: string }) {
   useEffect(() => {
