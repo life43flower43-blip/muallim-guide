@@ -249,7 +249,7 @@ export function GridWithAds({ items, every = 6 }: { items: React.ReactNode[]; ev
     <div>
       {groups.map((g, i) => (
         <div key={i}>
-          {i > 0 && <AdSlot />}
+          {i > 0 && <AdSlot feed />}
           <div className={i > 0 ? "mt-3" : ""}><CardGrid>{g}</CardGrid></div>
         </div>
       ))}
