@@ -9,7 +9,15 @@ import { ADSENSE_CLIENT as CLIENT } from "@/lib/ads";
 // رقم الوحدة الإعلانية «تربوي» (ليس سرًّا)؛ يمكن تغييره بالمتغير NEXT_PUBLIC_ADSENSE_SLOT
 const SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT || "4725010651";
 
-export default function AdSlot({ slot }: { slot?: string }) {
+// إعلان الخلاصة (بين بطاقات القوائم)
+const FEED_SLOT = "6039585616";
+const FEED_KEY = "-gw-3+1f-3d+2z";
+// إعلان داخل المقال
+const ARTICLE_SLOT = "1282082955";
+// إعلان المحتوى المقترح (متعدد)
+const MULTI_SLOT = "4473729215";
+
+export default function AdSlot({ slot, feed, inArticle, multi }: { slot?: string; feed?: boolean; inArticle?: boolean; multi?: boolean }) {
   useEffect(() => {
     if (!CLIENT || !SLOT) return;
     try {
@@ -20,7 +28,15 @@ export default function AdSlot({ slot }: { slot?: string }) {
   return (
     <div className="my-8">
       <p className="mb-1 text-center text-xs text-muted-foreground">إعلان</p>
-      <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-client={CLIENT} data-ad-slot={slot ?? SLOT} data-ad-format="auto" data-full-width-responsive="true" />
+      {multi ? (
+        <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-format="autorelaxed" data-ad-client={CLIENT} data-ad-slot={MULTI_SLOT} />
+      ) : inArticle ? (
+        <ins className="adsbygoogle block" style={{ display: "block", textAlign: "center" }} data-ad-layout="in-article" data-ad-format="fluid" data-ad-client={CLIENT} data-ad-slot={ARTICLE_SLOT} />
+      ) : feed ? (
+        <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-format="fluid" data-ad-layout-key={FEED_KEY} data-ad-client={CLIENT} data-ad-slot={FEED_SLOT} />
+      ) : (
+        <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-client={CLIENT} data-ad-slot={slot ?? SLOT} data-ad-format="auto" data-full-width-responsive="true" />
+      )}
     </div>
   );
 }
