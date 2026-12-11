@@ -2,7 +2,23 @@
 import difflib, re, sys, json
 sys.path.insert(0, '.')
 from specs import S
+try:
+    from specs9 import S9
+    S = S + S9
+except Exception: pass
+try:
+    from specs10 import S10
+    S = S + S10
+except Exception: pass
 from scenes import scene
+try:
+    from scenes10 import SC10
+except Exception: SC10 = {}
+_scene0 = scene
+def scene(n):
+    if n in SC10:
+        return "\n".join(f' <path class="{c}" d="{d}"/>' for c, d in SC10[n]())
+    return _scene0(n)
 
 def norm(w):
     w = re.sub(r'[ً-ٰٟـ،؟.,!:؛]', '', w)
@@ -81,7 +97,7 @@ def build(vid):
     h = h.replace(' <path class="s" id="desk" d="M60 830 H620"/>\n', '')
     # السؤال والخيارات
     h = re.sub(r'(id="q3"[^>]*>)[^<]*', r'\g<1>' + s['stem'], h)
-    for i, (L, o) in enumerate(zip('أبجد', s['opts']), 1):
+    for i, (L, o) in enumerate(zip('أبجد', s.get('show', s['opts'])), 1):
         h = re.sub(rf'(id="o{i}"[^>]*>)[^<]*', rf'\g<1>{L}) {o}', h)
     # علامات الصح والخطأ حسب الإجابة الصحيحة
     ok = s['ok'] + 1; top = lambda i: 585 + 93 * (i - 1)
@@ -104,7 +120,7 @@ def build(vid):
   <path class="s b" id="tk1" d="M280 140 l42 46 l86 -104" style="stroke-width:12"/>
   <path class="s" id="pyr" d="M110 380 H570" style="stroke-width:5"/>
  </svg>
- <div class="t" id="e0" style="top:430px;right:50px;font-size:{fs(s['opts'][s['ok']],50,44,38,16,22)}px;width:580px;color:#168477">✔ {s['opts'][s['ok']]}</div>
+ <div class="t" id="e0" style="top:430px;right:50px;font-size:{fs(s.get('show', s['opts'])[s['ok']],50,44,38,16,22)}px;width:580px;color:#168477">✔ {s.get('show', s['opts'])[s['ok']]}</div>
  <div class="t" id="e1" style="top:530px;right:50px;font-size:40px;width:580px">{s['e1']}</div>
  <div class="t" id="e1b" style="top:594px;right:50px;font-size:40px;width:580px">{s['e1b']}</div>
  <div class="t" id="e2" style="top:690px;right:50px;font-size:{fs(s['e2'],38,34,30,24,30)}px;width:580px;color:#168477">{s['e2']}</div>
