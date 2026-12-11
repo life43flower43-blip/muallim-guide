@@ -10,10 +10,18 @@ try:
     from specs10 import S10
     S = S + S10
 except Exception: pass
+try:
+    from specs11 import S11
+    S = S + S11
+except Exception: pass
 from scenes import scene
 try:
     from scenes10 import SC10
 except Exception: SC10 = {}
+try:
+    from scenes11 import SC11
+    SC10 = {**SC10, **SC11}
+except Exception: pass
 _scene0 = scene
 def scene(n):
     if n in SC10:
