@@ -75,6 +75,9 @@ else:
         arts.append((f["date"], p.stem, f["title"], f.get("description", "")))
     arts.sort(); i = state["article"]
     if i >= len(arts): print("لا مقالات جديدة"); sys.exit(0)
+    skip = set(open("fb/skip-articles.txt").read().split()) if os.path.exists("fb/skip-articles.txt") else set()
+    while i < len(arts) and arts[i][1] in skip: i += 1
+    if i >= len(arts): print("لا مقالات جديدة"); sys.exit(0)
     d, slug, title, desc = arts[i]
     msg = f"{title}\n\n{desc[:220]}\n\nاقرأ المقال كاملًا: {SITE}/articles/{slug}\n\n#تربوي #معلمين #التعليم #الرخصة_المهنية"
     print("مقال", slug)
