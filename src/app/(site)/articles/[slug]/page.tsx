@@ -19,7 +19,7 @@ import HelpfulVote from "@/components/site/HelpfulVote";
 import { publicBank } from "@/lib/public-bank";
 import AdSlot from "@/components/site/AdSlot";
 import { ARTICLE_COVERS } from "@/lib/article-covers";
-import { ARTICLE_VIDEOS } from "@/lib/article-videos";
+import { ARTICLE_VIDEOS, YT_VIDEOS } from "@/lib/article-videos";
 import ReadProgress from "@/components/site/ReadProgress";
 import { withConceptLinks, conceptIdsInText } from "@/lib/concept-links";
 
@@ -88,6 +88,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // إعلان بعد كل ثلاثة أقسام من المقال
   const cuts = h2At.filter((_, i) => i > 0 && i % 3 === 0);
   const video = ARTICLE_VIDEOS[a.slug];
+  const ytVideos = YT_VIDEOS[a.slug] ?? [];
   const parts = [0, ...cuts].map((at, i, arr) => fullMd.slice(at, arr[i + 1] ?? fullMd.length));
   const jsonLd = [
     {
@@ -112,6 +113,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ...(video
       ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: video.title, description: video.description, thumbnailUrl: `${SITE_URL}${video.poster}`, contentUrl: `${SITE_URL}${video.src}`, uploadDate: video.uploadDate, duration: video.duration, inLanguage: "ar" }]
       : []),
+    ...ytVideos.map((y) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: y.title, description: y.description, thumbnailUrl: `https://i.ytimg.com/vi/${y.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${y.id}`, uploadDate: y.uploadDate, duration: y.duration, inLanguage: "ar" })),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -170,6 +172,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div key={k}>
                 {k > 0 && <AdSlot inArticle />}
                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
+                {k === parts.length - 1 && ytVideos.map((y) => (
+                  <figure key={y.id} className="mx-auto my-8 max-w-[340px]">
+                    <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">شاهد الحل في دقيقة</p>
+                    <iframe src={`https://www.youtube-nocookie.com/embed/${y.id}`} title={y.title} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen className="aspect-[9/16] w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
+                    <a href={`https://www.youtube.com/shorts/${y.id}`} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13.5px] font-bold text-[#136F5C]">شاهده على يوتيوب</a>
+                  </figure>
+                ))}
                 {k === parts.length - 1 && video && (
                   <figure className="mx-auto my-8 max-w-[340px]">
                     <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">سؤال محلول بالفيديو</p>
