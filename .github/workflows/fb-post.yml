@@ -1,0 +1,57 @@
+name: نشر على فيسبوك
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "نص المنشور"
+        required: true
+      link:
+        description: "رابط يُرفق بالمنشور (اختياري)"
+        required: false
+        default: ""
+      video_file:
+        description: "مسار فيديو في المستودع (اختياري، مثل media/whiteboard/v8-final.mp4)"
+        required: false
+        default: ""
+      video_ref:
+        description: "الفرع الذي فيه الفيديو"
+        required: false
+        default: "media-voice"
+      check_only:
+        description: "فحص الاتصال فقط بلا نشر (true/false)"
+        required: false
+        default: "false"
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: فك تشفير الرمز
+        env:
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+        run: |
+          git fetch -q origin fb-token
+          git show origin/fb-token:fb/page.enc > /tmp/page.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -in /tmp/page.enc -out /tmp/page.txt -pass env:FB_APP_SECRET
+          echo "::add-mask::$(sed -n 2p /tmp/page.txt)"
+      - name: نشر
+        env:
+          MSG: ${{ inputs.message }}
+          LINK: ${{ inputs.link }}
+          VFILE: ${{ inputs.video_file }}
+          VREF: ${{ inputs.video_ref }}
+          CHECK: ${{ inputs.check_only }}
+        run: |
+          PID=$(sed -n 1p /tmp/page.txt); TOK=$(sed -n 2p /tmp/page.txt)
+          if [ "$CHECK" = "true" ]; then
+            curl -s --get "https://graph.facebook.com/v21.0/$PID" --data-urlencode "fields=name,fan_count" --data-urlencode "access_token=$TOK"; echo; exit 0
+          fi
+          if [ -n "$VFILE" ]; then
+            git fetch -q origin "$VREF" && git checkout FETCH_HEAD -- "$VFILE"
+            R=$(curl -s -X POST "https://graph-video.facebook.com/v21.0/$PID/videos" --form-string "access_token=$TOK" --form-string "description=$MSG" -F "source=@$VFILE")
+          elif [ -n "$LINK" ]; then
+            R=$(curl -s -X POST "https://graph.facebook.com/v21.0/$PID/feed" --form-string "access_token=$TOK" --form-string "message=$MSG" --form-string "link=$LINK")
+          else
+            R=$(curl -s -X POST "https://graph.facebook.com/v21.0/$PID/feed" --form-string "access_token=$TOK" --form-string "message=$MSG")
+          fi
+          echo "$R" | python3 -c "import sys,json; d=json.load(sys.stdin); print('تم النشر، المعرّف:', d.get('id')) if 'id' in d else (print('فشل:', d.get('error',{}).get('message')), sys.exit(1))"
