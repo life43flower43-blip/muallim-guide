@@ -79,4 +79,12 @@ else:
     msg = f"{title}\n\n{desc[:220]}\n\nاقرأ المقال كاملًا: {SITE}/articles/{slug}\n\n#تربوي #معلمين #التعليم #الرخصة_المهنية"
     print("مقال", slug)
     if not DRY:
-        print("تم النشر:", post_feed(msg, f"{SITE}/articles/{slug}")["id"]); state["article"] = i + 1; save_state(state)
+        cover = f"public/covers/{slug}.jpg"
+        if os.path.exists(cover):
+            r = sh("curl", "-s", "-X", "POST", f"https://graph.facebook.com/v21.0/{PID}/photos", "--form-string", f"access_token={TOK}", "--form-string", f"caption={msg}", "-F", f"source=@{cover}")
+            d = json.loads(r.stdout or "{}")
+            if "id" not in d: print("فشل:", d.get("error", {}).get("message")); sys.exit(1)
+            print("تم النشر:", d["id"])
+        else:
+            print("تم النشر:", post_feed(msg, f"{SITE}/articles/{slug}")["id"])
+        state["article"] = i + 1; save_state(state)
