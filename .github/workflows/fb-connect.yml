@@ -1,0 +1,62 @@
+name: ربط صفحة فيسبوك
+on:
+  workflow_dispatch:
+    inputs:
+      page_id:
+        description: "رقم الصفحة (اتركه فارغًا لعرض الصفحات فقط)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تحويل الرمز وجلب الصفحات
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+          PAGE_ID: ${{ inputs.page_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          def get(url):
+              try:
+                  return json.load(urllib.request.urlopen(url, timeout=60))
+              except urllib.error.HTTPError as e:
+                  body = json.loads(e.read().decode() or "{}")
+                  err = body.get("error", {})
+                  print("خطأ من فيسبوك:", err.get("code"), err.get("message"))
+                  raise SystemExit(1)
+          q = urllib.parse.urlencode({"grant_type": "fb_exchange_token", "client_id": os.environ["FB_APP_ID"],
+              "client_secret": os.environ["FB_APP_SECRET"], "fb_exchange_token": os.environ["FB_USER_TOKEN"]})
+          long = get("https://graph.facebook.com/v21.0/oauth/access_token?" + q)["access_token"]
+          print("::add-mask::" + long)
+          acc = get("https://graph.facebook.com/v21.0/me/accounts?" + urllib.parse.urlencode({"fields": "id,name,access_token", "limit": 100, "access_token": long}))["data"]
+          print("عدد الصفحات:", len(acc))
+          for a in acc:
+              print("-", a["id"], a["name"])
+              print("::add-mask::" + a["access_token"])
+          pid = os.environ.get("PAGE_ID", "").strip()
+          if pid:
+              page = next((a for a in acc if a["id"] == pid), None)
+              if not page:
+                  print("الصفحة غير موجودة"); raise SystemExit(1)
+              open("/tmp/page.txt", "w").write(page["id"] + "\n" + page["access_token"])
+              print("تم حفظ رمز الصفحة:", page["name"])
+          PY
+      - name: تشفير الرمز وحفظه
+        if: ${{ inputs.page_id != '' }}
+        env:
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+        run: |
+          mkdir -p /tmp/fbout/fb
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/page.txt -out /tmp/fbout/fb/page.enc -pass env:FB_APP_SECRET
+          cd /tmp/fbout
+          git init -q -b fb-token
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add fb/page.enc && git commit -q -m "رمز الصفحة (مشفر)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fb-token
+          echo "تم"
