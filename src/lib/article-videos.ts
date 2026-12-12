@@ -53,4 +53,13 @@ export const YT_VIDEOS: Record<string, YtVideo[]> = {
   "bandura-social-learning": [
     { id: "VDh--4Dr-p0", title: "رأى طفل زميله يُكافأ على ترتيب أدواته فقلّده، فما نوع التعلم؟", description: "سؤال محلول من أسئلة الرخصة المهنية: التعلم بالملاحظة عند باندورا مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT45S" },
   ],
+  "pavlov-classical-conditioning": [
+    { id: "Uwxm7auUSXk", title: "صار طالب يخاف من جرس الحصة لأنه ارتبط بالاختبارات، فما نوع التعلم؟", description: "سؤال محلول من أسئلة الرخصة المهنية: الاشتراط الكلاسيكي عند بافلوف مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT52S" },
+  ],
+  "diagnostic-assessment": [
+    { id: "IzPISmIz6tg", title: "اختبار قصير قبل بدء الوحدة لمعرفة مستوى الطلاب، فما نوع هذا التقويم؟", description: "سؤال محلول من أسئلة الرخصة المهنية: التقويم التشخيصي مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT38S" },
+  ],
+  "intrinsic-motivation": [
+    { id: "rsBi6bB035Y", title: "يقرأ طالب القصص كل مساء بدافع المتعة دون طلب أحد، فما نوع دافعيته؟", description: "سؤال محلول من أسئلة الرخصة المهنية: الدافعية الداخلية مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT45S" },
+  ],
 };
