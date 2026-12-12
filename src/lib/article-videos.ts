@@ -27,3 +27,30 @@ export const ARTICLE_VIDEOS: Record<string, ArticleVideo> = {
     duration: "PT45S",
   },
 };
+
+// فيديوهات يوتيوب القصيرة: «شاهد الحل في دقيقة» تظهر في نهاية المقال المناسب
+export type YtVideo = { id: string; title: string; description: string; uploadDate: string; duration: string };
+
+export const YT_VIDEOS: Record<string, YtVideo[]> = {
+  "piaget-stages": [
+    { id: "nidM52ZwJ3Y", title: "ينظّم طفل أشياء حسب اللون والحجم ويفكر بمنطق، فما مرحلته عند بياجيه؟", description: "سؤال محلول من أسئلة الرخصة المهنية: مرحلة العمليات المحسوسة عند بياجيه مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT50S" },
+  ],
+  "maslow-hierarchy-classroom": [
+    { id: "nbrvBxE28QM", title: "طالب جائع لا يستطيع التركيز، فأي حاجة عند ماسلو تُشبع أولًا؟", description: "سؤال محلول من أسئلة الرخصة المهنية: الحاجات الفسيولوجية في هرم ماسلو مع سبب خطأ كل خيار.", uploadDate: "2026-12-11", duration: "PT44S" },
+  ],
+  "skinner-operant-conditioning": [
+    { id: "mLoQCQvIo4c", title: "منع معلم طالبًا من الخروج وقت الاستراحة بعد إزعاجه زملاءه، فما اسم هذا الإجراء؟", description: "سؤال محلول من أسئلة الرخصة المهنية: العقاب السلبي في الاشتراط الإجرائي مع سبب خطأ كل خيار.", uploadDate: "2026-12-11", duration: "PT44S" },
+  ],
+  "multiple-intelligences-gardner": [
+    { id: "7VVOl1C-8_E", title: "طالب يحفظ الدرس إذا غنّاه بلحن، فأي ذكاء عند جاردنر يغلب عليه؟", description: "سؤال محلول من أسئلة الرخصة المهنية: الذكاء الموسيقي عند جاردنر مع سبب خطأ كل خيار.", uploadDate: "2026-12-11", duration: "PT47S" },
+  ],
+  "kohlberg-moral": [
+    { id: "mFX4NjWR0BU", title: "لا يضرب طالب زميله خوفًا من عقاب المعلم، فما مرحلته عند كولبرج؟", description: "سؤال محلول من أسئلة الرخصة المهنية: مرحلة العقاب والطاعة عند كولبرج مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT44S" },
+  ],
+  "erikson-stages": [
+    { id: "JjRJlFMp5jg", title: "طفل ابتدائي ينجز واجباته ويفخر بنجاحه، فما صراعه عند إريكسون؟", description: "سؤال محلول من أسئلة الرخصة المهنية: صراع الاجتهاد مقابل الدونية عند إريكسون مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT53S" },
+  ],
+  "bandura-social-learning": [
+    { id: "VDh--4Dr-p0", title: "رأى طفل زميله يُكافأ على ترتيب أدواته فقلّده، فما نوع التعلم؟", description: "سؤال محلول من أسئلة الرخصة المهنية: التعلم بالملاحظة عند باندورا مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT45S" },
+  ],
+};
