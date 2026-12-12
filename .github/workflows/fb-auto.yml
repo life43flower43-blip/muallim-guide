@@ -1,12 +1,13 @@
 name: نشر تلقائي على فيسبوك
 on:
   schedule:
-    - cron: "0 5 * * *"
-    - cron: "0 8,13,18 * * *"
+    - cron: "0 5,10 * * *"
+    - cron: "0 8,12 * * *"
+    - cron: "0 15,18 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "video أو article"
+        description: "video أو article أو photo"
         required: true
         default: "video"
       dry:
@@ -37,5 +38,5 @@ jobs:
           MODE_IN: ${{ inputs.mode }}
           SCHED: ${{ github.event.schedule }}
         run: |
-          if [ -n "$MODE_IN" ]; then M="$MODE_IN"; elif [ "$SCHED" = "0 5 * * *" ]; then M=article; else M=video; fi
+          if [ -n "$MODE_IN" ]; then M="$MODE_IN"; elif [ "$SCHED" = "0 5,10 * * *" ]; then M=article; elif [ "$SCHED" = "0 8,12 * * *" ]; then M=photo; else M=video; fi
           python3 scripts/fb_auto.py "$M"

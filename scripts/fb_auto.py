@@ -45,7 +45,16 @@ def post_video(path, message):
     return d
 
 state = load_state()
-if MODE == "video":
+if MODE == "photo":
+    ph = json.load(open("fb/photos.json")) if os.path.exists("fb/photos.json") else []; i = state.get("photo", 0)
+    if i >= len(ph): print("لا صور جاهزة بعد"); sys.exit(0)
+    x = ph[i]; print("صورة", x["file"])
+    if not DRY:
+        r = sh("curl", "-s", "-X", "POST", f"https://graph.facebook.com/v21.0/{PID}/photos", "--form-string", f"access_token={TOK}", "--form-string", f"caption={x['message']}", "-F", f"source=@{x['file']}")
+        d = json.loads(r.stdout or "{}")
+        if "id" not in d: print("فشل:", d.get("error", {}).get("message")); sys.exit(1)
+        print("تم النشر:", d["id"]); state["photo"] = i + 1; save_state(state)
+elif MODE == "video":
     q = json.load(open("fb/queue.json")); i = state["video"]
     if i >= len(q): print("انتهى الطابور"); sys.exit(0)
     x = q[i]; head = x["title"].split(" | ")[0]
