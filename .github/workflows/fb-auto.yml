@@ -1,0 +1,41 @@
+name: نشر تلقائي على فيسبوك
+on:
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "0 8,13,18 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "video أو article"
+        required: true
+        default: "video"
+      dry:
+        description: "تجربة بلا نشر (true/false)"
+        required: false
+        default: "false"
+concurrency: fb-auto
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: فك تشفير الرمز
+        env:
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+        run: |
+          git fetch -q origin fb-token
+          git show origin/fb-token:fb/page.enc > /tmp/page.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -in /tmp/page.enc -out /tmp/page.txt -pass env:FB_APP_SECRET
+          echo "::add-mask::$(sed -n 2p /tmp/page.txt)"
+      - name: نشر
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+          MODE_IN: ${{ inputs.mode }}
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$MODE_IN" ]; then M="$MODE_IN"; elif [ "$SCHED" = "0 5 * * *" ]; then M=article; else M=video; fi
+          python3 scripts/fb_auto.py "$M"
