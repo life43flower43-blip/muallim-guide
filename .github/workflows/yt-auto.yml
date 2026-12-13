@@ -1,0 +1,24 @@
+name: رفع تلقائي إلى يوتيوب
+on:
+  schedule:
+    - cron: "17 3,6,9,12,15,18 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "enable أو disable أو pointer=12 (اتركه فارغًا لرفع التالي)"
+        required: false
+        default: ""
+concurrency: yt-auto
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/yt_auto.py
+        env:
+          ACTION: ${{ inputs.action }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
