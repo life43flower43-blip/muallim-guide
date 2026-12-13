@@ -1,0 +1,66 @@
+"""رفع الفيديو التالي من الطابور إلى يوتيوب (علنًا). المؤشر في فرع yt-state.
+لا يعمل إلا إذا وُجد الملف go في الفرع yt-state؛ ولا يرفع إلا فيديو مدته بين ٣٠ و٦٠ ثانية."""
+import json, os, subprocess, sys
+
+def sh(*a, **k):
+    return subprocess.run(a, capture_output=True, text=True, **k)
+
+def state_commit(files, msg):
+    """يكتب ملفات في فرع yt-state (ينشئه إن لم يوجد)."""
+    sh("git", "config", "user.name", "github-actions")
+    sh("git", "config", "user.email", "github-actions@users.noreply.github.com")
+    have = sh("git", "fetch", "-q", "origin", "yt-state").returncode == 0
+    sh("rm", "-rf", "/tmp/ys"); sh("git", "worktree", "prune")
+    if have:
+        sh("git", "worktree", "add", "-f", "--detach", "/tmp/ys", "origin/yt-state")
+    else:
+        sh("git", "worktree", "add", "-f", "--detach", "/tmp/ys", "HEAD")
+        sh("git", "-C", "/tmp/ys", "checkout", "-q", "--orphan", "yt-state")
+        sh("git", "-C", "/tmp/ys", "rm", "-rfq", ".")
+    if not have and "pointer" not in files:
+        files = {**files, "pointer": "12"}
+    for k, v in files.items():
+        if v is None:
+            sh("rm", "-f", "/tmp/ys/" + k)
+        else:
+            open("/tmp/ys/" + k, "w").write(v)
+    sh("git", "-C", "/tmp/ys", "add", "-A")
+    sh("git", "-C", "/tmp/ys", "commit", "-q", "-m", msg)
+    return sh("git", "-C", "/tmp/ys", "push", "origin", "HEAD:yt-state")
+
+act = os.environ.get("ACTION", "")
+if act:
+    if act == "enable": print(state_commit({"go": "1"}, "تفعيل").stderr[-200:])
+    elif act == "disable": print(state_commit({"go": None}, "إيقاف").stderr[-200:])
+    elif act.startswith("pointer="): print(state_commit({"pointer": act.split("=")[1]}, "مؤشر").stderr[-200:])
+    sys.exit(0)
+if sh("git", "fetch", "-q", "origin", "yt-state").returncode != 0:
+    state_commit({"pointer": "12"}, "بذرة"); print("أُنشئ yt-state؛ فعّل الرفع بتشغيل الإجراء enable"); sys.exit(0)
+def show(name):
+    r = sh("git", "show", f"origin/yt-state:{name}")
+    return r.stdout.strip() if r.returncode == 0 else None
+if show("go") is None:
+    print("الرفع التلقائي غير مفعّل"); sys.exit(0)
+n = int(show("pointer") or "0")
+q = json.load(open("yt/queue.json", encoding="utf-8"))
+if n >= len(q):
+    print("انتهى الطابور"); sys.exit(0)
+x = q[n]; vid = x["id"]; t = x["title"]; head = t.split(" | ")[0]
+path = f"media/whiteboard/v{vid}-final.mp4"
+r = sh("git", "fetch", "-q", "origin", "media-voice")
+r = sh("git", "checkout", "FETCH_HEAD", "--", path)
+if r.returncode != 0:
+    print("الملف غير موجود:", path, r.stderr[:200]); sys.exit(1)
+d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout.strip() or 0)
+if not 30 <= d <= 60:
+    print("مدة غير صحيحة", d, "لن يُرفع"); sys.exit(1)
+desc = (head + "\n\nشاركنا إجابتك في التعليقات، ثم شاهد الحل مع شرح سبب خطأ كل خيار.\n"
+        "تدرّب على آلاف الأسئلة مجانًا في تطبيق وموقع تربوي: https://tarbawye.com\n"
+        "تابع القناة ليصلك سؤال جديد كل يوم.\n\n" + x["tags"] +
+        " #اختبار_الرخصة_المهنية #رخصة_المعلم #معلمين #تربوي #التعليم")
+env = dict(os.environ, PRIVACY="public", PUBLISH_AT="")
+r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env)
+if r.returncode != 0:
+    sys.exit(r.returncode)
+p = state_commit({"pointer": str(n + 1)}, f"رُفع v{vid}")
+print("رُفع v%s ← المؤشر %d" % (vid, n + 1), p.stderr[-200:])
