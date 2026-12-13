@@ -1,9 +1,7 @@
 name: نشر تلقائي على فيسبوك
 on:
   schedule:
-    - cron: "0 5,10 * * *"
-    - cron: "0 8,12 * * *"
-    - cron: "0 15,18 * * *"
+    - cron: "7 5,8,10,12,15,18 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -38,5 +36,13 @@ jobs:
           MODE_IN: ${{ inputs.mode }}
           SCHED: ${{ github.event.schedule }}
         run: |
-          if [ -n "$MODE_IN" ]; then M="$MODE_IN"; elif [ "$SCHED" = "0 5,10 * * *" ]; then M=article; elif [ "$SCHED" = "0 8,12 * * *" ]; then M=photo; else M=video; fi
+          H=$(date -u +%-H)
+          if [ -n "$MODE_IN" ]; then M="$MODE_IN"
+          elif [ $H -ge 4 ] && [ $H -le 6 ]; then M=article
+          elif [ $H -ge 7 ] && [ $H -le 9 ]; then M=video
+          elif [ $H -ge 10 ] && [ $H -le 11 ]; then M=article
+          elif [ $H -ge 12 ] && [ $H -le 14 ]; then M=video
+          elif [ $H -ge 15 ] && [ $H -le 17 ]; then M=photo
+          else M=video; fi
+          echo "الوضع: $M"
           python3 scripts/fb_auto.py "$M"
