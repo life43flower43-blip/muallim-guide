@@ -43,14 +43,17 @@ if show("go") is None:
     print("الرفع التلقائي غير مفعّل"); sys.exit(0)
 n = int(show("pointer") or "0")
 q = json.load(open("yt/queue.json", encoding="utf-8"))
-if n >= len(q):
-    print("انتهى الطابور"); sys.exit(0)
-x = q[n]; vid = x["id"]; t = x["title"]; head = t.split(" | ")[0]
-path = f"media/whiteboard/v{vid}-final.mp4"
-r = sh("git", "fetch", "-q", "origin", "media-voice")
-r = sh("git", "checkout", "FETCH_HEAD", "--", path)
-if r.returncode != 0:
-    print("الملف غير موجود:", path, r.stderr[:200]); sys.exit(1)
+sh("git", "fetch", "-q", "origin", "media-voice")
+done = set(json.loads(show("done") or "[]")) | {x["id"] for x in q[:n]}
+path = None
+for k, x in enumerate(q):
+    if x["id"] in done: continue
+    cand = f"media/whiteboard/v{x['id']}-final.mp4"
+    if sh("git", "checkout", "FETCH_HEAD", "--", cand).returncode == 0:
+        path = cand; break
+if path is None:
+    print("لا فيديو جاهز غير مرفوع الآن"); sys.exit(0)
+vid = x["id"]; t = x["title"]; head = t.split(" | ")[0]
 d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout.strip() or 0)
 if not 30 <= d <= 60:
     print("مدة غير صحيحة", d, "لن يُرفع"); sys.exit(1)
@@ -62,5 +65,5 @@ env = dict(os.environ, PRIVACY="public", PUBLISH_AT="")
 r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env)
 if r.returncode != 0:
     sys.exit(r.returncode)
-p = state_commit({"pointer": str(n + 1)}, f"رُفع v{vid}")
-print("رُفع v%s ← المؤشر %d" % (vid, n + 1), p.stderr[-200:])
+p = state_commit({"done": json.dumps(sorted(done | {vid}))}, f"رُفع v{vid}")
+print("رُفع v%s" % vid, p.stderr[-200:])
