@@ -32,6 +32,7 @@ act = os.environ.get("ACTION", "")
 if act:
     if act == "enable": print(state_commit({"go": "1"}, "تفعيل").stderr[-200:])
     elif act == "disable": print(state_commit({"go": None}, "إيقاف").stderr[-200:])
+    elif act.startswith("delete="): sys.exit(subprocess.run([sys.executable, "scripts/yt_delete.py", act.split("=")[1]]).returncode)
     elif act.startswith("pointer="): print(state_commit({"pointer": act.split("=")[1]}, "مؤشر").stderr[-200:])
     sys.exit(0)
 if sh("git", "fetch", "-q", "origin", "yt-state").returncode != 0:
