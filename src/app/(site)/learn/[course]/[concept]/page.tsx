@@ -14,6 +14,7 @@ import { ad } from "@/lib/arabic";
 import { courseMeta } from "@/lib/site-nav";
 import { CatBadge, ConceptList, Crumbs, paragraphs, SectionTitle, ShareRow, TelegramCard, Thumb, WithSidebar } from "@/components/site/Blocks";
 import { photoFor } from "@/components/site/Cover";
+import { relatedArticles } from "@/lib/articles";
 import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
 import depthData from "../../../../../../content/concept-depth.json";
@@ -100,6 +101,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
     url: `${SITE_URL}/learn/${course}/${c.id}`,
   };
 
+  const related = relatedArticles(c.title);
   const m = courseMeta(course);
   const path = `/learn/${course}/${c.id}`;
   // الصورة الثانية للمفهوم تُدرج في منتصف أقسام الشرح (أو بعد الشرح إن لم توجد أقسام)
@@ -251,6 +253,19 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
               <h2 className="mb-3 font-display text-[21px] font-extrabold">اختبر فهمك</h2>
               {/* اختبار تفاعلي: يختار الطالب إجابته فيُصحَّح فورًا مع الشرح */}
               <QuizRunner questions={quiz} title="اختبر فهمك" onConceptPage />
+            </section>
+          )}
+
+          {related.length > 0 && (
+            <section>
+              <h2 className="mb-3 font-display text-[21px] font-extrabold">اقرأ أكثر</h2>
+              <ul className="space-y-2">
+                {related.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/articles/${a.slug}`} className="block rounded-xl border border-[#E2ECE6] px-4 py-3 font-bold leading-7 text-[#168477] hover:bg-[#F7FAF8]">{a.title} ←</Link>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
