@@ -5,7 +5,6 @@ import Script from "next/script";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { SITE_URL, YOUTUBE_URL, TELEGRAM_URL, FACEBOOK_URL } from "@/lib/public-bank";
 import AppBar from "@/components/site/AppBar";
-import CopyGuard from "@/components/site/CopyGuard";
 
 const ADS = ADSENSE_CLIENT;
 
@@ -45,7 +44,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <div data-chrome className="contents"><SiteHeader /></div>
       <main className="mx-auto max-w-6xl select-none px-4 pb-24 pt-6 md:pb-6 [&_input]:select-text [&_textarea]:select-text">{children}</main>
       <div data-chrome className="contents"><SiteFooter /><AppBar /></div>
-      <CopyGuard />
     </div>
   );
 }
