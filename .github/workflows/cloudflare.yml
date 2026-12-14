@@ -74,6 +74,7 @@ jobs:
           S_TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
           S_RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           S_RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          S_GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           S_GMAIL_USER: ${{ secrets.GMAIL_USER }}
           S_GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
