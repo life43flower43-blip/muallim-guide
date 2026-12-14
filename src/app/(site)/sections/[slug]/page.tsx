@@ -31,6 +31,7 @@ export default async function SectionPage({ params }: { params: Promise<{ slug: 
         <div className="space-y-6 p-5 sm:p-7">
           <h1 className="font-display text-[30px] font-extrabold">{s.title}</h1>
           <p className="text-[18px] leading-9 text-[#24403A]">{s.lead}</p>
+          {s.more?.map((m) => <p key={m} className="text-[17px] leading-[1.95] text-[#24403A]">{m}</p>)}
           <AdSlot />
           <section>
             <h2 className="mb-3 font-display text-[20px] font-extrabold">ماذا تجد في هذا القسم؟</h2>
