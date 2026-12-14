@@ -91,6 +91,21 @@ const worker = {
   },
   async scheduled(event: { cron: string; scheduledTime: number }, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
     g.__waitUntil = (p) => ctx.waitUntil(p);
+    if (event.cron === "22 */3 * * *") {
+      // تشغيل رفع يوتيوب من كلاودفلير لأن مجدول GitHub يتأخر
+      const tok = process.env.GH_DISPATCH_TOKEN;
+      if (tok) {
+        for (const wf of ["yt-auto.yml"]) {
+          const r = await fetch(`https://api.github.com/repos/life43flower43-blip/muallim-guide/actions/workflows/${wf}/dispatches`, {
+            method: "POST",
+            headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github+json", "user-agent": "cloudflare-cron", "content-type": "application/json" },
+            body: JSON.stringify({ ref: "main" }),
+          });
+          console.log("dispatch", wf, r.status);
+        }
+      }
+      return;
+    }
     const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://tarbawye.com").replace(/\/$/, "");
     for (const p of cronPaths(event.cron, new Date(event.scheduledTime))) {
       const req = new Request(site + p, { headers: { authorization: `Bearer ${process.env.CRON_SECRET ?? ""}`, "user-agent": "cloudflare-cron" } });
