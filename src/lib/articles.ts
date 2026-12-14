@@ -143,3 +143,21 @@ export function arDate(iso: string) {
     return iso;
   }
 }
+
+const STOP = new Set(["كيف", "ماذا", "لماذا", "هل", "التي", "الذي", "على", "إلى", "عن", "في", "من", "مع", "أمثلة", "شرح", "مبسط", "مفهوم", "نظرية", "استراتيجية"]);
+const norm = (w: string) => w.replace(/^(ال|وال|بال|لل)/, "").replace(/[ًٌٍَُِّْ]/g, "");
+const toks = (s: string) => Array.from(new Set(s.split(/[^ء-ي0-9]+/).map(norm).filter((w) => w.length >= 4 && !STOP.has(w))));
+let _idx: { a: Article; t: string[]; g: string[]; d: string }[] | null = null;
+
+/** مقالات ذات صلة بمفهوم: تطابق كلمات عنوانه مع عناوين المقالات ووسومها، لروابط داخلية بين الدروس والمقالات */
+export function relatedArticles(title: string, n = 3): Article[] {
+  if (!_idx) _idx = allArticles().map((a) => ({ a, t: toks(a.title), g: toks(a.tags.join(" ")), d: a.description }));
+  const k = toks(title);
+  if (!k.length) return [];
+  return _idx
+    .map(({ a, t, g, d }) => ({ a, s: k.reduce((s, w) => s + (t.includes(w) ? 3 : 0) + (g.includes(w) ? 2 : 0) + (d.includes(w) ? 1 : 0), 0) }))
+    .filter((x) => x.s >= 5)
+    .sort((x, y) => y.s - x.s || y.a.date.localeCompare(x.a.date))
+    .slice(0, n)
+    .map((x) => x.a);
+}
