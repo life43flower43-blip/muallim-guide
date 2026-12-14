@@ -42,6 +42,10 @@ def show(name):
     return r.stdout.strip() if r.returncode == 0 else None
 if show("go") is None:
     print("الرفع التلقائي غير مفعّل"); sys.exit(0)
+import time
+last = float(show("last") or 0)
+if time.time() - last < 2.4 * 3600 and not os.environ.get("FORCE"):
+    print("لم تمضِ ٣ ساعات على آخر رفع"); sys.exit(0)
 n = int(show("pointer") or "0")
 q = json.load(open("yt/queue.json", encoding="utf-8"))
 sh("git", "fetch", "-q", "origin", "media-voice")
@@ -66,5 +70,5 @@ env = dict(os.environ, PRIVACY="public", PUBLISH_AT="")
 r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env)
 if r.returncode != 0:
     sys.exit(r.returncode)
-p = state_commit({"done": json.dumps(sorted(done | {vid}))}, f"رُفع v{vid}")
+p = state_commit({"done": json.dumps(sorted(done | {vid})), "last": str(time.time())}, f"رُفع v{vid}")
 print("رُفع v%s" % vid, p.stderr[-200:])

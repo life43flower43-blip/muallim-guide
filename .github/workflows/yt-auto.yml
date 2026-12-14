@@ -1,7 +1,7 @@
 name: رفع تلقائي إلى يوتيوب
 on:
   schedule:
-    - cron: "17 3,6,9,12,15,18 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -20,6 +20,7 @@ jobs:
       - run: python3 scripts/yt_auto.py
         env:
           ACTION: ${{ inputs.action }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
