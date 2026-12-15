@@ -31,7 +31,7 @@ export const ARTICLE_VIDEOS: Record<string, ArticleVideo> = {
 // فيديوهات يوتيوب القصيرة: «شاهد الحل في دقيقة» تظهر في نهاية المقال المناسب
 export type YtVideo = { id: string; title: string; description: string; uploadDate: string; duration: string };
 
-export const YT_VIDEOS: Record<string, YtVideo[]> = {
+const YT_MANUAL: Record<string, YtVideo[]> = {
   "piaget-stages": [
     { id: "nidM52ZwJ3Y", title: "ينظّم طفل أشياء حسب اللون والحجم ويفكر بمنطق، فما مرحلته عند بياجيه؟", description: "سؤال محلول من أسئلة الرخصة المهنية: مرحلة العمليات المحسوسة عند بياجيه مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT50S" },
   ],
@@ -63,3 +63,15 @@ export const YT_VIDEOS: Record<string, YtVideo[]> = {
     { id: "rsBi6bB035Y", title: "يقرأ طالب القصص كل مساء بدافع المتعة دون طلب أحد، فما نوع دافعيته؟", description: "سؤال محلول من أسئلة الرخصة المهنية: الدافعية الداخلية مع سبب خطأ كل خيار.", uploadDate: "2026-12-12", duration: "PT45S" },
   ],
 };
+
+// المرفوعة تلقائيًا (scripts/yt-site-videos.mjs) تُضاف إلى اليدوية دون تكرار
+import AUTO from "./yt-auto-videos.json";
+export const YT_VIDEOS: Record<string, YtVideo[]> = (() => {
+  const out: Record<string, YtVideo[]> = {};
+  for (const [slug, list] of Object.entries(YT_MANUAL)) out[slug] = [...list];
+  for (const [slug, list] of Object.entries(AUTO as Record<string, YtVideo[]>)) {
+    const cur = (out[slug] ||= []);
+    for (const v of list) if (!cur.some((c) => c.id === v.id)) cur.push(v);
+  }
+  return out;
+})();

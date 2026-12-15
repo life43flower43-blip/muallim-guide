@@ -32,6 +32,15 @@ act = os.environ.get("ACTION", "")
 if act:
     if act == "enable": print(state_commit({"go": "1"}, "تفعيل").stderr[-200:])
     elif act == "disable": print(state_commit({"go": None}, "إيقاف").stderr[-200:])
+    elif act == "backfill":
+        r = sh(sys.executable, "scripts/yt_ids_backfill.py")
+        if r.returncode != 0: print(r.stderr[-300:]); sys.exit(1)
+        old = {}
+        sh("git", "fetch", "-q", "origin", "yt-state")
+        h = sh("git", "show", "origin/yt-state:ids")
+        if h.returncode == 0 and h.stdout.strip(): old = json.loads(h.stdout)
+        old.update(json.loads(r.stdout.strip().splitlines()[-1]))
+        print(state_commit({"ids": json.dumps(old, ensure_ascii=False)}, "معرّفات يوتيوب").stderr[-200:], len(old))
     elif act.startswith("delete="): sys.exit(subprocess.run([sys.executable, "scripts/yt_delete.py", act.split("=")[1]]).returncode)
     elif act.startswith("pointer="): print(state_commit({"pointer": act.split("=")[1]}, "مؤشر").stderr[-200:])
     sys.exit(0)
@@ -67,8 +76,15 @@ desc = (head + "\n\nشاركنا إجابتك في التعليقات، ثم ش�
         "تابع القناة ليصلك سؤال جديد كل يوم.\n\n" + x["tags"] +
         " #اختبار_الرخصة_المهنية #رخصة_المعلم #معلمين #تربوي #التعليم")
 env = dict(os.environ, PRIVACY="public", PUBLISH_AT="")
-r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env)
+r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env, capture_output=True, text=True)
+print(r.stdout, end="")
 if r.returncode != 0:
+    print(r.stderr[-300:], file=sys.stderr)
     sys.exit(r.returncode)
-p = state_commit({"done": json.dumps(sorted(done | {vid})), "last": str(time.time())}, f"رُفع v{vid}")
+# نحفظ معرّف يوتيوب ليظهر الفيديو في مقاله بالموقع (يُبنى مع النشر الليلي)
+ids = json.loads(show("ids") or "{}")
+mm = __import__("re").search(r"المعرّف: (\S+)", r.stdout)
+if mm:
+    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": time.strftime("%Y-%m-%d")}
+p = state_commit({"done": json.dumps(sorted(done | {vid})), "last": str(time.time()), "ids": json.dumps(ids, ensure_ascii=False)}, f"رُفع v{vid}")
 print("رُفع v%s" % vid, p.stderr[-200:])

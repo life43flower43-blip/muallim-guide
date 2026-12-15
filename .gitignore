@@ -69,3 +69,4 @@ server.log
 .dev.vars
 .wrangler
 /out
+yt/ids.json
