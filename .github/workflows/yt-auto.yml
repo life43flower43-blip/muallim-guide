@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "enable أو disable أو pointer=12 (اتركه فارغًا لرفع التالي)"
+        description: "enable أو disable أو backfill أو pointer=12 (اتركه فارغًا لرفع التالي)"
         required: false
         default: ""
 concurrency: yt-auto
