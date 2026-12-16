@@ -39,7 +39,7 @@ function pageDate(p: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const b = publicBank();
   const fixed = ["", "/learn", "/articles", "/practice-test", "/license-questions", "/license-guide", "/standards", "/license-calculator", "/weekly-test", "/teacher-exams", "/specialized", ...SPECIALTIES.map((x) => `/specialized/${x.slug}`), "/tatbeeq", "/misconceptions", "/classroom-problems", "/mind-maps", "/comparisons", "/glossary", "/sections", ...APP_SECTIONS.map((s) => `/sections/${s.slug}`), "/about", "/editorial-policy", "/privacy", "/terms", "/contact"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: pageDate(p), changeFrequency: "monthly" as const, priority: p === "/learn" ? 0.9 : 0.5 }));
-  const comparisons = COMPARISONS.map((c) => ({ url: `${SITE_URL}/comparisons/${c.slug}`, lastModified: maxDate(LM.files["src/lib/comparisons.ts"]), changeFrequency: "monthly" as const, priority: 0.5 }));
+  const comparisons = COMPARISONS.map((c) => ({ url: `${SITE_URL}/comparisons/${c.slug}`, lastModified: maxDate((LM as unknown as { cmp?: Record<string, string> }).cmp?.[c.slug] ?? LM.files["src/lib/comparisons.ts"]), changeFrequency: "monthly" as const, priority: 0.5 }));
   const courses = Object.keys(b.courses).map((id) => ({ url: `${SITE_URL}/learn/${id}`, lastModified: maxDate(...b.concepts.filter((c) => c.courseId === id).map((c) => LM.concepts[c.id])), changeFrequency: "monthly" as const, priority: 0.8 }));
   // الدروس الأغنى محتوى أولًا بأولوية أعلى، فيزحف إليها جوجل قبل الأقل
   const richness = (c: { id: string; explanation: string }) => c.explanation.length + (DEPTH[c.id] ?? []).reduce((n, x) => n + x.p.length, 0);

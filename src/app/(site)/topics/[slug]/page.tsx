@@ -1,5 +1,6 @@
 // صفحة موضوع: مقدمة مكتوبة له، ثم مقالاته ومفاهيمه وأسئلة تدريب عليه
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME, publicBank } from "@/lib/public-bank";
@@ -15,7 +16,11 @@ export function generateStaticParams() {
   return TOPICS.map((t) => ({ slug: t.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = topicBySlug((await params).slug);
   if (!t) return {};
   return {

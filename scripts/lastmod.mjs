@@ -9,6 +9,7 @@ import path from "path";
 const OUT = "src/lib/lastmod.json";
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 30, stdio: ["ignore", "pipe", "ignore"] });
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : { base: null, concepts: {}, hashes: {}, files: {} };
+prev.cmp ??= {}; prev.cmpHashes ??= {};
 
 let shallow = true;
 try { shallow = git("rev-parse", "--is-shallow-repository").trim() === "true"; } catch {}
@@ -29,8 +30,26 @@ for (const [sha, day] of commits) {
     if (prev.hashes[c.id] !== h) { prev.hashes[c.id] = h; prev.concepts[c.id] = day; }
   }
 }
+// المقارنات: بصمة كل مقارنة (نصها في ملفي البيانات وشرحها المعمّق) تُقارَن بين الإيداعات
+const CMP = ["src/lib/comparisons.ts", "src/lib/comparisons-more.ts"], CMPD = "content/comparison-depth.json";
+const cmpCommits = git("log", "--reverse", "--format=%H %cs", range, "--", ...CMP, CMPD).trim().split("\n").filter(Boolean).map((l) => l.split(" "));
+const raw = (sha, f) => { try { return git("show", `${sha}:${f}`); } catch { return ""; } };
+let cdepth = null;
+for (const [sha, day] of cmpCommits) {
+  cdepth = show(sha, CMPD) ?? cdepth;
+  for (const f of CMP) {
+    const txt = raw(sha, f);
+    const parts = txt.split(/(?=\bslug:\s*")/).slice(1);
+    for (const b of parts) {
+      const slug = /^slug:\s*"([^"]+)"/.exec(b)?.[1];
+      if (!slug) continue;
+      const h = createHash("md5").update(b.replace(/\s+/g, " ") + JSON.stringify(cdepth?.[slug] ?? "")).digest("hex").slice(0, 10);
+      if (prev.cmpHashes[slug] !== h) { prev.cmpHashes[slug] = h; prev.cmp[slug] = day; }
+    }
+  }
+}
 // ملفات الصفحات والبيانات
-const files = new Set(["src/lib/specialties.ts", "src/lib/comparisons.ts", "src/lib/site-problems.ts", "src/lib/topics.ts", "src/lib/site-nav.ts"]);
+const files = new Set(["src/lib/specialties.ts", "src/lib/comparisons.ts", "src/lib/comparisons-more.ts", "src/lib/site-problems.ts", "src/lib/topics.ts", "src/lib/site-nav.ts"]);
 const walk = (d) => { for (const n of readdirSync(d)) { const p = path.join(d, n); if (statSync(p).isDirectory()) walk(p); else if (n === "page.tsx") files.add(p); } };
 walk("src/app/(site)");
 for (const f of files) { const d = git("log", "-1", "--format=%cs", "--", f).trim(); if (d) prev.files[f] = d; }

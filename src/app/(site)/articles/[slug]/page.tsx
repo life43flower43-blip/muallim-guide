@@ -5,6 +5,7 @@ import { ARTICLE_REFS } from "@/lib/article-refs";
 import { REVIEWER, AUTHOR } from "@/lib/editorial";
 import { remarkHindiDigits } from "@/lib/hindi-digits";
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -41,7 +42,11 @@ function withCoverInside(md: string, slug: string, title: string): string {
   return i === -1 ? md + img : md.slice(0, i) + img + md.slice(i + 2);
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = articleBySlug((await params).slug);
   if (!a) return {};
   const url = `${SITE_URL}/articles/${a.slug}`;
@@ -51,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: a.description,
     keywords: a.tags,
     alternates: { canonical: url },
-    openGraph: { title: a.seoTitle ?? a.title, description: a.description, url, type: "article", locale: "ar_AR", siteName: "تربوي", publishedTime: a.date, modifiedTime: a.updated, tags: a.tags, images: [{ url: ARTICLE_COVERS.has(a.slug) ? `/covers/${a.slug}.jpg` : "/og.jpg" }] },
+    openGraph: { title: a.seoTitle ?? a.title, description: a.description, url, type: "article", locale: "ar_SA", siteName: "تربوي", publishedTime: a.date, modifiedTime: a.updated, tags: a.tags, images: [{ url: ARTICLE_COVERS.has(a.slug) ? `/covers/${a.slug}.jpg` : "/og.jpg" }] },
   };
 }
 

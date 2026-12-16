@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "تربوي | الإعداد المهني للمعلم",
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
   // صورة تظهر عند مشاركة أي رابط من الموقع في لينكدإن وإكس وواتساب
-  openGraph: { siteName: "تربوي", locale: "ar_AR", type: "website", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "تربوي: استعد لاختبار المعلمين وأنت تفهم" }] },
+  openGraph: { siteName: "تربوي", locale: "ar_SA", type: "website", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "تربوي: استعد لاختبار المعلمين وأنت تفهم" }] },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
   other: {
     // حظر نهائي على ترجمة الصفحة آليًا — المترجم التلقائي يشوّه النص العربي تمامًا

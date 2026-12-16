@@ -43,5 +43,7 @@ export const conceptQuestions = (id: string) => publicBank().questions.filter((q
 /** وصف قصير للصفحة من أول الشرح */
 export const summary = (t: string, n = 155) => {
   const s = t.replace(/\s+/g, " ").trim();
-  return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n)) + "…";
+  if (s.length <= n) return s;
+  const cut = s.slice(0, s.lastIndexOf(" ", n)).replace(/[\s،؛:,;\-–—(«"]+$/, "");
+  return cut;
 };
