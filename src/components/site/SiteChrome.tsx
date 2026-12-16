@@ -99,7 +99,7 @@ export function SiteHeader() {
       </ScrollHeader>
 
       {/* قائمة الأقسام الرئيسية */}
-      <nav className="bg-[#136F5C]">
+      <nav className="hidden bg-[#136F5C] md:block">
         <ul className="mx-auto flex max-w-6xl items-stretch overflow-x-auto px-2 md:overflow-visible text-[15px] font-bold text-white [scrollbar-width:none]">
           {MAIN_NAV.map((n) =>
             n.drop ? (
@@ -148,7 +148,7 @@ export function SiteFooter() {
             <p className="mt-2 text-[13.5px] leading-7">دليل عربي مجاني للمعلمين وطلاب كليات التربية، للاستعداد لاختبار الرخصة المهنية والتوظيف.</p>
           </div>
           <Link prefetch={false} href="/tatbeeq" className="inline-flex h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-[#168477] px-5 text-[14px] font-bold text-white md:self-auto">
-            <Smartphone className="h-4 w-4" /> حمّل تطبيق تربوي
+            <Smartphone className="h-4 w-4" /> أضف تربوي إلى شاشتك
           </Link>
         </div>
 

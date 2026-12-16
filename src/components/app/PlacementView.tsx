@@ -23,7 +23,7 @@ import {
   type ExamItem,
   type PlacementResult,
 } from "@/lib/exam-sim";
-import { COURSE_COLOR, COURSE_SHORT, OPTION_LETTERS, questionsOfCourse, questionById } from "@/lib/qbank";
+import { COURSE_COLOR, COURSE_SHORT, OPTION_LETTERS, questionsOfCourse, questionById, shownOptions } from "@/lib/qbank";
 import { orderUnseenFirst } from "@/lib/srs";
 import { useApp } from "@/lib/store";
 import { useUi } from "@/lib/ui-store";
@@ -197,7 +197,7 @@ export default function PlacementView() {
         <motion.div key={current.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
           <SceneCard className="font-bold">{current.question}</SceneCard>
           <div className="space-y-2.5">
-            {current.options.map((o, i) => (
+            {shownOptions(current).map((o, i) => (
               <OptionButton
                 key={i}
                 letter={current.options.length > 2 ? OPTION_LETTERS[i] : undefined}

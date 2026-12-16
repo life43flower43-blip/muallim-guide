@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link2, Copy, Share2, CheckCircle2, XCircle, Trophy, ClipboardPaste, Swords, ArrowLeft, Check } from "lucide-react";
-import { COURSES, COURSE_SHORT, questionById, conceptById, shuffle, questionsOfCourse, QUESTIONS } from "@/lib/qbank";
+import { COURSES, COURSE_SHORT, questionById, conceptById, shuffle, shownOptions, questionsOfCourse, QUESTIONS } from "@/lib/qbank";
 import { buildPeerLink, decodePeer, type PeerPayload } from "@/lib/peer";
 import { useApp } from "@/lib/store";
 import { useUi } from "@/lib/ui-store";
@@ -292,7 +292,7 @@ export default function PeerChallenge() {
           {concept && <Chip>{COURSE_SHORT[concept.courseId]}، {concept.chapter}</Chip>}
           <h2 className="font-display text-lg font-semibold leading-8">{q.question}</h2>
           <div className="space-y-3">
-            {q.options.map((o, i) => {
+            {shownOptions(q).map((o, i) => {
               const isSel = selected === o.text;
               let state: "idle" | "selected" | "correct" | "wrong" | "dim" = isSel ? "selected" : "idle";
               if (graded !== null) state = o.isCorrect ? "correct" : isSel ? "wrong" : "dim";
