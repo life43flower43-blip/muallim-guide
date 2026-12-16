@@ -1,5 +1,6 @@
 // صفحة مقال تربوي: غلاف، وبيانات، ونص منسق، ووسوم، ومشاركة، ومقالات ذات صلة
 import { topicForTag } from "@/lib/topics";
+import LINKS from "@/lib/lesson-article-links.json";
 import { ARTICLE_REFS } from "@/lib/article-refs";
 import { REVIEWER, AUTHOR } from "@/lib/editorial";
 import { remarkHindiDigits } from "@/lib/hindi-digits";
@@ -251,6 +252,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </article>
+
+      {((LINKS.article as Record<string, { c: string; i: string; t: string }[]>)[a.slug] ?? []).length > 0 && (
+        <section className="mt-8">
+          <SectionTitle title="تدرّب على الموضوع" />
+          <ul className="space-y-2">
+            {(LINKS.article as Record<string, { c: string; i: string; t: string }[]>)[a.slug].map((l) => (
+              <li key={l.i}><Link href={`/learn/${l.c}/${l.i}`} className="block rounded-xl border border-[#E2ECE6] px-4 py-3 font-bold leading-7 text-[#168477] hover:bg-[#F7FAF8]">{l.t} ←</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-8">
         <SectionTitle title="مقالات ذات صلة" more={{ href: "/articles", label: "كل المقالات" }} />

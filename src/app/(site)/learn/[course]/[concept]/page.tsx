@@ -16,7 +16,8 @@ import { ad } from "@/lib/arabic";
 import { courseMeta } from "@/lib/site-nav";
 import { CatBadge, ConceptList, Crumbs, paragraphs, SectionTitle, ShareRow, TelegramCard, Thumb, WithSidebar } from "@/components/site/Blocks";
 import { photoFor } from "@/components/site/Cover";
-import { relatedArticles } from "@/lib/articles";
+import { relatedArticles, articleBySlug } from "@/lib/articles";
+import LINKS from "@/lib/lesson-article-links.json";
 import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
 import depthData from "../../../../../../content/concept-depth.json";
@@ -103,7 +104,9 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
     url: `${SITE_URL}/learn/${course}/${c.id}`,
   };
 
-  const related = relatedArticles(c.title);
+  const mainSlug = (LINKS.lesson as Record<string, string>)[c.id];
+  const mainArticle = mainSlug ? articleBySlug(mainSlug) : undefined;
+  const related = mainArticle ? [mainArticle, ...relatedArticles(c.title).filter((x) => x.slug !== mainArticle.slug)].slice(0, 3) : relatedArticles(c.title);
   const m = courseMeta(course);
   const path = `/learn/${course}/${c.id}`;
   // الصورة الثانية للمفهوم تُدرج في منتصف أقسام الشرح (أو بعد الشرح إن لم توجد أقسام)

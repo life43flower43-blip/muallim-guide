@@ -1,0 +1,686 @@
+{
+"lesson": {
+"D1984": "critical-thinking",
+"D2062": "discussion-method",
+"D2084": "21st-century-skills",
+"D2093": "lifelong-learning",
+"NC015": "six-thinking-hats",
+"NC039": "digital-citizenship",
+"N502": "parents-communication",
+"N507": "school-leadership-styles",
+"N510": "educational-supervision",
+"C120": "ar-vr-education",
+"C181": "cooperative-learning",
+"C182": "bruner-discovery-learning",
+"C184": "self-directed-learning",
+"C189": "learning-disabilities-intro",
+"C212": "educational-supervision",
+"C217": "self-directed-learning",
+"C218": "self-directed-learning",
+"C221": "self-directed-learning",
+"C225": "self-directed-learning",
+"C237": "quality-education",
+"C253": "professional-learning-communities",
+"C257": "quality-education",
+"C263": "brainstorming-classroom",
+"C265": "project-based-learning",
+"C267": "flipped-classroom",
+"C475": "child-protection",
+"L105": "transformational-situational-leadership",
+"L111": "educational-supervision",
+"L114": "educational-supervision",
+"D1001": "differentiated-instruction",
+"D1004": "adhd-classroom",
+"D1005": "autism-classroom",
+"D927": "bandura-social-learning",
+"D999": "learning-styles-myth",
+"C049": "multiple-intelligences-gardner",
+"D1127": "test-anxiety",
+"D1891": "resilience-students",
+"C071": "forgetting-curve",
+"C077": "intrinsic-motivation",
+"D1204": "pavlov-classical-conditioning",
+"D1240": "metacognition-students",
+"D1242": "self-directed-learning",
+"D1245": "metacognition-students",
+"D1253": "learning-styles-myth",
+"D1255": "learning-styles-myth",
+"D1257": "differentiated-instruction",
+"D1259": "learning-disabilities-intro",
+"D1262": "adhd-classroom",
+"D1270": "cooperative-learning",
+"D1271": "inquiry-based-learning",
+"D1272": "problem-based-learning",
+"D1273": "flipped-classroom",
+"D1275": "effective-feedback",
+"D1283": "self-directed-learning",
+"D1465": "writing-objectives",
+"D1468": "transfer-of-learning",
+"D1474": "cooperative-learning",
+"D1478": "cooperative-learning",
+"D1484": "self-determination",
+"D1514": "project-based-learning",
+"NC006": "levels-of-processing",
+"NC007": "cognitive-load-theory",
+"NC012": "bloom-taxonomy-revised",
+"C092": "portfolio-assessment",
+"C281": "diagnostic-assessment",
+"C283": "summative-assessment",
+"C286": "student-self-assessment",
+"C294": "question-bank",
+"D1604": "summative-assessment",
+"D1635": "oral-assessment",
+"D1644": "portfolio-assessment",
+"D1671": "essay-questions",
+"D1682": "test-blueprint",
+"D1683": "test-blueprint",
+"D1690": "question-bank",
+"D1694": "test-item-analysis",
+"D1737": "dealing-with-cheating",
+"D1741": "test-anxiety",
+"D1743": "test-anxiety",
+"D1808": "reciprocal-teaching",
+"D1809": "think-pair-share",
+"D1811": "peer-tutoring",
+"D1829": "flipped-classroom",
+"N612": "5e-learning-cycle",
+"NC030": "jigsaw-strategy",
+"R101": "personality-traits-test",
+"N107": "learning-disabilities-intro",
+"N108": "dyslexia-classroom",
+"N109": "dysgraphia",
+"N110": "dyscalculia",
+"N210": "intellectual-disability-inclusion",
+"N211": "intellectual-disability-inclusion",
+"N301": "iep-individual-plan",
+"N302": "iep-individual-plan"
+},
+"article": {
+"critical-thinking": [
+{
+"c": "C1",
+"i": "D1984",
+"t": "التفكير الناقد"
+}
+],
+"discussion-method": [
+{
+"c": "C1",
+"i": "D2062",
+"t": "المناقشة الصفية وقواعدها"
+}
+],
+"21st-century-skills": [
+{
+"c": "C1",
+"i": "D2084",
+"t": "إطار مهارات القرن الحادي والعشرين"
+}
+],
+"lifelong-learning": [
+{
+"c": "C1",
+"i": "D2093",
+"t": "التعلم مدى الحياة"
+}
+],
+"six-thinking-hats": [
+{
+"c": "C1",
+"i": "NC015",
+"t": "القبعات الست للتفكير عند دي بونو"
+}
+],
+"digital-citizenship": [
+{
+"c": "C1",
+"i": "NC039",
+"t": "المواطنة الرقمية"
+}
+],
+"parents-communication": [
+{
+"c": "F1",
+"i": "N502",
+"t": "قنوات التواصل مع أولياء الأمور وأساليبه"
+}
+],
+"school-leadership-styles": [
+{
+"c": "F1",
+"i": "N507",
+"t": "أنماط القيادة المدرسية"
+}
+],
+"educational-supervision": [
+{
+"c": "F1",
+"i": "N510",
+"t": "أساليب الإشراف التربوي"
+},
+{
+"c": "G1",
+"i": "C212",
+"t": "الإشراف التربوي الحكومي"
+},
+{
+"c": "L1",
+"i": "L111",
+"t": "مفهوم الإشراف التربوي وأهدافه"
+},
+{
+"c": "L1",
+"i": "L114",
+"t": "أساليب الإشراف التربوي"
+}
+],
+"ar-vr-education": [
+{
+"c": "G1",
+"i": "C120",
+"t": "الواقع الافتراضي في التعليم"
+}
+],
+"cooperative-learning": [
+{
+"c": "G1",
+"i": "C181",
+"t": "التعلم التعاوني"
+},
+{
+"c": "M3",
+"i": "D1270",
+"t": "التعلم التعاوني وشروطه"
+},
+{
+"c": "M3",
+"i": "D1474",
+"t": "عناصر التعلم التعاوني الخمسة"
+},
+{
+"c": "M3",
+"i": "D1478",
+"t": "التقويم في التعلم التعاوني"
+}
+],
+"bruner-discovery-learning": [
+{
+"c": "G1",
+"i": "C182",
+"t": "التعلم بالاكتشاف"
+}
+],
+"self-directed-learning": [
+{
+"c": "G1",
+"i": "C184",
+"t": "التعلم الذاتي كاستراتيجية صفية"
+},
+{
+"c": "G1",
+"i": "C217",
+"t": "دافعية التعلم الذاتي"
+},
+{
+"c": "G1",
+"i": "C218",
+"t": "إدارة الوقت في التعلم الذاتي"
+},
+{
+"c": "G1",
+"i": "C221",
+"t": "التعلم الذاتي بالوسائط الرقمية"
+},
+{
+"c": "G1",
+"i": "C225",
+"t": "عوائق التعلم الذاتي وحلولها"
+}
+],
+"learning-disabilities-intro": [
+{
+"c": "G1",
+"i": "C189",
+"t": "صعوبات التعلم وأنواعها"
+},
+{
+"c": "M3",
+"i": "D1259",
+"t": "صعوبات التعلم"
+},
+{
+"c": "SE1",
+"i": "N107",
+"t": "محكات تحديد صعوبات التعلم"
+}
+],
+"quality-education": [
+{
+"c": "G1",
+"i": "C237",
+"t": "معايير جودة التعليم الإلكتروني"
+},
+{
+"c": "G1",
+"i": "C257",
+"t": "ثقافة الجودة في التعليم"
+}
+],
+"professional-learning-communities": [
+{
+"c": "G1",
+"i": "C253",
+"t": "مجتمعات التعلم المهنية"
+}
+],
+"brainstorming-classroom": [
+{
+"c": "G1",
+"i": "C263",
+"t": "العصف الذهني"
+}
+],
+"project-based-learning": [
+{
+"c": "G1",
+"i": "C265",
+"t": "التعلم القائم على المشروعات"
+},
+{
+"c": "M3",
+"i": "D1514",
+"t": "التعلم القائم على المشروع"
+}
+],
+"flipped-classroom": [
+{
+"c": "G1",
+"i": "C267",
+"t": "الصف المقلوب"
+},
+{
+"c": "M3",
+"i": "D1273",
+"t": "الصف المقلوب والتعلم المدمج"
+},
+{
+"c": "M5",
+"i": "D1829",
+"t": "الصف المقلوب تنفيذًا عمليًّا"
+}
+],
+"child-protection": [
+{
+"c": "G1",
+"i": "C475",
+"t": "حماية الطفل"
+}
+],
+"transformational-situational-leadership": [
+{
+"c": "L1",
+"i": "L105",
+"t": "القيادة التحويلية"
+}
+],
+"differentiated-instruction": [
+{
+"c": "M1",
+"i": "D1001",
+"t": "التعليم المتمايز استجابة للفروق"
+},
+{
+"c": "M3",
+"i": "D1257",
+"t": "مبادئ التعليم المتمايز في الصف"
+}
+],
+"adhd-classroom": [
+{
+"c": "M1",
+"i": "D1004",
+"t": "اضطراب فرط الحركة وتشتت الانتباه"
+},
+{
+"c": "M3",
+"i": "D1262",
+"t": "فرط الحركة وتشتت الانتباه وأثرهما في التعلم"
+}
+],
+"autism-classroom": [
+{
+"c": "M1",
+"i": "D1005",
+"t": "اضطراب طيف التوحد"
+}
+],
+"bandura-social-learning": [
+{
+"c": "M1",
+"i": "D927",
+"t": "نظرية التعلم الاجتماعي"
+}
+],
+"learning-styles-myth": [
+{
+"c": "M1",
+"i": "D999",
+"t": "أنماط التعلم"
+},
+{
+"c": "M3",
+"i": "D1253",
+"t": "أنماط التعلم الثلاثة"
+},
+{
+"c": "M3",
+"i": "D1255",
+"t": "توظيف أنماط التعلم بحذر"
+}
+],
+"multiple-intelligences-gardner": [
+{
+"c": "M2",
+"i": "C049",
+"t": "الذكاء المتعدد عند جاردنر"
+}
+],
+"test-anxiety": [
+{
+"c": "M2",
+"i": "D1127",
+"t": "قلق الاختبار"
+},
+{
+"c": "M4",
+"i": "D1741",
+"t": "قلق الاختبار"
+},
+{
+"c": "M4",
+"i": "D1743",
+"t": "أسباب قلق الاختبار عند الطلاب"
+}
+],
+"resilience-students": [
+{
+"c": "M2",
+"i": "D1891",
+"t": "المرونة النفسية"
+}
+],
+"forgetting-curve": [
+{
+"c": "M3",
+"i": "C071",
+"t": "منحنى النسيان عند إبنغهاوس"
+}
+],
+"intrinsic-motivation": [
+{
+"c": "M3",
+"i": "C077",
+"t": "الدافعية الداخلية والخارجية"
+}
+],
+"pavlov-classical-conditioning": [
+{
+"c": "M3",
+"i": "D1204",
+"t": "مكونات الإشراط الكلاسيكي عند بافلوف"
+}
+],
+"metacognition-students": [
+{
+"c": "M3",
+"i": "D1240",
+"t": "ما وراء المعرفة"
+},
+{
+"c": "M3",
+"i": "D1245",
+"t": "تنمية ما وراء المعرفة في الصف"
+}
+],
+"inquiry-based-learning": [
+{
+"c": "M3",
+"i": "D1271",
+"t": "التعلم بالاستقصاء"
+}
+],
+"problem-based-learning": [
+{
+"c": "M3",
+"i": "D1272",
+"t": "حل المشكلات"
+}
+],
+"effective-feedback": [
+{
+"c": "M3",
+"i": "D1275",
+"t": "التغذية الراجعة الفعالة وخصائصها"
+}
+],
+"writing-objectives": [
+{
+"c": "M3",
+"i": "D1465",
+"t": "صياغة الأهداف السلوكية الصفية"
+}
+],
+"transfer-of-learning": [
+{
+"c": "M3",
+"i": "D1468",
+"t": "أنواع انتقال أثر التعلم"
+}
+],
+"self-determination": [
+{
+"c": "M3",
+"i": "D1484",
+"t": "نظرية تقرير المصير عند ديسي ورايان"
+}
+],
+"levels-of-processing": [
+{
+"c": "M3",
+"i": "NC006",
+"t": "مستويات المعالجة (كريك ولوكهارت)"
+}
+],
+"cognitive-load-theory": [
+{
+"c": "M3",
+"i": "NC007",
+"t": "نظرية العبء المعرفي (سويلر)"
+}
+],
+"bloom-taxonomy-revised": [
+{
+"c": "M3",
+"i": "NC012",
+"t": "تصنيف بلوم المعدّل"
+}
+],
+"portfolio-assessment": [
+{
+"c": "M4",
+"i": "C092",
+"t": "ملف الإنجاز وبطاقاته"
+},
+{
+"c": "M4",
+"i": "D1644",
+"t": "ملف الإنجاز (البورتفوليو) ومكوناته"
+}
+],
+"diagnostic-assessment": [
+{
+"c": "M4",
+"i": "C281",
+"t": "التقويم التشخيصي"
+}
+],
+"summative-assessment": [
+{
+"c": "M4",
+"i": "C283",
+"t": "التقويم الختامي"
+},
+{
+"c": "M4",
+"i": "D1604",
+"t": "التقويم الختامي (التجميعي) وخصائصه"
+}
+],
+"student-self-assessment": [
+{
+"c": "M4",
+"i": "C286",
+"t": "التقويم الذاتي"
+}
+],
+"question-bank": [
+{
+"c": "M4",
+"i": "C294",
+"t": "بنك الأسئلة"
+},
+{
+"c": "M4",
+"i": "D1690",
+"t": "بنك الأسئلة"
+}
+],
+"oral-assessment": [
+{
+"c": "M4",
+"i": "D1635",
+"t": "الاختبارات الشفهية"
+}
+],
+"essay-questions": [
+{
+"c": "M4",
+"i": "D1671",
+"t": "الأسئلة المقالية"
+}
+],
+"test-blueprint": [
+{
+"c": "M4",
+"i": "D1682",
+"t": "جدول المواصفات"
+},
+{
+"c": "M4",
+"i": "D1683",
+"t": "مكونات جدول المواصفات"
+}
+],
+"test-item-analysis": [
+{
+"c": "M4",
+"i": "D1694",
+"t": "معامل التمييز"
+}
+],
+"dealing-with-cheating": [
+{
+"c": "M4",
+"i": "D1737",
+"t": "الغش في الاختبارات"
+}
+],
+"reciprocal-teaching": [
+{
+"c": "M5",
+"i": "D1808",
+"t": "التدريس التبادلي في القراءة والفهم"
+}
+],
+"think-pair-share": [
+{
+"c": "M5",
+"i": "D1809",
+"t": "استراتيجية فكر-زاوج-شارك"
+}
+],
+"peer-tutoring": [
+{
+"c": "M5",
+"i": "D1811",
+"t": "التعلم بالأقران وتعليم الزملاء"
+}
+],
+"5e-learning-cycle": [
+{
+"c": "M5",
+"i": "N612",
+"t": "دورة التعلم الخماسية"
+}
+],
+"jigsaw-strategy": [
+{
+"c": "M5",
+"i": "NC030",
+"t": "استراتيجية جيجسو (المجموعات المتخصصة)"
+}
+],
+"personality-traits-test": [
+{
+"c": "R1",
+"i": "R101",
+"t": "ما الذي يقيسه اختبار السمات الشخصية والمهنية؟"
+}
+],
+"dyslexia-classroom": [
+{
+"c": "SE1",
+"i": "N108",
+"t": "عسر القراءة والمعالجة الصوتية"
+}
+],
+"dysgraphia": [
+{
+"c": "SE1",
+"i": "N109",
+"t": "عسر الكتابة"
+}
+],
+"dyscalculia": [
+{
+"c": "SE1",
+"i": "N110",
+"t": "عسر الحساب والحس العددي"
+}
+],
+"intellectual-disability-inclusion": [
+{
+"c": "SE1",
+"i": "N210",
+"t": "الإعاقة الذهنية"
+},
+{
+"c": "SE1",
+"i": "N211",
+"t": "تدريس الطلاب ذوي الإعاقة الذهنية البسيطة"
+}
+],
+"iep-individual-plan": [
+{
+"c": "SE1",
+"i": "N301",
+"t": "مفهوم الخطة التربوية الفردية وعناصرها"
+},
+{
+"c": "SE1",
+"i": "N302",
+"t": "فريق الخطة التربوية الفردية وأدوار أعضائه"
+}
+]
+}
+}
