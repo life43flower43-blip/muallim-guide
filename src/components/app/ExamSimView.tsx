@@ -33,7 +33,7 @@ import {
   type ExamItem,
   type ExamRun,
 } from "@/lib/exam-sim";
-import { COURSE_COLOR, COURSE_SHORT, OPTION_LETTERS, questionById } from "@/lib/qbank";
+import { COURSE_COLOR, COURSE_SHORT, OPTION_LETTERS, questionById, shownOptions } from "@/lib/qbank";
 import { useApp } from "@/lib/store";
 import { useUi } from "@/lib/ui-store";
 import { ad, arCount, QUESTION_FORMS } from "@/lib/arabic";
@@ -396,7 +396,7 @@ export default function ExamSimView() {
               </div>
               <h2 className="font-display text-[17px] font-semibold leading-8">{current.question}</h2>
               <div className="space-y-3">
-                {current.options.map((o, i) => (
+                {shownOptions(current).map((o, i) => (
                   <OptionButton
                     key={i}
                     letter={current.options.length > 2 ? OPTION_LETTERS[i] : undefined}

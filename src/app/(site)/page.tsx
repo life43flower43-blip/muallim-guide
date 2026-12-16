@@ -70,12 +70,20 @@ export default function Home() {
           <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للمعلمين وطلاب كليات التربية</p>
           <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات تربوية، ومفاهيم مشروحة بأمثلة من الصف، واستعداد حقيقي لاختبارات الرخصة المهنية والتوظيف.</p>
           <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
+          <Link prefetch={false} href="/app" className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-white px-7 text-[16px] font-extrabold text-[#0E4F42] md:hidden">ابدأ التدريب</Link>
           <div className="mt-5 flex flex-wrap gap-2 text-[13px]">
             {["إدارة الصف", "التقويم", "نظريات التعلم", "التربية الخاصة"].map((t) => (
               <Link key={t} href={topicForTag(t) ? `/topics/${topicForTag(t)!.slug}` : `/search?q=${encodeURIComponent(t)}`} rel={topicForTag(t) ? undefined : "nofollow"} className="rounded-full border border-white/30 px-3 py-1 font-bold text-white/90 hover:bg-white/10">{t}</Link>
             ))}
           </div>
-          <p className="mt-5 text-[13.5px] font-bold text-white/75">{stats.map((x) => `${x.v} ${x.l}`).join(" · ")}</p>
+          <div className="mt-6 grid max-w-xl grid-cols-3 gap-2.5">
+            {stats.map((x) => (
+              <div key={x.l} className="rounded-2xl bg-white/12 px-2 py-3 text-center">
+                <p className="font-display text-[22px] font-extrabold leading-8 text-white sm:text-[26px]">{x.v}</p>
+                <p className="mt-0.5 text-[12.5px] font-bold leading-5 text-white/80">{x.l}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

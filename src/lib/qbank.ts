@@ -201,6 +201,18 @@ export const questionsOfChapter = (courseId: string, chapter: string) => {
   return QUESTIONS.filter((q) => cids.has(q.conceptId));
 };
 
+/** ترتيب الخيارات المعروض: مخلوط لأسئلة الاختيار من متعدد (يثبت طوال الجلسة)، دون تغيير بيانات البنك */
+const SHOWN = new Map<string, Question["options"]>();
+export function shownOptions(q: Question): Question["options"] {
+  if (q.type !== "mcq" || q.fixedOrder || q.options.length < 3) return q.options;
+  let o = SHOWN.get(q.id);
+  if (!o) {
+    o = shuffle(q.options);
+    SHOWN.set(q.id, o);
+  }
+  return o;
+}
+
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
