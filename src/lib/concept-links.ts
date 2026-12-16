@@ -48,8 +48,10 @@ export function withConceptLinks(md: string): string {
             used.add(t.href);
             n++;
             // الرابط المضاف يُحجز بعلامة مؤقتة حتى لا يُطابَق داخله مصطلح أقصر
-            held.push(`[${m[2]}](${t.href})`);
-            seg = seg.slice(0, m.index) + m[1] + `\u0000${held.length - 1}\u0000` + seg.slice(m.index + m[0].length);
+            // حرف الجر أو العطف الملاصق يدخل في نص الرابط، فلا ينفصل عن الكلمة
+            const lead = m[1].length === 2 ? m[1][1] : "";
+            held.push(`[${lead}${m[2]}](${t.href})`);
+            seg = seg.slice(0, m.index) + (lead ? m[1][0] : m[1]) + `\u0000${held.length - 1}\u0000` + seg.slice(m.index + m[0].length);
           }
           return seg.replace(/\u0000(\d+)\u0000/g, (_, i) => held[+i]);
         })

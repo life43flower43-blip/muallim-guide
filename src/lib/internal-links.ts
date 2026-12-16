@@ -71,7 +71,9 @@ export function withInternalLinks(a: Article, all: Article[]): string {
       if (used.has(target.slug) || a.body.includes(`/articles/${target.slug}`)) continue;
       const i = findWord(lines[n], key);
       if (i < 0) continue;
-      lines[n] = `${lines[n].slice(0, i)}[${key}](/articles/${target.slug})${lines[n].slice(i + key.length)}`;
+      // حرف الجر أو العطف الملاصق يدخل في نص الرابط، فلا ينفصل عن الكلمة
+      const lead = i > 0 && "وبلفك".includes(lines[n][i - 1]) ? 1 : 0;
+      lines[n] = `${lines[n].slice(0, i - lead)}[${lines[n].slice(i - lead, i)}${key}](/articles/${target.slug})${lines[n].slice(i + key.length)}`;
       used.add(target.slug);
       count++;
       break; // رابط واحد في الفقرة الواحدة
