@@ -1,5 +1,6 @@
 // مشكلات صفية ومواقف يواجهها المعلم: فهرس المواقف
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
@@ -7,12 +8,12 @@ import { PROBLEMS } from "@/lib/site-problems";
 import { ad } from "@/lib/arabic";
 import { Crumbs, PageHero, SectionTitle, WithSidebar } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "مشكلات صفية يواجهها المعلم وكيف يتصرف فيها: التصرف التقليدي والتصرف المتقدم | تربوي",
   description:
     "مواقف حقيقية من الصف: طالب يرفض العمل، وصف خارج السيطرة، ونتائج ضعيفة، وولي أمر غاضب. لكل موقف التصرف الشائع وأثره، والتصرف المتقدم ولماذا ينجح.",
   alternates: { canonical: `${SITE_URL}/classroom-problems` },
-};
+});
 
 
 export default function Problems() {

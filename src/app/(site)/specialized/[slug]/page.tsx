@@ -1,5 +1,6 @@
 // دليل اختبار تخصصي واحد: المجالات، وما تركز عليه، وأخطاء شائعة، والأدلة المنشورة، ودروس من الموقع
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { CheckCircle2, AlertTriangle, FileText, ChevronLeft } from "lucide-react";
@@ -16,7 +17,11 @@ export function generateStaticParams() {
   return SPECIALTIES.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = specialtyBySlug((await params).slug);
   if (!s) return {};
   return {

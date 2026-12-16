@@ -1,16 +1,17 @@
 // معجم المصطلحات التربوية: كل المفاهيم على حروف الهجاء، ولكل مصطلح رابط إلى مقاله
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL, publicBank } from "@/lib/public-bank";
 import { courseMeta, normalizeAr } from "@/lib/site-nav";
 import { ad } from "@/lib/arabic";
 import { Crumbs, WithSidebar, PageHero } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "معجم المصطلحات التربوية من الألف إلى الياء | تربوي",
   description: "معجم مجاني للمصطلحات التربوية والنفسية مرتب على حروف الهجاء، لكل مصطلح شرح مبسط وأمثلة من الصف وأسئلة تدريب للمعلمين وطلاب كليات التربية.",
   alternates: { canonical: `${SITE_URL}/glossary` },
-};
+});
 
 const LETTERS = "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
 

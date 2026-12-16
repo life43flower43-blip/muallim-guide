@@ -1,10 +1,11 @@
 // صفحة التواصل: قائمة بذاتها، فيها طرق التواصل وما يمكن مراسلتنا بشأنه
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import { Mail, Lightbulb, BookX, Lock, Flag } from "lucide-react";
 import Prose from "@/components/site/Prose";
 import { SITE_URL } from "@/lib/public-bank";
 
-export const metadata: Metadata = { title: "اتصل بنا | تربوي", description: "تواصل مع فريق تربوي لاقتراح، أو ملاحظة على محتوى، أو سؤال عن الخصوصية.", alternates: { canonical: `${SITE_URL}/contact` } };
+export const metadata: Metadata = withOg({ title: "اتصل بنا | تربوي", description: "تواصل مع فريق تربوي لاقتراح، أو ملاحظة على محتوى، أو سؤال عن الخصوصية.", alternates: { canonical: `${SITE_URL}/contact` } });
 
 const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 

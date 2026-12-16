@@ -1,5 +1,6 @@
 // الصفحة الرئيسية: ترحيب وبحث، وأحدث المقالات، وسؤال اليوم والاختبار، والمحاور، ومصادر التعلم، والتطبيق، وأسئلة شائعة
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { AlertTriangle, BookOpenText, ChevronDown, FileQuestion, Layers, Network, Scale, School, Search } from "lucide-react";
 import { SITE_URL, chapterLabel, courseChapters, courseList, publicBank } from "@/lib/public-bank";
@@ -17,12 +18,12 @@ import { ad } from "@/lib/arabic";
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "تربوي | دليل المعلم العربي: استراتيجيات التدريس والتقويم والرخصة المهنية",
   description:
     "موقع عربي مجاني للمعلمين وطلاب كليات التربية: مقالات تربوية، ومفاهيم مشروحة بأمثلة من الصف، وآلاف الأسئلة مع تفسير كل خيار، واختبارات محاكية، ومواقف صفية، وأدوات للقياس والتقويم.",
   alternates: { canonical: `${SITE_URL}/` },
-};
+});
 
 
 const FAQ = [
@@ -71,7 +72,7 @@ export default function Home() {
           <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
           <div className="mt-5 grid gap-3">
             <Link prefetch={false} href="/license-guide" className="flex h-[58px] w-full items-center justify-center rounded-2xl bg-white text-[19px] font-extrabold text-[#0E4F42] shadow-lg">أستعد للرخصة</Link>
-            <Link prefetch={false} href="/articles/c/psychology" className="flex h-[58px] w-full items-center justify-center rounded-2xl border-2 border-white/70 text-[19px] font-extrabold text-white hover:bg-white/10">علم النفس والأسرة</Link>
+            <Link prefetch={false} href="/articles/c/child-teen-psychology" className="flex h-[58px] w-full items-center justify-center rounded-2xl border-2 border-white/70 text-[19px] font-extrabold text-white hover:bg-white/10">علم النفس والأسرة</Link>
           </div>
           <div className="mt-6 grid max-w-xl grid-cols-3 gap-2.5">
             {stats.map((x) => (

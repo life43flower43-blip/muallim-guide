@@ -1,5 +1,6 @@
 // نموذج اختبار تربوي تفاعلي: عشرون سؤالًا من المحاور مع تصحيح فوري وتفسير
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { pickQuestions } from "@/lib/site-nav";
@@ -8,12 +9,12 @@ import dynamic from "next/dynamic";
 // مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
 const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "نموذج اختبار الرخصة المهنية للمعلمين (الجزء التربوي) تفاعلي مع الحل | تربوي",
   description:
     "اختبر نفسك في عشرين سؤالًا تربويًا بمستوى اختبارات الرخصة المهنية والتوظيف للمعلمين: النمو، وعلم النفس التربوي، والتعلم، والتقويم، وطرق التدريس، مع تصحيح فوري وتفسير لكل إجابة.",
   alternates: { canonical: `${SITE_URL}/practice-test` },
-};
+});
 
 export default function PracticeTest() {
   // مجموعة أكبر متوازنة بين المحاور: المحاولة الأولى أول عشرين، وكل إعادة عشرون مختلفة

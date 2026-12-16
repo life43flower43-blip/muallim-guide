@@ -1,5 +1,6 @@
 // مقارنات تربوية: فهرس مرتب في مجموعات، ولكل مقارنة صفحتها
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
@@ -7,12 +8,12 @@ import { COMPARISONS, COMPARISON_GROUPS } from "@/lib/comparisons";
 import { ad } from "@/lib/arabic";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "مقارنات تربوية: الفرق بين المفاهيم التي يكثر الخلط بينها | تربوي",
   description:
     "الفرق بين التعزيز السلبي والعقاب، والتمثل والمواءمة، والتقويم البنائي والختامي، والصدق والثبات، والتسهيلات والتعديلات، وغيرها، مع مفتاح للتمييز في اختبارات المعلمين.",
   alternates: { canonical: `${SITE_URL}/comparisons` },
-};
+});
 
 export default function Comparisons() {
   // ترقيم متصل عبر المجموعات، محسوب قبل العرض

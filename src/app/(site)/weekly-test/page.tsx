@@ -1,5 +1,6 @@
 // اختبار الأسبوع: عشرون سؤالًا جديدة تتغير تلقائيًا كل أحد بتوقيت مكة
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { CalendarDays } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
@@ -13,11 +14,11 @@ const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "اختبار الأسبوع للرخصة المهنية: عشرون سؤالًا تربويًا تتجدد كل أحد | تربوي",
   description: "اختبار تربوي أسبوعي مجاني من عشرين سؤالًا بمستوى الاختبار التربوي العام للرخصة المهنية، يتجدد كل يوم أحد، مع تصحيح فوري وتقرير لنقاط الضعف.",
   alternates: { canonical: `${SITE_URL}/weekly-test` },
-};
+});
 
 /** رقم الأسبوع وتاريخ الأحد الذي بدأ فيه، بتوقيت مكة */
 function thisWeek() {

@@ -1,15 +1,16 @@
 // سياسة التحرير: كيف يُكتب المحتوى ويُراجع، ومصادره، وتصحيح الأخطاء، واستقلال الموقع
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import Prose from "@/components/site/Prose";
 import { SITE_URL } from "@/lib/public-bank";
 import { REVIEWER } from "@/lib/editorial";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "كيف نعد المحتوى: سياسة التحرير والمراجعة | تربوي",
   description: "كيف يُكتب محتوى تربوي ويُراجع، والمصادر التي نعتمد عليها، وطريقة تصحيح الأخطاء، واستقلال الموقع عن الجهات الرسمية.",
   alternates: { canonical: `${SITE_URL}/editorial-policy` },
-};
+});
 
 export default function EditorialPolicy() {
   return (

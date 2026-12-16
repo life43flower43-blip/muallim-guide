@@ -1,5 +1,6 @@
 // صفحة تعريف بقسم من أقسام التطبيق، مع زر يفتحه مباشرة
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
@@ -13,7 +14,11 @@ export function generateStaticParams() {
   return APP_SECTIONS.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = sectionBySlug((await params).slug);
   if (!s) return {};
   return { title: `${s.title} | تطبيق تربوي`, description: s.lead, alternates: { canonical: `${SITE_URL}/sections/${s.slug}` } };

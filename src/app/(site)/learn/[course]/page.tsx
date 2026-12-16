@@ -1,5 +1,6 @@
 // صفحة التصنيف: وصف المحور، وفهرس فصوله، ثم مقالات كل فصل
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { SITE_URL, chapterLabel, courseChapters, publicBank } from "@/lib/public-bank";
@@ -13,7 +14,11 @@ export function generateStaticParams() {
   return Object.keys(publicBank().courses).map((course) => ({ course }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ course: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ course: string }> }): Promise<Metadata> {
   const { course } = await params;
   const name = publicBank().courses[course];
   if (!name) return {};

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL, courseChapters, courseList } from "@/lib/public-bank";
 import { arCount, CHAPTER_FORMS, CONCEPT_FORMS } from "@/lib/arabic";
 import { courseMeta } from "@/lib/site-nav";
 import { Crumbs, WithSidebar, PageHero } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "محاور إعداد المعلم | تربوي",
   description: "محاور مجانية لطلاب كليات التربية والمتقدمين لاختبارات التوظيف والرخصة المهنية للمعلمين: النمو، وعلم النفس التربوي، والتعلم، والتقويم، وطرق التدريس، والتربية الخاصة.",
   alternates: { canonical: `${SITE_URL}/learn` },
-};
+});
 
 export default function LearnIndex() {
   const courses = courseList().filter((c) => c.concepts.length > 0);

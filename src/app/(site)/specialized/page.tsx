@@ -1,5 +1,6 @@
 // أدلة الاختبارات التخصصية للرخصة المهنية: صفحة تجمع التخصصات المتاحة
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
@@ -7,11 +8,11 @@ import { SPECIALTIES } from "@/lib/specialties";
 import { ad } from "@/lib/arabic";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "أدلة الاختبار التخصصي للرخصة المهنية: ١٢ تخصصًا بمجالاتها وخطة مذاكرتها | تربوي",
   description: "دليل لكل اختبار تخصصي في الرخصة المهنية للمعلمين: مجالات التخصص، وما تركز عليه في المذاكرة، وأخطاء شائعة، وروابط للأدلة المنشورة.",
   alternates: { canonical: `${SITE_URL}/specialized` },
-};
+});
 
 export default function Specialized() {
   return (

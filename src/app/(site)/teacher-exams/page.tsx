@@ -1,15 +1,16 @@
 // اختبارات المعلمين في الدول العربية: ما تحققنا منه في كل بلد، مع إحالة إلى الجهة الرسمية
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft, ExternalLink } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "اختبارات توظيف المعلمين ورخصهم في الدول العربية | تربوي",
   description: "ما الذي يُطلب من المعلم في اختبارات التوظيف والرخصة والترقي في الدول العربية: السعودية والإمارات ومصر والأردن والكويت والجزائر والمغرب، والمحاور التربوية المشتركة بينها، وكيف تستعد لها.",
   alternates: { canonical: `${SITE_URL}/teacher-exams` },
-};
+});
 
 const COUNTRIES = [
   {

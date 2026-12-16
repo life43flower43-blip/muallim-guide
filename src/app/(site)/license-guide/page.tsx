@@ -1,5 +1,6 @@
 // دليل الاستعداد لاختبار الرخصة المهنية للمعلمين: صفحة محورية تجمع المقالات والأدوات ذات الصلة
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { CheckCircle2, ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
@@ -7,12 +8,12 @@ import { courseMeta } from "@/lib/site-nav";
 import { Crumbs, WithSidebar } from "@/components/site/Blocks";
 import AdSlot from "@/components/site/AdSlot";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "دليل الاستعداد لاختبار الرخصة المهنية للمعلمين: المحاور وخطة المذاكرة | تربوي",
   description:
     "دليل عملي للاستعداد لاختبار الرخصة المهنية والتوظيف للمعلمين: ما الذي يقيسه الجزء التربوي، ومحاوره، وخطة مذاكرة في أربع مراحل، ونماذج أسئلة تفاعلية، وأخطاء شائعة يوم الاختبار.",
   alternates: { canonical: `${SITE_URL}/license-guide` },
-};
+});
 
 const AXES = [
   { id: "M1", text: "مراحل النمو وخصائص كل مرحلة، والعوامل المؤثرة فيه." },
@@ -157,7 +158,7 @@ export default function LicenseGuide() {
           {[
             { href: "/articles/license-exam-plan", t: "مقال: خطة الاستعداد في أربع مراحل" },
             { href: "/articles/test-anxiety", t: "مقال: قلق الاختبار وكيف تتعامل معه" },
-            { href: "/articles/teaching-ethics", t: "مقال: أخلاقيات مهنة التعليم" },
+            { href: "/articles/teacher-ethics-situations", t: "مقال: أخلاقيات مهنة التعليم" },
             { href: "/glossary", t: "معجم المصطلحات التربوية" },
           ].map((x) => (
             <Link key={x.href} href={x.href} className="flex items-center justify-between rounded-2xl border border-[#E2ECE6] bg-white p-4 font-bold text-[#14302A] hover:border-[#136F5C]">

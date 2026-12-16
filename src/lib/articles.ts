@@ -11,6 +11,8 @@ export type Article = {
   date: string;
   /** آخر تحديث فعلي للمحتوى، ويساوي تاريخ النشر إن لم يُحدَّث */
   updated: string;
+  /** تاريخ آخر مراجعة للمعلومات (يختلف عن تاريخ النشر)، ويظهر في مقالات الرخصة */
+  reviewed?: string;
   category: string;
   tags: string[];
   body: string;
@@ -19,48 +21,56 @@ export type Article = {
 
 const DIR = path.join(process.cwd(), "content", "articles");
 
-/** تصنيفات المقالات، ولكل تصنيف محور يأخذ منه لونه */
+/** أقسام المقالات التسعة (بترتيب العرض)، ولكل قسم محور يأخذ منه لونه */
 export const ARTICLE_CATS: Record<string, string> = {
-  "قضايا تربوية": "M5",
-  "التدريس والتخطيط": "M5",
-  "نظريات التعلم": "M3",
+  "الرخصة والتوظيف": "G1",
+  "التدريس وإدارة الصف": "M5",
   "التقويم والقياس": "M4",
-  "المذاكرة والاختبارات": "G1",
-  "الصحة النفسية والسلوك": "M2",
-  "علم النفس": "M2",
-  "التعليم والتقنية": "AI1",
+  "نظريات التعلم": "M3",
   "التربية الخاصة": "SE1",
+  "علم نفس الطفل والمراهق": "M2",
+  "الأسرة والتربية في البيت": "M2",
+  "المعلم ومهنته": "M5",
+  "التقنية والذكاء الاصطناعي": "AI1",
 };
 
-/** روابط تصنيفات المقالات */
+/** روابط أقسام المقالات */
 export const CAT_SLUGS: Record<string, string> = {
-  "التدريس والتخطيط": "teaching",
-  "نظريات التعلم": "learning-theories",
+  "الرخصة والتوظيف": "license-jobs",
+  "التدريس وإدارة الصف": "teaching",
   "التقويم والقياس": "assessment",
-  "المذاكرة والاختبارات": "exams",
-  "الصحة النفسية والسلوك": "wellbeing",
-  "علم النفس": "psychology",
-  "التعليم والتقنية": "edtech",
+  "نظريات التعلم": "learning-theories",
   "التربية الخاصة": "special-education",
-  "قضايا تربوية": "issues",
+  "علم نفس الطفل والمراهق": "child-teen-psychology",
+  "الأسرة والتربية في البيت": "family",
+  "المعلم ومهنته": "teacher-profession",
+  "التقنية والذكاء الاصطناعي": "edtech-ai",
 };
 export const catBySlug = (slug: string) => Object.keys(CAT_SLUGS).find((k) => CAT_SLUGS[k] === slug);
-/** التصنيفات التي فيها مقالات، مرتبة بعددها */
-/** أقسام مستقلة عن المقالات التربوية: لها صفحتها ومسارها، ولا تظهر بين تصنيفات المقالات التربوية */
-export const STANDALONE_CATS = new Set(["علم النفس"]);
+
+/** أسماء الأقسام القديمة، لتبقى المقالات المضافة لاحقًا بتصنيف قديم في أقرب قسم جديد */
+const LEGACY_CATS: Record<string, string> = {
+  "التدريس والتخطيط": "التدريس وإدارة الصف",
+  "قضايا تربوية": "المعلم ومهنته",
+  "الصحة النفسية والسلوك": "علم نفس الطفل والمراهق",
+  "علم النفس": "علم نفس الطفل والمراهق",
+  "المذاكرة والاختبارات": "الرخصة والتوظيف",
+  "التعليم والتقنية": "التقنية والذكاء الاصطناعي",
+};
+
+/** أقسام مستقلة عن المقالات التربوية (لا يوجد الآن) */
+export const STANDALONE_CATS = new Set<string>();
 
 export function allArticleCats() {
   const n = new Map<string, number>();
   for (const a of allArticles()) n.set(a.category, (n.get(a.category) ?? 0) + 1);
-  return [...n.entries()].map(([name, count]) => ({ name, count, slug: CAT_SLUGS[name] ?? "issues" }));
+  return Object.keys(CAT_SLUGS).map((name) => ({ name, count: n.get(name) ?? 0, slug: CAT_SLUGS[name] }));
 }
 
+/** الأقسام التسعة كلها بترتيبها الثابت، ولو خلا قسم منها */
 export function articleCats() {
-  const n = new Map<string, number>();
-  for (const a of allArticles()) if (!STANDALONE_CATS.has(a.category)) n.set(a.category, (n.get(a.category) ?? 0) + 1);
-  return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count, slug: CAT_SLUGS[name] ?? "issues" }));
+  return allArticleCats();
 }
-
 /** وسوم افتراضية للمقالات القديمة التي كُتبت دون وسوم */
 const DEFAULT_TAGS: Record<string, string[]> = {
   "bandura-social-learning": ["باندورا", "التعلم الاجتماعي", "نظريات التعلم", "النمذجة"],
@@ -100,7 +110,8 @@ function parse(slug: string, raw: string): Article {
     description: meta.description ?? "",
     date: meta.date ?? "",
     updated: meta.updated && meta.updated > (meta.date ?? "") ? meta.updated : meta.date ?? "",
-    category: meta.category ?? "قضايا تربوية",
+    reviewed: meta.reviewed || undefined,
+    category: LEGACY_CATS[meta.category] ?? meta.category ?? "المعلم ومهنته",
     tags,
     body,
     minutes: Math.max(2, Math.round(body.split(/\s+/).length / 180)),

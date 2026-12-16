@@ -1,15 +1,16 @@
 // حاسبة مستوى الرخصة المهنية للمعلمين: ممارس، متقدم، خبير
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import Prose from "@/components/site/Prose";
 import Calc from "./Calc";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "حاسبة مستوى الرخصة المهنية للمعلمين: ممارس أم متقدم أم خبير | تربوي",
   description: "اكتب درجتك في الاختبار التربوي العام والاختبار التخصصي، واعرف مستوى رخصتك المتوقع: معلم ممارس، أو متقدم، أو خبير، وكم درجة تنقصك للمستوى التالي.",
   alternates: { canonical: `${SITE_URL}/license-calculator` },
-};
+});
 
 export default function LicenseCalculator() {
   return (

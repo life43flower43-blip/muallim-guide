@@ -1,5 +1,6 @@
 // صفحة تعريف بتطبيق تربوي: صور حقيقية من التطبيق، ومزاياه، وزر التثبيت
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { BarChart3, BellRing, Bot, Brain, CalendarCheck, ChevronLeft, ClipboardList, Flame, Layers, RotateCcw, Timer, WifiOff } from "lucide-react";
 import { SITE_URL, publicBank } from "@/lib/public-bank";
@@ -7,12 +8,12 @@ import { arCount, CONCEPT_FORMS, QUESTION_FORMS } from "@/lib/arabic";
 import InstallApp from "@/components/site/InstallApp";
 import { SectionTitle } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "تطبيق تربوي: استعد لاختبار المعلمين على هاتفك مجانًا",
   description:
     "تطبيق عربي مجاني لاختبار الرخصة المهنية والتوظيف للمعلمين: آلاف الأسئلة مع تفسير كل خيار، واختبارات محاكية بزمن حقيقي، ومراجعة متباعدة لأخطائك، ومواقف صفية، وخرائط ذهنية. يعمل من المتصفح ويُثبَّت على الهاتف.",
   alternates: { canonical: `${SITE_URL}/tatbeeq` },
-};
+});
 
 const SHOTS = [
   { src: "/shots/home.jpg", t: "الرئيسية" },

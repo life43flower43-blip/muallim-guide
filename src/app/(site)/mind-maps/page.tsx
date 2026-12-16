@@ -1,13 +1,14 @@
 // الخرائط الذهنية التفاعلية: الأداة نفسها المستخدمة في التطبيق، داخل الموقع
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import { SITE_URL } from "@/lib/public-bank";
 import { Crumbs, PageHero } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "خرائط ذهنية تفاعلية للمحاور التربوية | تربوي",
   description: "خرائط ذهنية تفاعلية لكل محور وفصل: نظريات التعلم، والنمو، والتقويم، وطرق التدريس. اضغط أي فرع ليتفرع، وتنقّل بين المفاهيم.",
   alternates: { canonical: `${SITE_URL}/mind-maps` },
-};
+});
 
 export default function MindMaps() {
   return (

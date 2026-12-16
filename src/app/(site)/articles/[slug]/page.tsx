@@ -1,7 +1,8 @@
 // صفحة مقال تربوي: غلاف، وبيانات، ونص منسق، ووسوم، ومشاركة، ومقالات ذات صلة
 import { topicForTag } from "@/lib/topics";
 import { ARTICLE_REFS } from "@/lib/article-refs";
-import { REVIEWER } from "@/lib/editorial";
+import { REVIEWER, AUTHOR } from "@/lib/editorial";
+import { remarkHindiDigits } from "@/lib/hindi-digits";
 import type { Metadata } from "next";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
@@ -44,8 +45,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!a) return {};
   const url = `${SITE_URL}/articles/${a.slug}`;
   return {
-    // العنوان الطويل يُعرض كاملًا دون اسم الموقع حتى لا يقصّه البحث
-    title: (() => { const t = a.seoTitle ?? a.title; return t.length > 52 ? { absolute: t } : `${t} | تربوي`; })(),
+    // قالب واحد لكل المقالات: «العنوان | تربوي»
+    title: `${a.seoTitle ?? a.title} | تربوي`,
     description: a.description,
     keywords: a.tags,
     alternates: { canonical: url },
@@ -62,6 +63,13 @@ function faqOf(body: string): { q: string; a: string }[] {
   const rx = /\*\*([^*\n]+؟)\*\*\s*\n([^\n]+(?:\n(?!\*\*|\n)[^\n]+)*)/g;
   for (let r = rx.exec(sec); r; r = rx.exec(sec)) out.push({ q: r[1].trim(), a: r[2].replace(/\*\*/g, "").trim() });
   return out;
+}
+
+/** الوسوم العامة جدًا لا تصلح لموضوع بعينه، فتشير إلى قسم المقال */
+const GENERIC_TAGS = new Set(["الطلاب", "الطالب", "المعلم", "المعلمين", "المعلمون", "التعليم", "الصف", "المدرسة", "الأسرة", "الأطفال", "الطفل"]);
+function tagHref(tag: string, category: string) {
+  const t = GENERIC_TAGS.has(tag) ? undefined : topicForTag(tag);
+  return t ? `/topics/${t.slug}` : `/articles/c/${CAT_SLUGS[category] ?? "teaching"}`;
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -103,8 +111,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       keywords: a.tags.join("، "),
       articleSection: a.category,
       image: `${SITE_URL}${ARTICLE_COVERS.has(a.slug) ? `/covers/${a.slug}.jpg` : "/og.jpg"}`,
-      author: { "@type": "Organization", name: "تربوي", url: `${SITE_URL}/` },
-      publisher: { "@type": "Organization", name: "تربوي", logo: { "@type": "ImageObject", url: `${SITE_URL}/icons/icon-512-v4.png` } },
+      author: AUTHOR.name
+        ? { "@type": "Person", name: AUTHOR.name, ...(AUTHOR.role ? { jobTitle: AUTHOR.role } : {}), url: `${SITE_URL}/about` }
+        : { "@type": "Organization", name: "تربوي", url: `${SITE_URL}/` },
+      publisher: { "@type": "Organization", name: "تربوي", url: `${SITE_URL}/`, logo: { "@type": "ImageObject", url: `${SITE_URL}/icons/icon-512-v4.png` } },
       mainEntityOfPage: `${SITE_URL}${path}`,
     },
     ...(faqOf(a.body).length
@@ -119,10 +129,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-        STANDALONE_CATS.has(a.category)
-          ? { "@type": "ListItem", position: 2, name: a.category, item: `${SITE_URL}/articles/c/${CAT_SLUGS[a.category]}` }
-          : { "@type": "ListItem", position: 2, name: "مقالات تربوية", item: `${SITE_URL}/articles` },
-        { "@type": "ListItem", position: 3, name: a.title, item: `${SITE_URL}${path}` },
+        { "@type": "ListItem", position: 2, name: "المقالات", item: `${SITE_URL}/articles` },
+        { "@type": "ListItem", position: 3, name: a.category, item: `${SITE_URL}/articles/c/${CAT_SLUGS[a.category] ?? "teaching"}` },
+        { "@type": "ListItem", position: 4, name: a.title, item: `${SITE_URL}${path}` },
       ],
     },
   ];
@@ -140,7 +149,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <Link href={`/articles/c/${CAT_SLUGS[a.category] ?? "issues"}`} className="rounded-md px-2 py-0.5 font-bold text-white" style={{ background: courseMeta(course).color }}>{a.category}</Link>
             <span>{arDate(a.date)}</span>
             {a.updated !== a.date && <span>حُدّث {arDate(a.updated)}</span>}
+            {a.reviewed && a.category === "الرخصة والتوظيف" && <span>آخر تدقيق للمعلومات: {arDate(a.reviewed)}</span>}
           </div>
+          {AUTHOR.name && (
+            <div className="mt-3 flex items-start gap-3 text-[13.5px] leading-6 text-[#4A6158]">
+              {AUTHOR.photo && <img src={AUTHOR.photo} alt={AUTHOR.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover" />}
+              <p><span className="font-bold text-[#14302A]">بقلم {AUTHOR.name}</span>{AUTHOR.role ? `، ${AUTHOR.role}` : ""}. {AUTHOR.bio ? `${AUTHOR.bio} ` : ""} <Link href="/about" className="font-bold text-[#136F5C]">من نحن</Link></p>
+            </div>
+          )}
           <p className="mt-3 border-s-4 ps-4 text-[17px] leading-8 text-[#3A5249]" style={{ borderColor: courseMeta(course).color }}>{a.description}</p>
 
           {heads.length > 2 && (
@@ -148,7 +164,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <p className="font-display text-[16px] font-extrabold" style={{ color: courseMeta(course).color }}>محتويات المقال</p>
               <ol className="mt-2 space-y-1.5 text-[15px]">
                 {heads.map((h, i) => (
-                  <li key={h}><a href={`#s-${i + 1}`} className="flex gap-2 leading-7 text-[#24403A] hover:underline"><span className="font-bold" style={{ color: courseMeta(course).color }}>{ad(i + 1)}.</span>{h}</a></li>
+                  <li key={h}><a href={`#s-${i + 1}`} className="block ps-6 leading-7 text-[#24403A] [text-indent:-1.5rem] hover:underline"><span className="font-bold" style={{ color: courseMeta(course).color }}>{ad(i + 1)}.</span>{" "}{h.replace(/^[0-9٠-٩]+\s*[.\-):،]\s*/, "")}</a></li>
                 ))}
               </ol>
             </nav>
@@ -171,7 +187,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {parts.map((md, k) => (
               <div key={k}>
                 {k === Math.ceil(parts.length / 2) && k > 0 && <AdSlot inArticle />}
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm, remarkHindiDigits]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
                 {k === parts.length - 1 && ytVideos.map((y) => (
                   <figure key={y.id} className="mx-auto my-8 max-w-[340px]">
                     <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">شاهد الحل في دقيقة</p>
@@ -188,6 +204,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </div>
             ))}
           </div>
+
+          {a.slug === "license-faq" && (
+            <section className="mt-8 rounded-2xl border border-[#C5E5DF] p-5">
+              <h2 className="font-display text-[19px] font-extrabold text-[#14302A]">كل مقالات قسم الرخصة والتوظيف</h2>
+              <ul className="mt-2 space-y-1.5">
+                {all.filter((x) => x.category === "الرخصة والتوظيف" && x.slug !== a.slug).map((x) => (
+                  <li key={x.slug}><Link href={`/articles/${x.slug}`} className="text-[15px] font-bold leading-7 text-[#136F5C] hover:underline">{x.title}</Link></li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <HelpfulVote id={a.slug} />
 
@@ -209,7 +236,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="mt-8 flex flex-wrap items-center gap-2">
               <Tag className="h-4 w-4 text-[#6B8077]" />
               {a.tags.map((t) => (
-                <Link key={t} href={topicForTag(t) ? `/topics/${topicForTag(t)!.slug}` : `/search?q=${encodeURIComponent(t)}`} rel={topicForTag(t) ? undefined : "nofollow"} className="rounded-full bg-[#EEF5F1] px-3 py-1 text-[13px] font-bold text-[#136F5C] hover:bg-[#136F5C] hover:text-white">#{t}</Link>
+                <Link key={t} href={tagHref(t, a.category)} className="rounded-full bg-[#EEF5F1] px-3 py-1 text-[13px] font-bold text-[#136F5C] hover:bg-[#136F5C] hover:text-white">#{t}</Link>
               ))}
             </div>
           )}

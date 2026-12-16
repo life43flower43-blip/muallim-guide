@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Prose from "@/components/site/Prose";
 import { SITE_URL } from "@/lib/public-bank";
 
-export const metadata: Metadata = { title: "سياسة الخصوصية | تربوي", description: "كيف يجمع تربوي البيانات ويستخدمها ويحميها.", alternates: { canonical: `${SITE_URL}/privacy` } };
+export const metadata: Metadata = withOg({ title: "سياسة الخصوصية | تربوي", description: "كيف يجمع تربوي البيانات ويستخدمها ويحميها.", alternates: { canonical: `${SITE_URL}/privacy` } });
 
 export default function Privacy() {
   return (

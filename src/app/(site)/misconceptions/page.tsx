@@ -1,5 +1,6 @@
 // أفكار تربوية شائعة: صحيحة أم خاطئة؟ صفحة تفاعلية من بنك المفاهيم الخاطئة في التطبيق
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { MISCONCEPTIONS } from "@/lib/misconceptions";
@@ -8,12 +9,12 @@ import { Crumbs, WithSidebar } from "@/components/site/Blocks";
 import AdSlot from "@/components/site/AdSlot";
 import MythCard from "@/components/site/MythCard";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "مفاهيم تربوية خاطئة شائعة بين المعلمين: صحيحة أم خاطئة؟ | تربوي",
   description:
     "أفكار منتشرة بين المعلمين والطلاب عن التعلم والدماغ والتدريس، مثل أنماط التعلم و«نستخدم ١٠٪ من أدمغتنا». اختبر حكمك على كل عبارة، ثم اقرأ الصواب ودليله وما يعنيه في الصف.",
   alternates: { canonical: `${SITE_URL}/misconceptions` },
-};
+});
 
 export default function Misconceptions() {
   return (
