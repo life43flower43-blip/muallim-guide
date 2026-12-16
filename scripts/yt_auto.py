@@ -1,5 +1,5 @@
-"""رفع الفيديو التالي من الطابور إلى يوتيوب (علنًا). المؤشر في فرع yt-state.
-لا يعمل إلا إذا وُجد الملف go في الفرع yt-state؛ ولا يرفع إلا فيديو مدته بين ٣٠ و٦٠ ثانية."""
+"""رفع الفيديو التالي من الطابور إلى يوتيوب بموعد نشر ثابت: ٣ فيديوهات يوميًا (٦:٣٠ و٨:٠٠ و٩:٠٠ مساءً بتوقيت السعودية).
+يرفع قبل الموعد بنحو نصف ساعة مجدولًا، ويتخطى المكرر، ولا يعمل إلا إذا وُجد الملف go في الفرع yt-state."""
 import json, os, subprocess, sys
 
 def sh(*a, **k):
@@ -51,40 +51,119 @@ def show(name):
     return r.stdout.strip() if r.returncode == 0 else None
 if show("go") is None:
     print("الرفع التلقائي غير مفعّل"); sys.exit(0)
-import time
-last = float(show("last") or 0)
-if time.time() - last < 2.4 * 3600 and not os.environ.get("FORCE"):
-    print("لم تمضِ ٣ ساعات على آخر رفع"); sys.exit(0)
+import re, time, datetime as dt
+
+SLOTS = [(15, 30), (17, 0), (18, 0)]  # بتوقيت UTC = ٦:٣٠ و٨:٠٠ و٩:٠٠ مساءً بتوقيت السعودية
+
+# محاور قوائم التشغيل: أول محور تطابق كلمة من وسومه
+AXES = [
+    ("الدافعية", ["الدافعية", "العجز_المتعلم", "الكفاءة_الذاتية", "عقلية_النمو", "الثناء", "هرم_الحاجات", "هرم_ماسلو", "ماسلو", "الانتماء", "التقدير", "تحقيق_الذات", "التحفيز"]),
+    ("التقويم", ["التقويم", "القياس", "الاختبارات", "الصدق", "الثبات", "الموضوعية", "جدول_المواصفات", "المموهات", "تحليل_الأسئلة", "الإحصاء_التربوي", "التغذية_الراجعة", "محكي_المرجع", "المنوال", "الوسيط", "القياس_والتقويم"]),
+    ("إدارة الصف", ["إدارة_الصف", "الإدارة_الوقائية", "الأسلوب_الديمقراطي", "سلوك_الطلاب", "المرشد_الطلابي", "ولي_الأمر", "التواصل", "التواصل_التربوي", "الاستماع_الفعال", "أخلاقيات_المهنة", "القدوة_الحسنة", "الأساليب_التربوية", "التربية_الخاصة", "صعوبات_التعلم", "فرط_الحركة"]),
+    ("استراتيجيات التدريس", ["استراتيجيات_التدريس", "طرق_التدريس", "أدوات_التدريس", "التخطيط", "الأهداف_السلوكية", "أهداف_التعلم", "إدارة_الدرس", "التهيئة", "الغلق", "التفكير", "مهارات_التفكير", "تنظيم_المحتوى", "المنهج", "النمذجة", "السقالات_التعليمية", "التطوير_المهني", "التعلم_عن_بعد", "الخريطة_المفاهيمية"]),
+]
+DEFAULT_AXIS = "نظريات التعلم"
+
+def axis_of(tags):
+    ts = {t.strip("#") for t in tags.split()}
+    for name, keys in AXES:
+        if ts & set(keys): return name
+    return DEFAULT_AXIS
+
+def norm_words(t):
+    t = re.sub(r"[\u064B-\u0652ـ]", "", t.split(" | ")[0])
+    return {w for w in re.findall(r"[\u0621-\u064A]{3,}", t)}
+
+def is_dup(a, others, thr=0.6):
+    A = norm_words(a)
+    for b in others:
+        B = norm_words(b)
+        if A and B and len(A & B) / len(A | B) >= thr: return True
+    return False
+
+def make_title(tags):
+    pre = "سؤال الرخصة المهنية التربوي العام | "
+    topics = [t.strip("#").replace("_", " ") for t in tags.split() if t.strip("#") not in ("الرخصة_المهنية",)]
+    while topics:
+        cand = pre + " – ".join(topics)
+        if len(cand) < 90: return cand
+        topics.pop()
+    return pre.rstrip(" |")
+
+def make_hashtags(tags):
+    ts = [t for t in tags.split() if t.startswith("#")][:3]
+    for extra in ("#الرخصة_المهنية", "#تربوي"):
+        if len(ts) < 5 and extra not in ts: ts.append(extra)
+    return " ".join(ts)
+
+now = dt.datetime.now(dt.timezone.utc)
+used = set(json.loads(show("slots") or "[]"))
+def next_slot(force):
+    for day in range(0, 3):
+        base = (now + dt.timedelta(days=day)).replace(hour=0, minute=0, second=0, microsecond=0)
+        for h, m in SLOTS:
+            t = base.replace(hour=h, minute=m)
+            key = t.strftime("%Y-%m-%d@%H:%M")
+            gap = (t - now).total_seconds() / 60
+            if key in used or gap < 5: continue
+            if force or gap <= 90: return t, key
+            return None, None  # أقرب موعد حر بعيد: لا رفع الآن
+    return None, None
+slot, slot_key = next_slot(bool(os.environ.get("FORCE")))
+if slot is None:
+    print("لا موعد نشر قريب غير محجوز الآن"); sys.exit(0)
+
 n = int(show("pointer") or "0")
 q = json.load(open("yt/queue.json", encoding="utf-8"))
 sh("git", "fetch", "-q", "origin", "media-voice")
 done = set(json.loads(show("done") or "[]")) | {x["id"] for x in q[:n]}
-path = None
+titles_done = [x["title"] for x in q if x["id"] in done]
+path = None; skipped = []
 for k, x in enumerate(q):
     if x["id"] in done: continue
+    if is_dup(x["title"], titles_done):
+        skipped.append(x["id"]); titles_done.append(x["title"]); done.add(x["id"])  # مكرر: لا يُرفع
+        continue
     cand = f"media/whiteboard/v{x['id']}-final.mp4"
     if sh("git", "checkout", "FETCH_HEAD", "--", cand).returncode == 0:
         path = cand; break
+if skipped: print("تخطّيت مكررًا:", skipped)
 if path is None:
+    if skipped: state_commit({"done": json.dumps(sorted(done))}, "تخطي مكرر")
     print("لا فيديو جاهز غير مرفوع الآن"); sys.exit(0)
-vid = x["id"]; t = x["title"]; head = t.split(" | ")[0]
+vid = x["id"]; q_head = x["title"].split(" | ")[0]
+t = make_title(x["tags"])
 d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout.strip() or 0)
 if not 30 <= d <= 60:
     print("مدة غير صحيحة", d, "لن يُرفع"); sys.exit(1)
-desc = (head + "\n\nشاركنا إجابتك في التعليقات، ثم شاهد الحل مع شرح سبب خطأ كل خيار.\n"
-        "تدرّب على آلاف الأسئلة مجانًا في تطبيق وموقع تربوي: https://tarbawye.com\n"
-        "تابع القناة ليصلك سؤال جديد كل يوم.\n\n" + x["tags"] +
-        " #اختبار_الرخصة_المهنية #رخصة_المعلم #معلمين #تربوي #التعليم")
-env = dict(os.environ, PRIVACY="public", PUBLISH_AT="")
+desc = (q_head + "\n\nشاركنا إجابتك في التعليقات، ثم شاهد الحل مع شرح سبب خطأ كل خيار.\n"
+        "تدرّب على آلاف الأسئلة مجانًا في موقع وتطبيق تربوي: https://tarbawye.com\n"
+        "تابع القناة ليصلك سؤال جديد كل يوم.\n\n" + make_hashtags(x["tags"]))
+# الصورة المصغرة: إطار قبل ظهور الإجابة بثانية على الأقل (السؤال والخيارات فقط)
+thumb = ""
+w = sh("git", "show", f"FETCH_HEAD:media/voice/v{vid}-words.txt")
+if w.returncode == 0:
+    ta = next((float(l.split()[0]) for l in w.stdout.splitlines() if l.split()[2:3] == ["الإجابة"]), None)
+    if ta:
+        ts = max(2.0, ta / 1.1 + 2 - 1.2)
+        thumb = f"/tmp/thumb{vid}.jpg"
+        if sh("ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ts:.2f}", "-i", path, "-frames:v", "1", "-q:v", "3", thumb).returncode != 0: thumb = ""
+env = dict(os.environ, PRIVACY="private", PUBLISH_AT=slot.strftime("%Y-%m-%dT%H:%M:00Z"),
+           THUMB=thumb, AXIS=axis_of(x["tags"]), PLAYLISTS=show("playlists") or "{}")
 r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env, capture_output=True, text=True)
 print(r.stdout, end="")
 if r.returncode != 0:
     print(r.stderr[-300:], file=sys.stderr)
     sys.exit(r.returncode)
-# نحفظ معرّف يوتيوب ليظهر الفيديو في مقاله بالموقع (يُبنى مع النشر الليلي)
 ids = json.loads(show("ids") or "{}")
-mm = __import__("re").search(r"المعرّف: (\S+)", r.stdout)
+mm = re.search(r"المعرّف: (\S+)", r.stdout)
 if mm:
-    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": time.strftime("%Y-%m-%d")}
-p = state_commit({"done": json.dumps(sorted(done | {vid})), "last": str(time.time()), "ids": json.dumps(ids, ensure_ascii=False)}, f"رُفع v{vid}")
+    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": slot.strftime("%Y-%m-%d")}
+pl = json.loads(show("playlists") or "{}")
+for ln in r.stdout.splitlines():
+    m2 = re.match(r"قائمة جديدة: (.+) = (\S+)", ln)
+    if m2: pl[m2.group(1)] = m2.group(2)
+used.add(slot_key)
+p = state_commit({"done": json.dumps(sorted(done | {vid})), "slots": json.dumps(sorted(used)[-60:]),
+                  "ids": json.dumps(ids, ensure_ascii=False), "playlists": json.dumps(pl, ensure_ascii=False)}, f"رُفع v{vid}")
 print("رُفع v%s" % vid, p.stderr[-200:])

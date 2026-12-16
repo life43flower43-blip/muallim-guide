@@ -33,3 +33,31 @@ req = urllib.request.Request(up, data=data, method="PUT",
                              headers={"Content-Type": "video/mp4", "Content-Length": str(len(data))})
 res = json.load(urllib.request.urlopen(req))
 print("تم الرفع، المعرّف:", res["id"], "الحالة:", privacy)
+import urllib.error
+H = {"Authorization": "Bearer " + tok}
+thumb = os.environ.get("THUMB", "")
+if thumb and os.path.exists(thumb):
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + res["id"],
+            data=open(thumb, "rb").read(), headers={**H, "Content-Type": "image/jpeg"}, method="POST"))
+        print("الصورة المصغرة: تم")
+    except urllib.error.HTTPError as e:
+        print("الصورة المصغرة: تعذر", e.code)
+axis = os.environ.get("AXIS", "")
+if axis:
+    try:
+        pls = json.loads(os.environ.get("PLAYLISTS") or "{}")
+        if axis not in pls:
+            body = {"snippet": {"title": axis + " | الرخصة المهنية", "defaultLanguage": "ar"}, "status": {"privacyStatus": "public"}}
+            pr = json.load(urllib.request.urlopen(urllib.request.Request(
+                "https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", data=json.dumps(body).encode(),
+                headers={**H, "Content-Type": "application/json"}, method="POST")))
+            pls[axis] = pr["id"]; print("قائمة جديدة: %s = %s" % (axis, pr["id"]))
+        item = {"snippet": {"playlistId": pls[axis], "resourceId": {"kind": "youtube#video", "videoId": res["id"]}}}
+        urllib.request.urlopen(urllib.request.Request(
+            "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", data=json.dumps(item).encode(),
+            headers={**H, "Content-Type": "application/json"}, method="POST"))
+        print("أُضيف إلى قائمة:", axis)
+    except urllib.error.HTTPError as e:
+        print("قوائم التشغيل: تعذر", e.code, e.read()[:200])
