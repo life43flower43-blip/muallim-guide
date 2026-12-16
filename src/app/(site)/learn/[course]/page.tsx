@@ -8,6 +8,8 @@ import { courseMeta } from "@/lib/site-nav";
 import { arCount, CHAPTER_FORMS, CONCEPT_FORMS, ad } from "@/lib/arabic";
 import { ConceptList, Crumbs, SectionTitle, WithSidebar } from "@/components/site/Blocks";
 import AdSlot from "@/components/site/AdSlot";
+import { COURSE_INTROS, INTRO_TAIL } from "@/lib/course-intros";
+import { catBySlug } from "@/lib/articles";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -52,6 +54,14 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           <p className="mt-3 text-[13px] font-bold text-white/85">{arCount(chapters.length, CHAPTER_FORMS)}، {arCount(total, CONCEPT_FORMS)}</p>
         </div>
       </header>
+
+      {COURSE_INTROS[course] && (
+        <section className="mt-6 rounded-2xl border border-[#E2ECE6] bg-white p-5">
+          <h2 className="font-display text-[17px] font-extrabold">عن هذا المحور</h2>
+          <p className="mt-2 text-[16px] leading-8 text-[#24403A]">{COURSE_INTROS[course].text}{INTRO_TAIL}</p>
+          <Link href={`/articles/c/${COURSE_INTROS[course].cat}`} className="mt-3 inline-block font-bold text-[#136F5C] hover:underline">اقرأ مقالات قسم {catBySlug(COURSE_INTROS[course].cat)}</Link>
+        </section>
+      )}
 
       {/* فهرس الفصول */}
       <nav className="mt-6 rounded-2xl border border-[#E2ECE6] bg-white p-4">

@@ -93,7 +93,7 @@ export default function MobileBar({ nav, groups = [], courses, menuOnly = false 
               </span>
               <button type="button" aria-label="إغلاق" onClick={close} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15"><X className="h-5 w-5" /></button>
             </div>
-            <p className="mt-2 text-[13px] text-white/80">دليل المعلم إلى اختبار الرخصة والتوظيف</p>
+            <p className="mt-2 text-[13px] text-white/80">تربية وعلم نفس، للمعلم والأسرة</p>
           </div>
 
           <nav className="flex-1 overflow-y-auto py-2">

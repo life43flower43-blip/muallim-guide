@@ -67,7 +67,7 @@ export function SiteHeader() {
             <img src="/icons/logo-96.webp" alt="" className="h-12 w-12 object-contain max-[359px]:h-10 max-[359px]:w-10" />
             <span>
               <span className="block font-display text-[26px] font-extrabold leading-8 text-[#136F5C] max-[359px]:text-[22px]">تربوي</span>
-              <span className="block text-[12px] leading-4 text-[#5B7268] max-[359px]:hidden">دليل المعلم إلى اختبار الرخصة والتوظيف</span>
+              <span className="block text-[12px] leading-4 text-[#5B7268] max-[359px]:hidden">تربية وعلم نفس، للمعلم والأسرة</span>
             </span>
           </Link>
           <div className="ms-auto hidden max-w-md flex-1 md:block"><SearchBox /></div>
