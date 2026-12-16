@@ -144,7 +144,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <article className="overflow-hidden rounded-2xl border border-[#E2ECE6] bg-white">
         <div className="p-5 sm:p-8">
-          <h1 className="font-display text-[22px] font-extrabold leading-[1.5] sm:text-[33px]">{a.title}</h1>
+          <h1 className="font-display text-[clamp(22px,6vw,32px)] font-extrabold leading-[1.5] sm:text-[33px]">{a.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#6B8077]">
             <Link href={`/articles/c/${CAT_SLUGS[a.category] ?? "issues"}`} className="rounded-md px-2 py-0.5 font-bold text-white" style={{ background: courseMeta(course).color }}>{a.category}</Link>
             <span>{arDate(a.date)}</span>
