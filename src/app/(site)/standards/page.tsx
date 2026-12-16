@@ -1,6 +1,6 @@
 // المعايير العشرة للاختبار التربوي العام: المجالات الثلاثة، وما يقيسه كل معيار، وروابط لما يغطيه في الموقع
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft, ExternalLink, Calculator, ClipboardCheck } from "lucide-react";
 import { SITE_URL, courseList } from "@/lib/public-bank";
 import { DOMAINS, ALL_STANDARDS } from "@/lib/standards";

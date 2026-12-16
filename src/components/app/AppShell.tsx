@@ -84,7 +84,7 @@ function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <span className="flex h-9 w-9 items-center justify-center rounded-[10px] overflow-hidden bg-white">
-<img src="/icons/logo-128.png" alt="" className="h-full w-full object-contain p-0.5" />
+<img src="/icons/logo-96.webp" alt="" className="h-full w-full object-contain p-0.5" />
       </span>
       <span className="font-display text-xl font-bold text-foreground">تربوي</span>
     </span>
@@ -231,7 +231,7 @@ function MobileTopBar({ tab, onTab, due, onBack }: { tab: Tab; onTab: (t: Tab) =
       <div className="flex h-11 items-center justify-between gap-2 px-2.5">
         <span className="flex min-w-0 items-center gap-2 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/logo-128.png" alt="" className="h-9 w-9 shrink-0 rounded-[11px] bg-white object-contain p-0.5 ring-1 ring-[#D4A017]/70" />
+          <img src="/icons/logo-96.webp" alt="" className="h-9 w-9 shrink-0 rounded-[11px] bg-white object-contain p-0.5 ring-1 ring-[#D4A017]/70" />
           <span className="shrink-0 whitespace-nowrap font-display text-[22px] font-extrabold leading-none">تربوي</span>
         </span>
         <span className="flex shrink-0 items-center gap-2">

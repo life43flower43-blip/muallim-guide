@@ -3,7 +3,7 @@
 // شريط ثابت أسفل الشاشة في الهاتف يدعو إلى التطبيق، ويُغلق لمدة أسبوع
 import { useClientValue } from "@/lib/use-client-value";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 
@@ -27,7 +27,7 @@ export default function AppBar() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D4E3DA] bg-white/95 px-3 py-2.5 backdrop-blur md:hidden">
       <div className="flex items-center gap-3">
         <button type="button" onClick={close} aria-label="إغلاق" className="text-[#8AA095]"><X className="h-5 w-5" /></button>
-        <img src="/icons/logo-128.png" alt="" className="h-10 w-10 rounded-xl border border-[#E2ECE6] object-contain" />
+        <img src="/icons/logo-96.webp" alt="" className="h-10 w-10 rounded-xl border border-[#E2ECE6] object-contain" />
         <div className="min-w-0 flex-1 leading-5">
           <p className="truncate text-[14px] font-extrabold text-[#14302A]">تطبيق تربوي</p>
           <p className="truncate text-[12px] text-[#6B8077]">آلاف الأسئلة واختبارات محاكية، مجانًا</p>

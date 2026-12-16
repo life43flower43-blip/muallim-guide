@@ -71,3 +71,7 @@ server.log
 /out
 yt/ids.json
 __pycache__/
+
+# أغلفة WebP مولّدة وقت البناء
+public/covers/*-400.webp
+public/covers/*-800.webp

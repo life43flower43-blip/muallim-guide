@@ -1,6 +1,6 @@
 // معجم المصطلحات التربوية: كل المفاهيم على حروف الهجاء، ولكل مصطلح رابط إلى مقاله
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL, publicBank } from "@/lib/public-bank";
 import { courseMeta, normalizeAr } from "@/lib/site-nav";
 import { ad } from "@/lib/arabic";

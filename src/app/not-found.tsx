@@ -1,5 +1,5 @@
 // صفحة «غير موجودة» بالعربية، بقالب الموقع
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import SearchBox from "@/components/site/SearchBox";
 

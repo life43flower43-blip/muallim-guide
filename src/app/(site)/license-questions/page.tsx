@@ -1,7 +1,7 @@
 // بنك أسئلة الرخصة المهنية محلول: أسئلة على نمط الجزء التربوي العام، ظاهرة كلها مع الإجابة والشرح
 // (يبحث المعلمون عن «أسئلة محلولة» و«مع الحل» و«PDF»؛ والمنافسون ملفات PDF قديمة أو تطبيقات مدفوعة)
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL, SITE_NAME, publicBank } from "@/lib/public-bank";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
 import PrintButton from "@/components/site/PrintButton";

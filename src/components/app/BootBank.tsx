@@ -25,7 +25,7 @@ export default function BootBank({
     <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-[var(--t060)] px-8 text-center">
       <div className="h-28 w-28 overflow-hidden rounded-[30px] bg-white p-2 ring-1 ring-[#D4A017]/70">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/logo-128.png" alt="" className="h-full w-full object-contain" />
+        <img src="/icons/logo-96.webp" alt="" className="h-full w-full object-contain" />
       </div>
       <div className="space-y-2">
         <h1 className="font-display text-3xl font-extrabold text-foreground">تربوي</h1>

@@ -1,6 +1,6 @@
 // صفحة تعريف بتطبيق تربوي: صور حقيقية من التطبيق، ومزاياه، وزر التثبيت
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { BarChart3, BellRing, Bot, Brain, CalendarCheck, ChevronLeft, ClipboardList, Flame, Layers, RotateCcw, Timer, WifiOff } from "lucide-react";
 import { SITE_URL, publicBank } from "@/lib/public-bank";
 import { arCount, CONCEPT_FORMS, QUESTION_FORMS } from "@/lib/arabic";

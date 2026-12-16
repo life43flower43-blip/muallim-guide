@@ -1,6 +1,6 @@
 // مشكلات صفية ومواقف يواجهها المعلم: فهرس المواقف
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { PROBLEMS } from "@/lib/site-problems";

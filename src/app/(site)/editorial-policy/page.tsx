@@ -1,6 +1,6 @@
 // سياسة التحرير: كيف يُكتب المحتوى ويُراجع، ومصادره، وتصحيح الأخطاء، واستقلال الموقع
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import Prose from "@/components/site/Prose";
 import { SITE_URL } from "@/lib/public-bank";
 import { REVIEWER } from "@/lib/editorial";

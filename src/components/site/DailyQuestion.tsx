@@ -4,7 +4,8 @@
 import { useClientValue } from "@/lib/use-client-value";
 import { useEffect, useState } from "react";
 import type { SiteQ } from "@/lib/site-nav";
-import QuizRunner from "./QuizRunner";
+import dynamic from "next/dynamic";
+const QuizRunner = dynamic(() => import("./QuizRunner"));
 
 export default function DailyQuestion({ pool }: { pool: SiteQ[] }) {
   // سؤال اليوم بحسب تاريخ الجهاز

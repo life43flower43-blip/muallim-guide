@@ -1,6 +1,6 @@
 // دليل اختبار تخصصي واحد: المجالات، وما تركز عليه، وأخطاء شائعة، والأدلة المنشورة، ودروس من الموقع
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { CheckCircle2, AlertTriangle, FileText, ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";

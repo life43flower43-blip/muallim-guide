@@ -1,6 +1,6 @@
 // دليل الاستعداد لاختبار الرخصة المهنية للمعلمين: صفحة محورية تجمع المقالات والأدوات ذات الصلة
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { CheckCircle2, ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { courseMeta } from "@/lib/site-nav";

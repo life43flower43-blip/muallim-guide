@@ -1,5 +1,5 @@
 // قطع الموقع المشتركة: بطاقة المقال، والشريط الجانبي، ومسار التنقل، وعنوان القسم، وأزرار المشاركة
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { Search, Smartphone, ChevronLeft } from "lucide-react";
 import type { Concept } from "@/lib/types";
 import { chapterLabel, courseList, SITE_URL } from "@/lib/public-bank";

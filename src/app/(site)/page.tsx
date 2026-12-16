@@ -1,7 +1,6 @@
 // الصفحة الرئيسية: ترحيب وبحث، وأحدث المقالات، وسؤال اليوم والاختبار، والمحاور، ومصادر التعلم، والتطبيق، وأسئلة شائعة
-import { topicForTag } from "@/lib/topics";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { AlertTriangle, BookOpenText, ChevronDown, FileQuestion, Layers, Network, Scale, School, Search } from "lucide-react";
 import { SITE_URL, chapterLabel, courseChapters, courseList, publicBank } from "@/lib/public-bank";
 import { allArticles } from "@/lib/articles";
@@ -70,11 +69,9 @@ export default function Home() {
           <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للمعلمين وطلاب كليات التربية</p>
           <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات تربوية، ومفاهيم مشروحة بأمثلة من الصف، واستعداد حقيقي لاختبارات الرخصة المهنية والتوظيف.</p>
           <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
-          <Link prefetch={false} href="/app" className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-white px-7 text-[16px] font-extrabold text-[#0E4F42] md:hidden">ابدأ التدريب</Link>
-          <div className="mt-5 flex flex-wrap gap-2 text-[13px]">
-            {["إدارة الصف", "التقويم", "نظريات التعلم", "التربية الخاصة"].map((t) => (
-              <Link key={t} href={topicForTag(t) ? `/topics/${topicForTag(t)!.slug}` : `/search?q=${encodeURIComponent(t)}`} rel={topicForTag(t) ? undefined : "nofollow"} className="rounded-full border border-white/30 px-3 py-1 font-bold text-white/90 hover:bg-white/10">{t}</Link>
-            ))}
+          <div className="mt-5 grid gap-3">
+            <Link prefetch={false} href="/license-guide" className="flex h-[58px] w-full items-center justify-center rounded-2xl bg-white text-[19px] font-extrabold text-[#0E4F42] shadow-lg">أستعد للرخصة</Link>
+            <Link prefetch={false} href="/articles/c/psychology" className="flex h-[58px] w-full items-center justify-center rounded-2xl border-2 border-white/70 text-[19px] font-extrabold text-white hover:bg-white/10">علم النفس والأسرة</Link>
           </div>
           <div className="mt-6 grid max-w-xl grid-cols-3 gap-2.5">
             {stats.map((x) => (

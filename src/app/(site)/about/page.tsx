@@ -1,6 +1,6 @@
 // صفحة «من نحن»: صفحة قائمة بذاتها، فيها رسالة الموقع ولمن هو وما يقدمه وكيف يُكتب محتواه، دون شريط جانبي
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { BookOpenCheck, GraduationCap, School, Users, PenLine, ShieldCheck, RefreshCw, MessageSquareWarning, Smartphone, Mail } from "lucide-react";
 import { SITE_URL, courseList, publicBank } from "@/lib/public-bank";
 import { allArticles } from "@/lib/articles";
@@ -41,7 +41,7 @@ export default function About() {
       <Crumbs items={[{ label: "من نحن" }]} />
 
       <header className="pb-2 pt-2 text-center">
-        <img src="/icons/logo-128.png" alt="" className="mx-auto h-16 w-16 rounded-2xl border border-[#E2ECE6] bg-white object-contain p-1" />
+        <img src="/icons/logo-96.webp" alt="" className="mx-auto h-16 w-16 rounded-2xl border border-[#E2ECE6] bg-white object-contain p-1" />
         <h1 className="mt-4 font-display text-[30px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[38px]">نساعد المعلم العربي على أن يفهم، لا أن يحفظ</h1>
         <p className="mx-auto mt-3 max-w-2xl text-[16.5px] leading-8 text-[#4A6158]">
           تربوي دليل عربي مجاني للإعداد التربوي. بدأ من سؤال بسيط: لماذا يحفظ المتقدمون لاختبار المعلمين مئات التعريفات، ثم يتعثرون أمام سؤال يصف موقفًا صفيًا؟ فبنينا محتوى يشرح المفهوم بمثال من الصف، ويدرّب عليه بأسئلة مواقف وتفسير لكل إجابة.

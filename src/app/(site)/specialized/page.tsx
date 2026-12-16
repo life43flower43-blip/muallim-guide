@@ -1,6 +1,6 @@
 // أدلة الاختبارات التخصصية للرخصة المهنية: صفحة تجمع التخصصات المتاحة
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { SPECIALTIES } from "@/lib/specialties";

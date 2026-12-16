@@ -1,6 +1,6 @@
 // صفحة التصنيف: وصف المحور، وفهرس فصوله، ثم مقالات كل فصل
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { SITE_URL, chapterLabel, courseChapters, publicBank } from "@/lib/public-bank";
 import { courseMeta } from "@/lib/site-nav";

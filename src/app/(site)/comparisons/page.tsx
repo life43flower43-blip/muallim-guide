@@ -1,6 +1,6 @@
 // مقارنات تربوية: فهرس مرتب في مجموعات، ولكل مقارنة صفحتها
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { COMPARISONS, COMPARISON_GROUPS } from "@/lib/comparisons";

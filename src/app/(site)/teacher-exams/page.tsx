@@ -1,6 +1,6 @@
 // اختبارات المعلمين في الدول العربية: ما تحققنا منه في كل بلد، مع إحالة إلى الجهة الرسمية
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft, ExternalLink } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
