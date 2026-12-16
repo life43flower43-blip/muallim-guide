@@ -13,7 +13,7 @@ export default function AppBar() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const on = () => { if (window.scrollY > 700) setScrolled(true); };
+    const on = () => { const max = document.documentElement.scrollHeight - window.innerHeight; if (max > 0 && window.scrollY >= max / 2) setScrolled(true); };
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
@@ -24,6 +24,13 @@ export default function AppBar() {
     return Date.now() - closed > 7 * 86400000;
   }, false);
   const show = due && !hidden && scrolled;
+  // مسافة أسفل الصفحة بارتفاع الشريط حين يظهر، فلا يغطي النص
+  useEffect(() => {
+    if (!show || path === "/tatbeeq") return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    document.body.style.paddingBottom = "76px";
+    return () => { document.body.style.paddingBottom = ""; };
+  }, [show, path]);
   if (!show || path === "/tatbeeq") return null;
   const close = () => {
     setHidden(true);
