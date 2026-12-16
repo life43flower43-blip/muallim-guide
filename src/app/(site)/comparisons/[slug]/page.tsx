@@ -8,6 +8,8 @@ import { SITE_URL, SITE_NAME, summary } from "@/lib/public-bank";
 import { COMPARISONS, comparisonBySlug } from "@/lib/comparisons";
 import { Crumbs, ShareRow, WithSidebar } from "@/components/site/Blocks";
 import AdSlot from "@/components/site/AdSlot";
+import LINKS from "@/lib/comparison-links.json";
+import { articleBySlug } from "@/lib/articles";
 import depthData from "../../../../../content/comparison-depth.json";
 
 type Depth = { d: { h: string; p: string }[]; q: { q: string; a: string; why: string } };
@@ -47,6 +49,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
   const seen = new Set<string>();
   const sameGroup = COMPARISONS.filter((x) => x.group === c.group && x.slug !== slug && x.slug !== next.slug).filter((x) => { const k = `${x.a}|${x.b}`; if (seen.has(k)) return false; seen.add(k); return true; });
   const path = `/comparisons/${slug}`;
+  const full = ((LINKS as Record<string, string[]>)[slug] ?? []).map((x) => articleBySlug(x)).filter((x): x is NonNullable<typeof x> => !!x);
 
   return (
     <WithSidebar>
@@ -113,6 +116,17 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
               <p className="mt-2 text-[16px] leading-8 text-[#24403A]"><span className="font-extrabold">التفسير: </span>{DEPTH[c.slug].q.why}</p>
             </section>
           </div>
+        )}
+
+        {full.length > 0 && (
+          <section className="mt-7">
+            <h2 className="font-display text-[19px] font-extrabold text-[#14302A]">اقرأ الشرح الكامل</h2>
+            <ul className="mt-3 space-y-2">
+              {full.map((a) => (
+                <li key={a.slug}><Link href={`/articles/${a.slug}`} className="block rounded-xl border border-[#E2ECE6] px-4 py-3 font-bold leading-7 text-[#168477] hover:bg-[#F7FAF8]">{a.title} ←</Link></li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <div className="mt-6 border-t border-[#EEF3F0] pt-5"><ShareRow path={path} title={`الفرق بين ${c.a} و${c.b}`} /></div>
