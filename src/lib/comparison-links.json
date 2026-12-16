@@ -1,0 +1,231 @@
+{
+ "negative-reinforcement-vs-punishment": [
+  "negative-reinforcement",
+  "positive-discipline"
+ ],
+ "classical-vs-operant": [
+  "negative-reinforcement",
+  "bandura-social-learning"
+ ],
+ "short-vs-long-term-memory": [
+  "cognitive-load-theory",
+  "study-methods-research"
+ ],
+ "positive-vs-negative-reinforcement": [
+  "negative-reinforcement",
+  "praise-vs-rewards"
+ ],
+ "positive-vs-negative-punishment": [
+  "positive-discipline"
+ ],
+ "continuous-vs-intermittent-reinforcement": [
+  "negative-reinforcement",
+  "praise-vs-rewards"
+ ],
+ "proactive-vs-retroactive-interference": [
+  "study-methods-research"
+ ],
+ "massed-vs-spaced-practice": [
+  "study-methods-research",
+  "license-exam-plan"
+ ],
+ "recall-vs-recognition": [
+  "writing-mcq",
+  "essay-questions",
+  "higher-order-questions"
+ ],
+ "extinction-vs-punishment": [
+  "positive-discipline",
+  "adhd-classroom"
+ ],
+ "shaping-vs-chaining": [
+  "autism-classroom"
+ ],
+ "primary-vs-secondary-reinforcer": [
+  "praise-vs-rewards",
+  "student-motivation",
+  "gamification-classroom"
+ ],
+ "direct-vs-vicarious-reinforcement": [
+  "bandura-social-learning"
+ ],
+ "trial-error-vs-insight": [
+  "constructivism-classroom",
+  "critical-thinking"
+ ],
+ "meaningful-vs-rote": [
+  "graphic-organizers"
+ ],
+ "surface-vs-deep-learning": [
+  "higher-order-questions",
+  "authentic-assessment",
+  "study-methods-research"
+ ],
+ "positive-vs-negative-transfer": [
+  "metacognition-students"
+ ],
+ "semantic-vs-episodic-memory": [
+  "study-methods-research"
+ ],
+ "memorization-vs-understanding": [
+  "bloom-taxonomy-revised",
+  "higher-order-questions"
+ ],
+ "piaget-vs-vygotsky": [
+  "piaget-stages",
+  "zpd-scaffolding",
+  "constructivism-classroom"
+ ],
+ "intrinsic-vs-extrinsic": [
+  "student-motivation",
+  "praise-vs-rewards",
+  "gamification-classroom"
+ ],
+ "assimilation-vs-accommodation": [
+  "piaget-stages",
+  "constructivism-classroom"
+ ],
+ "maturation-vs-learning": [
+  "piaget-stages",
+  "first-year-classroom"
+ ],
+ "heredity-vs-environment": [
+  "growth-mindset"
+ ],
+ "fixed-vs-growth-mindset": [
+  "growth-mindset",
+  "effective-feedback"
+ ],
+ "self-efficacy-vs-self-esteem": [
+  "bandura-social-learning",
+  "growth-mindset"
+ ],
+ "internal-vs-external-locus": [
+  "learned-helplessness",
+  "student-motivation"
+ ],
+ "mastery-vs-performance-goals": [
+  "mastery-learning",
+  "growth-mindset",
+  "student-motivation"
+ ],
+ "concrete-vs-formal-operations": [
+  "piaget-stages"
+ ],
+ "secure-vs-anxious-attachment": [
+  "separation-anxiety-children",
+  "first-days-anxiety"
+ ],
+ "kohlberg-conventional-vs-postconventional": [
+  "kohlberg-moral"
+ ],
+ "deficiency-vs-growth-needs": [
+  "maslow-hierarchy-classroom"
+ ],
+ "approach-success-vs-avoid-failure": [
+  "student-motivation",
+  "test-anxiety",
+  "procrastination-students"
+ ],
+ "motive-vs-incentive": [
+  "student-motivation",
+  "praise-vs-rewards"
+ ],
+ "early-vs-late-adolescence": [
+  "adolescent-students",
+  "erikson-stages"
+ ],
+ "quantitative-vs-qualitative-growth": [
+  "piaget-stages"
+ ],
+ "formative-vs-summative": [
+  "formative-assessment-tools"
+ ],
+ "validity-vs-reliability": [
+  "validity-reliability"
+ ],
+ "norm-vs-criterion": [
+  "norm-criterion-referenced"
+ ],
+ "measurement-vs-evaluation": [
+  "formative-assessment-tools",
+  "authentic-assessment"
+ ],
+ "diagnostic-vs-formative": [
+  "formative-assessment-tools"
+ ],
+ "objective-vs-essay-questions": [
+  "essay-questions",
+  "writing-mcq",
+  "higher-order-questions"
+ ],
+ "difficulty-vs-discrimination": [
+  "test-item-analysis"
+ ],
+ "mean-vs-median": [
+  "quantitative-skills-teacher-exam"
+ ],
+ "raw-vs-standard-score": [
+  "quantitative-skills-teacher-exam",
+  "score-calculation-formula"
+ ],
+ "rubric-vs-checklist": [
+  "rubric-design",
+  "authentic-assessment"
+ ],
+ "portfolio-vs-test": [
+  "portfolio-assessment",
+  "authentic-assessment"
+ ],
+ "achievement-vs-aptitude-test": [
+  "general-vs-specialized-exam",
+  "arab-teacher-hiring-exams"
+ ],
+ "face-vs-content-validity": [
+  "validity-reliability"
+ ],
+ "concurrent-vs-predictive-validity": [
+  "validity-reliability"
+ ],
+ "test-retest-vs-split-half": [
+  "validity-reliability"
+ ],
+ "standard-deviation-vs-range": [
+  "test-item-analysis",
+  "quantitative-skills-teacher-exam",
+  "score-calculation-formula"
+ ],
+ "oral-vs-written-test": [
+  "essay-questions",
+  "authentic-assessment"
+ ],
+ "self-vs-peer-assessment": [
+  "rubric-design",
+  "formative-assessment-tools",
+  "metacognition-students"
+ ],
+ "speed-vs-power-test": [
+  "validity-reliability",
+  "test-item-analysis"
+ ],
+ "positive-vs-negative-skew": [
+  "norm-criterion-referenced",
+  "mastery-learning"
+ ],
+ "general-vs-behavioral-objectives": [
+  "writing-objectives",
+  "bloom-taxonomy-revised"
+ ],
+ "cooperative-vs-group-work": [
+  "cooperative-learning",
+  "active-learning-crowded-class"
+ ],
+ "deductive-vs-inductive": [
+  "modern-teaching-strategies",
+  "constructivism-classroom"
+ ],
+ "strategy-vs-method": [
+  "modern-teaching-strategies",
+  "wait-time-questioning"
+ ]
+}
