@@ -70,3 +70,4 @@ server.log
 .wrangler
 /out
 yt/ids.json
+__pycache__/

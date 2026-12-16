@@ -90,6 +90,27 @@ def make_title(tags):
         topics.pop()
     return pre.rstrip(" |")
 
+def unique_title(tags, question, taken):
+    """عنوان فريد: إن تطابق مع عنوان سابق أُضيف إليه مطلع السؤال بكلمات كاملة (أقل من ٩٠ حرفًا)."""
+    t = make_title(tags)
+    if t not in taken: return t
+    clause = re.split(r"[،,؟?]", question)[0].strip()
+    words = clause.split()
+    for n in range(len(words), 1, -1):
+        cand = t + " – " + " ".join(words[:n])
+        if len(cand) < 90 and cand not in taken: return cand
+    return t
+
+def semantic_dup(x, others):
+    """مكرر في المعنى: وسوم متطابقة وأسئلة متقاربة، أو سؤال متطابق تقريبًا."""
+    A = norm_words(x["title"])
+    for o in others:
+        B = norm_words(o["title"])
+        if not A or not B: continue
+        j = len(A & B) / len(A | B)
+        if j >= 0.6 or (o["tags"] == x["tags"] and j >= 0.35): return True
+    return False
+
 def make_hashtags(tags):
     ts = [t for t in tags.split() if t.startswith("#")][:3]
     for extra in ("#الرخصة_المهنية", "#تربوي"):
@@ -117,12 +138,13 @@ n = int(show("pointer") or "0")
 q = json.load(open("yt/queue.json", encoding="utf-8"))
 sh("git", "fetch", "-q", "origin", "media-voice")
 done = set(json.loads(show("done") or "[]")) | {x["id"] for x in q[:n]}
-titles_done = [x["title"] for x in q if x["id"] in done]
+uploaded = [x for x in q if x["id"] in done]
+taken = {make_title(x["tags"]) for x in uploaded}  # (العناوين المستعملة تقريبية للقديم)
 path = None; skipped = []
 for k, x in enumerate(q):
     if x["id"] in done: continue
-    if is_dup(x["title"], titles_done):
-        skipped.append(x["id"]); titles_done.append(x["title"]); done.add(x["id"])  # مكرر: لا يُرفع
+    if semantic_dup(x, uploaded):
+        skipped.append(x["id"]); uploaded.append(x); done.add(x["id"])  # مكرر في العنوان أو المعنى: لا يُرفع
         continue
     cand = f"media/whiteboard/v{x['id']}-final.mp4"
     if sh("git", "checkout", "FETCH_HEAD", "--", cand).returncode == 0:
@@ -132,7 +154,7 @@ if path is None:
     if skipped: state_commit({"done": json.dumps(sorted(done))}, "تخطي مكرر")
     print("لا فيديو جاهز غير مرفوع الآن"); sys.exit(0)
 vid = x["id"]; q_head = x["title"].split(" | ")[0]
-t = make_title(x["tags"])
+t = unique_title(x["tags"], q_head, taken)
 d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout.strip() or 0)
 if not 30 <= d <= 60:
     print("مدة غير صحيحة", d, "لن يُرفع"); sys.exit(1)
