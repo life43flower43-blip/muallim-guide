@@ -1,13 +1,15 @@
 // اختبار الأسبوع: عشرون سؤالًا جديدة تتغير تلقائيًا كل أحد بتوقيت مكة
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { CalendarDays } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { pickQuestions } from "@/lib/site-nav";
 import { todayISO, arDate } from "@/lib/articles";
 import { ad } from "@/lib/arabic";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
-import QuizRunner from "@/components/site/QuizRunner";
+import dynamic from "next/dynamic";
+// مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
+const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 
 export const revalidate = 3600;
 

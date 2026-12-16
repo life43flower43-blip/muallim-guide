@@ -1,10 +1,12 @@
 // نموذج اختبار تربوي تفاعلي: عشرون سؤالًا من المحاور مع تصحيح فوري وتفسير
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { pickQuestions } from "@/lib/site-nav";
 import { Crumbs, WithSidebar, PageHero } from "@/components/site/Blocks";
-import QuizRunner from "@/components/site/QuizRunner";
+import dynamic from "next/dynamic";
+// مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
+const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 
 export const metadata: Metadata = {
   title: "نموذج اختبار الرخصة المهنية للمعلمين (الجزء التربوي) تفاعلي مع الحل | تربوي",

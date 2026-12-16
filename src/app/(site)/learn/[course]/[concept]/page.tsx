@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import QuizRunner from "@/components/site/QuizRunner";
+import dynamic from "next/dynamic";
+// مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
+const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 import type { SiteQ } from "@/lib/site-nav";
 import { ConceptDiagram } from "@/components/app/Diagrams";
 import { referencesFor } from "@/lib/references";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/site/AdSlot";
 import ReadProgress from "@/components/site/ReadProgress";

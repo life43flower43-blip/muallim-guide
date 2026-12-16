@@ -133,6 +133,19 @@ function Drawn({ id, title, courseId, small = false }: { id: string; title: stri
   );
 }
 
+/** صورة الغلاف: WebP بعرضين (400 و800) للأغلفة، وتبقى الـJPG احتياطًا */
+function Photo({ src, alt, compact }: { src: string; alt: string; compact: boolean }) {
+  const img = <img src={src} alt={alt} loading={compact ? "lazy" : "eager"} decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 45%" }} />;
+  const m = src.match(/^\/covers\/(.+)\.jpg$/);
+  if (!m) return img;
+  return (
+    <picture>
+      <source type="image/webp" srcSet={`/covers/${m[1]}-400.webp 400w, /covers/${m[1]}-800.webp 800w`} sizes={compact ? "(max-width: 640px) 46vw, 400px" : "(max-width: 800px) 100vw, 800px"} />
+      {img}
+    </picture>
+  );
+}
+
 /** غلاف بصورة: في البطاقات صورة فقط، وفي رأس المقال صورة وعليها العنوان */
 export function Cover({ id, title, courseId, label, className = "", compact = false }: { id: string; title: string; courseId: string; label?: string; className?: string; compact?: boolean }) {
   const m = courseMeta(courseId);
@@ -140,7 +153,7 @@ export function Cover({ id, title, courseId, label, className = "", compact = fa
   return (
     <span className={`relative block overflow-hidden bg-[#DDE8E2] ${className}`}>
       {/* في رأس الصفحة للصورة وصف (لبحث الصور وقارئات الشاشة)، وفي البطاقات زخرفية لأن عنوان الرابط بجانبها */}
-      {src ? <img src={src} alt={compact ? "" : `صورة توضيحية: ${title}`} loading={compact ? "lazy" : "eager"} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 45%" }} /> : <Drawn id={id} title={title} courseId={courseId} small={compact} />}
+      {src ? <Photo src={src} alt={compact ? "" : `صورة توضيحية: ${title}`} compact={compact} /> : <Drawn id={id} title={title} courseId={courseId} small={compact} />}
       {compact ? (
         label && <span className="absolute bottom-2 start-2 max-w-[85%] truncate rounded-md px-2 py-0.5 text-[11px] font-bold text-white" style={{ background: `${m.color}E6` }}>{label}</span>
       ) : (
@@ -161,7 +174,7 @@ export function MiniCover({ id, title = "", courseId, className = "" }: { id: st
   const src = photoFor(id);
   return (
     <span className={`relative block overflow-hidden bg-[#DDE8E2] ${className}`}>
-      {src ? <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 45%" }} /> : <Drawn id={id} title={title} courseId={courseId} small />}
+      {src ? <Photo src={src} alt="" compact /> : <Drawn id={id} title={title} courseId={courseId} small />}
     </span>
   );
 }

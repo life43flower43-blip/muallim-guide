@@ -1,6 +1,6 @@
 // صفحة مقارنة واحدة: كل جانب في بطاقة، والمفهومان تحت بعضهما في الهاتف وجنبًا إلى جنب في الشاشة الواسعة
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { ChevronLeft, KeyRound } from "lucide-react";
 import { SITE_URL, SITE_NAME, summary } from "@/lib/public-bank";

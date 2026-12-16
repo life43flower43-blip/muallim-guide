@@ -194,7 +194,7 @@ export function PrimaryButton({ className, ...rest }: React.ButtonHTMLAttributes
     <button
       type="button"
       className={cn(
-        "inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-[20px] bg-[var(--t700)] px-5 text-base max-[359px]:px-3 font-bold text-white transition active:scale-[0.97] hover:brightness-105 disabled:from-muted disabled:to-muted disabled:text-muted-foreground",
+        "inline-flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-[20px] bg-[var(--t700)] px-5 text-base max-[359px]:px-3 font-bold text-white transition active:scale-[0.97] hover:brightness-105 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50 disabled:hover:brightness-100 disabled:active:scale-100",
         className
       )}
       {...rest}

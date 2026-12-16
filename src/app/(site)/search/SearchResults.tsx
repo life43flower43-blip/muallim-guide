@@ -1,7 +1,7 @@
 "use client";
 
 // نتائج البحث تُحسب في المتصفح من ملف بيانات ثابت، فلا تحتاج الصفحة إلى خادم
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Newspaper, Layers, School, AlertTriangle, SearchX } from "lucide-react";
 

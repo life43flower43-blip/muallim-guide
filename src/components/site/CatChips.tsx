@@ -1,5 +1,5 @@
 // أزرار تصنيفات المقالات، كل تصنيف بلونه
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { articleCats, ARTICLE_CATS } from "@/lib/articles";
 import { courseMeta } from "@/lib/site-nav";
 import { ad } from "@/lib/arabic";

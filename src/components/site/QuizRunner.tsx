@@ -2,7 +2,7 @@
 
 // اختبار تفاعلي في الموقع: سؤال في كل مرة، وتصحيح فوري مع التفسير، ثم النتيجة ودعوة إلى التطبيق
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { CheckCircle2, XCircle, RotateCcw, Smartphone, ChevronLeft, Share2 } from "lucide-react";
 import type { SiteQ } from "@/lib/site-nav";
 

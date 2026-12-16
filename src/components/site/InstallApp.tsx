@@ -3,7 +3,7 @@
 // زر تثبيت التطبيق: يستعمل نافذة التثبيت في أندرويد إن توفرت، وإلا يعرض خطوات الآيفون، أو يفتح التطبيق
 import { useClientValue } from "@/lib/use-client-value";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { Download, Share, SquarePlus, Smartphone } from "lucide-react";
 
 type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };

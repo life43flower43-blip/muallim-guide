@@ -1,6 +1,6 @@
 // موقف صفي: التصرف الشائع (التقليدي) وأثره، والتصرف المتقدم ولماذا ينجح
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { AlertTriangle, CheckCircle2, CircleDot, Smartphone } from "lucide-react";
 import { SITE_URL, publicBank } from "@/lib/public-bank";

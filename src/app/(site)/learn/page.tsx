@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL, courseChapters, courseList } from "@/lib/public-bank";
 import { arCount, CHAPTER_FORMS, CONCEPT_FORMS } from "@/lib/arabic";
 import { courseMeta } from "@/lib/site-nav";

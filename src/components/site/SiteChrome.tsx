@@ -1,5 +1,5 @@
 // رأس الموقع وتذييله بالنمط المعتاد للمواقع: شريط علوي، ثم الشعار والبحث، ثم قائمة الأقسام
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { Search, Menu, ChevronDown, Smartphone, Rss, Send } from "lucide-react";
 import { courseList, FACEBOOK_URL, TELEGRAM_URL, YOUTUBE_URL } from "@/lib/public-bank";
 import { socialLinks } from "@/lib/social-links";
@@ -64,7 +64,7 @@ export function SiteHeader() {
       <div className="relative border-b border-[#E2ECE6] bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4">
           <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <img src="/icons/logo-128.png" alt="" className="h-12 w-12 object-contain max-[359px]:h-10 max-[359px]:w-10" />
+            <img src="/icons/logo-96.webp" alt="" className="h-12 w-12 object-contain max-[359px]:h-10 max-[359px]:w-10" />
             <span>
               <span className="block font-display text-[26px] font-extrabold leading-8 text-[#136F5C] max-[359px]:text-[22px]">تربوي</span>
               <span className="block text-[12px] leading-4 text-[#5B7268] max-[359px]:hidden">دليل المعلم إلى اختبار الرخصة والتوظيف</span>
@@ -86,7 +86,7 @@ export function SiteHeader() {
       {/* الشريط المختصر عند النزول: الشعار والبحث والقائمة */}
       <ScrollHeader>
         <Link href="/" className="flex shrink-0 items-center gap-1.5">
-          <img src="/icons/logo-128.png" alt="" className="h-9 w-9 object-contain" />
+          <img src="/icons/logo-96.webp" alt="" className="h-9 w-9 object-contain" />
           <span className="font-display text-[20px] font-extrabold text-[#136F5C] max-[379px]:hidden">تربوي</span>
         </Link>
         <div className="min-w-0 flex-1"><SearchBox /></div>
@@ -142,7 +142,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 border-b border-white/10 pb-7 md:flex-row md:items-center md:justify-between">
           <div className="max-w-md">
             <div className="flex items-center gap-2">
-              <img src="/icons/logo-128.png" alt="" className="h-9 w-9 rounded-xl bg-white object-contain p-0.5" />
+              <img src="/icons/logo-96.webp" alt="" className="h-9 w-9 rounded-xl bg-white object-contain p-0.5" />
               <span className="font-display text-[20px] font-extrabold text-white">تربوي</span>
             </div>
             <p className="mt-2 text-[13.5px] leading-7">دليل عربي مجاني للمعلمين وطلاب كليات التربية، للاستعداد لاختبار الرخصة المهنية والتوظيف.</p>

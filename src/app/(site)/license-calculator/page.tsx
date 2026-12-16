@@ -1,6 +1,6 @@
 // حاسبة مستوى الرخصة المهنية للمعلمين: ممارس، متقدم، خبير
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import Prose from "@/components/site/Prose";
 import Calc from "./Calc";

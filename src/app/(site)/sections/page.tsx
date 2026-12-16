@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { APP_SECTIONS } from "@/lib/site-nav";
 import { Crumbs, WithSidebar, PageHero } from "@/components/site/Blocks";

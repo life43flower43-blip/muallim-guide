@@ -1,6 +1,6 @@
 // أفكار تربوية شائعة: صحيحة أم خاطئة؟ صفحة تفاعلية من بنك المفاهيم الخاطئة في التطبيق
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { MISCONCEPTIONS } from "@/lib/misconceptions";
 import { ad } from "@/lib/arabic";

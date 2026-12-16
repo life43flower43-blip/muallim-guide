@@ -1,6 +1,6 @@
 // صفحة تعريف بقسم من أقسام التطبيق، مع زر يفتحه مباشرة
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";

@@ -3,7 +3,7 @@
 // أزرار الهاتف في رأس الموقع: زر بحث يفتح شريط بحث بعرض الشاشة، وزر قائمة يفتح درجًا جانبيًا من اليمين
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { usePathname } from "next/navigation";
 import { AlertTriangle, BookOpen, ChevronDown, ChevronLeft, ClipboardCheck, Compass, Home, Info, Layers, LayoutGrid, Library, Network, Newspaper, School, Search, Smartphone, X, Scale, ListChecks, Calculator, CalendarDays, GraduationCap, Mail, Globe } from "lucide-react";
 import SearchBox from "./SearchBox";
@@ -82,13 +82,13 @@ export default function MobileBar({ nav, groups = [], courses, menuOnly = false 
 
       {/* الدرج الجانبي: يُرسم في body، فلا يقصّه الشريط المختصر عند النزول */}
       {mounted && createPortal(
-      <div className={`fixed inset-0 z-[60] ${panel === "menu" ? "" : "pointer-events-none"}`} aria-hidden={panel !== "menu"}>
+      <div className={`fixed inset-0 z-[60] ${panel === "menu" ? "" : "pointer-events-none"}`} aria-hidden={panel !== "menu"} inert={panel !== "menu"}>
         <button type="button" aria-label="إغلاق القائمة" onClick={close} className={`absolute inset-0 bg-[#0B2A23]/50 transition-opacity ${panel === "menu" ? "opacity-100" : "opacity-0"}`} />
         <aside className={`absolute inset-y-0 start-0 flex w-[84%] max-w-[340px] flex-col bg-white transition-transform duration-300 ${panel === "menu" ? "translate-x-0" : "translate-x-full"}`}>
           <div className="bg-[linear-gradient(135deg,#0E4F42,#136F5C)] px-5 pb-5 pt-4 text-white">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <img src="/icons/logo-128.png" alt="" className="h-10 w-10 rounded-xl bg-white object-contain p-0.5" />
+                <img src="/icons/logo-96.webp" alt="" className="h-10 w-10 rounded-xl bg-white object-contain p-0.5" />
                 <span className="font-display text-[22px] font-extrabold">تربوي</span>
               </span>
               <button type="button" aria-label="إغلاق" onClick={close} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15"><X className="h-5 w-5" /></button>

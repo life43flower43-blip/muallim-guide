@@ -3,7 +3,7 @@ import { topicForTag } from "@/lib/topics";
 import { ARTICLE_REFS } from "@/lib/article-refs";
 import { REVIEWER } from "@/lib/editorial";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";

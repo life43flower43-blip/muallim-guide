@@ -40,7 +40,7 @@ export function Splash() {
             transition={{ type: "spring", stiffness: 240, damping: 18 }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/logo-128.png" alt="" className="h-full w-full object-contain" />
+            <img src="/icons/logo-96.webp" alt="" className="h-full w-full object-contain" />
             {/* لمعة ذهبية تعبر الشعار */}
             <motion.span
               className="absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#FCEBB6]/80 to-transparent"

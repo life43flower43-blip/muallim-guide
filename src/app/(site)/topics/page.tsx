@@ -1,6 +1,6 @@
 // فهرس المواضيع التربوية
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { TOPICS, topicArticles, topicConcepts } from "@/lib/topics";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
