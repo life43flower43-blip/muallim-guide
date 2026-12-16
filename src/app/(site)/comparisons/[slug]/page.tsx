@@ -44,7 +44,8 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
   if (!c) notFound();
   const i = COMPARISONS.findIndex((x) => x.slug === slug);
   const next = COMPARISONS[i + 1] ?? COMPARISONS[0];
-  const sameGroup = COMPARISONS.filter((x) => x.group === c.group && x.slug !== slug);
+  const seen = new Set<string>();
+  const sameGroup = COMPARISONS.filter((x) => x.group === c.group && x.slug !== slug && x.slug !== next.slug).filter((x) => { const k = `${x.a}|${x.b}`; if (seen.has(k)) return false; seen.add(k); return true; });
   const path = `/comparisons/${slug}`;
 
   return (
@@ -60,7 +61,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         <div className="mt-5 space-y-4">
           {c.rows.map((r) => (
             <section key={r.k} className="rounded-xl bg-[#F7FAF8] p-4">
-              <h2 className="text-[15px] font-extrabold text-[#14302A]">{r.k}</h2>
+              <p className="text-[15px] font-extrabold text-[#14302A]">{r.k}</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border-s-4 bg-white p-3.5" style={{ borderColor: A }}>
                   <p className="text-[13px] font-extrabold" style={{ color: A }}>{c.a}</p>
@@ -76,7 +77,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         </div>
 
         <div className="mt-5 rounded-xl border border-[#CFE3D9] bg-[#EEF5F1] p-4">
-          <p className="flex items-center gap-2 text-[14px] font-extrabold text-[#136F5C]"><KeyRound className="h-4 w-4" /> مفتاح التمييز في الاختبار</p>
+          <h2 className="flex items-center gap-2 text-[14px] font-extrabold text-[#136F5C]"><KeyRound className="h-4 w-4" /> مفتاح التمييز في الاختبار</h2>
           <p className="mt-1.5 text-[16px] leading-8 text-[#14302A]">{c.tip}</p>
         </div>
 
@@ -119,7 +120,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
 
       <Link href={`/comparisons/${next.slug}`} className="mt-5 block rounded-2xl border-2 border-[#136F5C] bg-white p-5 hover:bg-[#F7FAF8]">
         <span className="text-[13px] font-extrabold text-[#136F5C]">المقارنة التالية</span>
-        <span className="mt-1.5 block font-display text-[19px] font-extrabold leading-8 text-[#14302A]">{next.a} أم {next.b}</span>
+        <span className="mt-1.5 block font-display text-[19px] font-extrabold leading-8 text-[#14302A]">{next.a} أم {next.b}</span>{" "}
         <span className="mt-3 inline-flex items-center gap-1 rounded-xl bg-[#136F5C] px-4 py-2 text-[15px] font-bold text-white">تابع <ChevronLeft className="h-4 w-4" /></span>
       </Link>
 

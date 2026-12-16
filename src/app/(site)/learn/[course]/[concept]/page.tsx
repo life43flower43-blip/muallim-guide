@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import { Fragment } from "react";
 import dynamic from "next/dynamic";
 // مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
@@ -32,7 +33,11 @@ export function generateStaticParams() {
 
 const find = (course: string, id: string) => publicBank().concepts.find((c) => c.id === id && c.courseId === course);
 
-export async function generateMetadata({ params }: { params: Promise<{ course: string; concept: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ course: string; concept: string }> }): Promise<Metadata> {
   const { course, concept } = await params;
   const c = find(course, concept);
   if (!c) return {};
@@ -47,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ course: s
     description: desc,
     keywords: [c.title, `ما هو ${c.title}`, `شرح ${c.title}`, `تعريف ${c.title}`, chapterLabel(c.chapter), publicBank().courses[course], "اختبار الرخصة المهنية للمعلمين", "مفاهيم تربوية"],
     alternates: { canonical: CONCEPT_CANONICAL[c.id] ? `${SITE_URL}/learn/${CONCEPT_CANONICAL[c.id][0]}/${CONCEPT_CANONICAL[c.id][1]}` : url },
-    openGraph: { title: t, description: desc, url, siteName: SITE_NAME, locale: "ar_AR", type: "article", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: t, description: desc, url, siteName: SITE_NAME, locale: "ar_SA", type: "article", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
   };
 }
 
