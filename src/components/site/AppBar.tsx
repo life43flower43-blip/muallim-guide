@@ -1,6 +1,6 @@
 "use client";
 
-// شريط ثابت أسفل الشاشة في الهاتف يدعو إلى التطبيق، ويُغلق لمدة أسبوع
+// شريط أسفل الشاشة في الهاتف يدعو إلى التطبيق: يظهر بعد التمرير، ويُغلق لمدة أسبوع
 import { useClientValue } from "@/lib/use-client-value";
 import { useEffect, useState } from "react";
 import Link from "@/components/NoPrefetchLink";
@@ -11,13 +11,19 @@ const KEY = "turbawy-appbar-closed";
 
 export default function AppBar() {
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => { if (window.scrollY > 700) setScrolled(true); };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const path = usePathname();
   const due = useClientValue(() => {
     let closed = 0;
     try { closed = Number(localStorage.getItem(KEY) || 0); } catch {}
     return Date.now() - closed > 7 * 86400000;
   }, false);
-  const show = due && !hidden;
+  const show = due && !hidden && scrolled;
   if (!show || path === "/tatbeeq") return null;
   const close = () => {
     setHidden(true);
