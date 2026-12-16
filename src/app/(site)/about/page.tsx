@@ -1,5 +1,6 @@
 // صفحة «من نحن»: صفحة قائمة بذاتها، فيها رسالة الموقع ولمن هو وما يقدمه وكيف يُكتب محتواه، دون شريط جانبي
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { BookOpenCheck, GraduationCap, School, Users, PenLine, ShieldCheck, RefreshCw, MessageSquareWarning, Smartphone, Mail } from "lucide-react";
 import { SITE_URL, courseList, publicBank } from "@/lib/public-bank";
@@ -7,11 +8,11 @@ import { allArticles } from "@/lib/articles";
 import { ad } from "@/lib/arabic";
 import { Crumbs } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "من نحن | تربوي",
   description: "تربوي دليل عربي مجاني لإعداد المعلمين وطلاب كليات التربية والمتقدمين لاختبارات الرخصة المهنية والتوظيف: رسالتنا، ولمن نكتب، وكيف نعد المحتوى.",
   alternates: { canonical: `${SITE_URL}/about` },
-};
+});
 
 export const revalidate = 3600;
 

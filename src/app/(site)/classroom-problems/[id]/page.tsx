@@ -1,5 +1,6 @@
 // موقف صفي: التصرف الشائع (التقليدي) وأثره، والتصرف المتقدم ولماذا ينجح
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { AlertTriangle, CheckCircle2, CircleDot, Smartphone } from "lucide-react";
@@ -14,7 +15,11 @@ export function generateStaticParams() {
 }
 const find = (id: string) => problemBySlug(id);
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const s = find((await params).id);
   if (!s) return {};
   return {

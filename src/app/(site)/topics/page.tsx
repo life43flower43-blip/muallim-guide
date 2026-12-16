@@ -1,5 +1,6 @@
 // فهرس المواضيع التربوية
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { TOPICS, topicArticles, topicConcepts } from "@/lib/topics";
@@ -7,11 +8,11 @@ import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "مواضيع تربوية للمعلمين: شرح ومقالات وأسئلة تدريب | تربوي",
   description: "أهم المواضيع التربوية في مكان واحد: التعلم النشط، وإدارة الصف، وتصنيف بلوم، والتقويم، ونظريات التعلم، والرخصة المهنية، ولكل موضوع شرح ومقالات وأسئلة.",
   alternates: { canonical: `${SITE_URL}/topics` },
-};
+});
 
 export default function Topics() {
   return (

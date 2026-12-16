@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((c) => ({ c, r: richness(c) }))
     .sort((x, y) => y.r - x.r)
     .map(({ c, r }) => ({ url: `${SITE_URL}/learn/${c.courseId}/${c.id}`, lastModified: CONCEPTS_UPDATED, changeFrequency: "monthly" as const, priority: r >= 1000 ? 0.8 : r >= 700 ? 0.7 : 0.5 }));
-  const articles = allArticles().map((a) => ({ url: `${SITE_URL}/articles/${a.slug}`, lastModified: a.updated, changeFrequency: "monthly" as const, priority: 0.8 }));
+  const articles = allArticles().map((a) => ({ url: `${SITE_URL}/articles/${a.slug}`, lastModified: a.reviewed && a.reviewed > a.updated ? a.reviewed : a.updated, changeFrequency: "monthly" as const, priority: 0.8 }));
   const cats = allArticleCats().map((c) => ({ url: `${SITE_URL}/articles/c/${c.slug}`, lastModified: CONTENT_UPDATED, changeFrequency: "weekly" as const, priority: 0.6 }));
   const problems = PROBLEMS.map((x) => ({ url: `${SITE_URL}/classroom-problems/${x.slug}`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly" as const, priority: 0.7 }));
   const topics = [{ url: `${SITE_URL}/topics`, lastModified: CONTENT_UPDATED, changeFrequency: "weekly" as const, priority: 0.8 }, ...TOPICS.map((t) => ({ url: `${SITE_URL}/topics/${t.slug}`, lastModified: CONTENT_UPDATED, changeFrequency: "weekly" as const, priority: 0.8 }))];

@@ -1,5 +1,6 @@
 // صفحة تصنيف من تصنيفات المقالات
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/public-bank";
 import { ARTICLE_CATS, STANDALONE_CATS, allArticles, allArticleCats, articleCourse, catBySlug } from "@/lib/articles";
@@ -15,7 +16,11 @@ export function generateStaticParams() {
   return allArticleCats().map((c) => ({ cat: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const name = catBySlug((await params).cat);
   if (!name) return {};
   const list = allArticles().filter((a) => a.category === name);

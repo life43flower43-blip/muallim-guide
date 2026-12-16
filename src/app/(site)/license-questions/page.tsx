@@ -1,6 +1,7 @@
 // بنك أسئلة الرخصة المهنية محلول: أسئلة على نمط الجزء التربوي العام، ظاهرة كلها مع الإجابة والشرح
 // (يبحث المعلمون عن «أسئلة محلولة» و«مع الحل» و«PDF»؛ والمنافسون ملفات PDF قديمة أو تطبيقات مدفوعة)
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL, SITE_NAME, publicBank } from "@/lib/public-bank";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
@@ -39,13 +40,13 @@ function pick() {
     });
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: { absolute: "بنك أسئلة الرخصة المهنية للمعلمين محلول: أسئلة التربوي العام مع الإجابة والشرح" },
   description:
     "أسئلة تدريبية محلولة على نمط اختبار الرخصة المهنية للمعلمين (التربوي العام)، مقسمة حسب المحاور، ولكل سؤال الإجابة الصحيحة وسببها. احفظها PDF، أو تدرب على أكثر من ٧٥٠٠ سؤال في التطبيق مجانًا.",
   keywords: ["بنك أسئلة الرخصة المهنية", "أسئلة الرخصة المهنية محلولة", "أسئلة الرخصة المهنية مع الحل", "أسئلة التربوي العام", "الرخصة المهنية للمعلمين pdf", "اختبار الرخصة المهنية"],
   alternates: { canonical: `${SITE_URL}/license-questions` },
-};
+});
 
 export default function LicenseQuestions() {
   const groups = pick();

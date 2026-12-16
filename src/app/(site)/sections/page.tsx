@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { SITE_URL } from "@/lib/public-bank";
 import { APP_SECTIONS } from "@/lib/site-nav";
 import { Crumbs, WithSidebar, PageHero } from "@/components/site/Blocks";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "أقسام تطبيق تربوي | اختبارات محاكية ومواقف صفية وأدوات للمعلم",
   description: "تعرّف على أقسام تطبيق تربوي المجاني: اختبار المحاكاة، واختبر نفسك، والمفاهيم التربوية، والمواقف الصفية، ومهارات التدريس، وخطة الدرس، وأدوات القياس، والخرائط الذهنية.",
   alternates: { canonical: `${SITE_URL}/sections` },
-};
+});
 
 export default function Sections() {
   return (

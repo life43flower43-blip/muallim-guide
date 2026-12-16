@@ -134,7 +134,7 @@ export const SPECIALTIES: Specialty[] = [
     focus: ["اربط كل حكم بدليله ومثال تطبيقي", "تدرب على أحكام التجويد بالأمثلة لا بالتعريفات وحدها", "ذاكر طرق تدريس الحفظ والتلاوة، فأسئلتها مواقف صفية"],
     pitfalls: ["التركيز على الحفظ وإهمال طرق التدريس", "الخلط بين مصطلحات الحديث المتقاربة", "إهمال القواعد الفقهية العامة"],
     guides: [],
-    articles: ["teaching-ethics", "storytelling-teaching", "discussion-method"],
+    articles: ["teacher-ethics-situations", "storytelling-teaching", "discussion-method"],
     courses: ["F1", "M5"],
   },
   {

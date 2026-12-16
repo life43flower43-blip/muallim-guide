@@ -26,7 +26,7 @@ export const DOMAINS: Domain[] = [
         about: "يقيس التزام المعلم بالقيم الإسلامية الوسطية، وبأخلاقيات مهنة التعليم، ودوره في تعزيز الانتماء والهوية الوطنية عند طلابه.",
         asks: ["التصرف المهني في مواقف فيها تعارض مصالح أو ضغط", "العدل بين الطلاب واحترام خصوصيتهم وكرامتهم", "غرس القيم والمواطنة في الدرس العادي"],
         courses: ["F1"],
-        articles: ["teacher-ethics-situations", "national-identity-classroom", "teaching-ethics", "dealing-with-cheating", "digital-citizenship", "kohlberg-moral"],
+        articles: ["teacher-ethics-situations", "national-identity-classroom", "dealing-with-cheating", "digital-citizenship", "kohlberg-moral"],
       },
       {
         n: 2,

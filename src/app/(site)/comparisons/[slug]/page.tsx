@@ -1,5 +1,6 @@
 // صفحة مقارنة واحدة: كل جانب في بطاقة، والمفهومان تحت بعضهما في الهاتف وجنبًا إلى جنب في الشاشة الواسعة
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import { ChevronLeft, KeyRound } from "lucide-react";
@@ -17,7 +18,11 @@ export function generateStaticParams() {
   return COMPARISONS.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
+  return withOg(await _gm(args));
+}
+
+async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = comparisonBySlug(slug);
   if (!c) return {};

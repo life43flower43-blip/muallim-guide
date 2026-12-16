@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Prose from "@/components/site/Prose";
 import { SITE_URL } from "@/lib/public-bank";
 
-export const metadata: Metadata = { title: "شروط الاستخدام | تربوي", description: "شروط استخدام منصة تربوي.", alternates: { canonical: `${SITE_URL}/terms` } };
+export const metadata: Metadata = withOg({ title: "شروط الاستخدام | تربوي", description: "شروط استخدام منصة تربوي.", alternates: { canonical: `${SITE_URL}/terms` } });
 
 export default function Terms() {
   return (

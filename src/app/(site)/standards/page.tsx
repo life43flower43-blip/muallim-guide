@@ -1,5 +1,6 @@
 // المعايير العشرة للاختبار التربوي العام: المجالات الثلاثة، وما يقيسه كل معيار، وروابط لما يغطيه في الموقع
 import type { Metadata } from "next";
+import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
 import { ChevronLeft, ExternalLink, Calculator, ClipboardCheck } from "lucide-react";
 import { SITE_URL, courseList } from "@/lib/public-bank";
@@ -13,12 +14,12 @@ export const revalidate = 3600;
 
 const ORD = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOg({
   title: "معايير الاختبار التربوي العام العشرة للرخصة المهنية | تربوي",
   description:
     "شرح المعايير العشرة للاختبار التربوي العام في الرخصة المهنية للمعلمين، موزعة على مجالات القيم والمسؤوليات المهنية والمعرفة المهنية والممارسة المهنية، مع ما يسأل عنه الاختبار في كل معيار ودروس للمذاكرة.",
   alternates: { canonical: `${SITE_URL}/standards` },
-};
+});
 
 export default function Standards() {
   const counts = new Map(courseList().map((c) => [c.id, c.concepts.length]));
