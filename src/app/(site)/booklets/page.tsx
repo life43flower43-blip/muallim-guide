@@ -13,7 +13,7 @@ export const metadata: Metadata = withOg({
 });
 
 const BOOKLETS = [
-  { href: "/booklets/piaget", file: "/booklets/piaget-booklet.pdf", t: "ملزمة نظرية بياجيه", d: "النمو المعرفي: التمثل والمواءمة والمراحل الأربع، مع أسئلة مراجعة ومفتاح إجاباتها." },
+  { href: "/booklets/piaget", file: "/booklets/piaget-booklet.pdf", t: "ملزمة نظرية بياجيه", d: "النمو المعرفي: التمثل والمواءمة والمراحل الأربع، مع ٦٧ سؤال مراجعة بمفتاح إجاباتها للاختبارات الجامعية واختبارات التوظيف." },
 ];
 
 export default function Booklets() {
