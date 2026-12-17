@@ -1,9 +1,13 @@
 """ينشر فورًا كل فيديوهات القناة المجدولة (الخاصة ذات موعد نشر)، ويطبع عددها."""
-import json, os, urllib.parse, urllib.request
+import json, os, urllib.error, urllib.parse, urllib.request
 
 def call(url, data=None, headers=None, method=None):
     req = urllib.request.Request(url, data=data, headers=headers or {}, method=method or ("POST" if data else "GET"))
-    return json.load(urllib.request.urlopen(req))
+    try:
+        return json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        import re
+        print("خطأ", e.code, re.sub(r'[A-Za-z0-9_-]{25,}', '***', e.read().decode()[:400])); raise
 
 tok = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode({
     "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
