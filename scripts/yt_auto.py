@@ -54,7 +54,7 @@ if show("go") is None:
     print("الرفع التلقائي غير مفعّل"); sys.exit(0)
 import re, time, datetime as dt
 
-SLOTS = [(15, 30), (17, 0), (18, 0)]  # بتوقيت UTC = ٦:٣٠ و٨:٠٠ و٩:٠٠ مساءً بتوقيت السعودية
+SLOTS = [(15, 30), (16, 0), (17, 0)]  # بتوقيت UTC = ٦:٣٠ و٧:٠٠ و٨:٠٠ مساءً بتوقيت السعودية
 
 # محاور قوائم التشغيل: أول محور تطابق كلمة من وسومه
 AXES = [
@@ -121,15 +121,14 @@ def make_hashtags(tags):
 now = dt.datetime.now(dt.timezone.utc)
 used = set(json.loads(show("slots") or "[]"))
 def next_slot(force):
-    for day in range(0, 3):
-        base = (now + dt.timedelta(days=day)).replace(hour=0, minute=0, second=0, microsecond=0)
-        for h, m in SLOTS:
-            t = base.replace(hour=h, minute=m)
-            key = t.strftime("%Y-%m-%d@%H:%M")
-            gap = (t - now).total_seconds() / 60
-            if key in used or gap < 5: continue
-            if force or gap <= 90: return t, key
-            return None, None  # أقرب موعد حر بعيد: لا رفع الآن
+    # التشغيل يتم في وقت الظهور نفسه: نختار أقرب موعد لليوم غير مستخدم، بفارق لا يتجاوز ٣٠ دقيقة (أو أي موعد غير مستخدم عند التشغيل اليدوي)
+    base = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    c = [(abs((base.replace(hour=h, minute=m) - now).total_seconds()) / 60, base.replace(hour=h, minute=m)) for h, m in SLOTS]
+    for gap, t in sorted(c):
+        key = t.strftime("%Y-%m-%d@%H:%M")
+        if key in used: continue
+        if force or gap <= 30: return t, key
+        return None, None
     return None, None
 slot, slot_key = next_slot(bool(os.environ.get("FORCE")))
 if slot is None:
