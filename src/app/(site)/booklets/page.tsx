@@ -14,6 +14,7 @@ export const metadata: Metadata = withOg({
 
 const BOOKLETS = [
   { href: "/booklets/piaget", file: "/booklets/piaget-booklet.pdf", t: "ملزمة نظرية بياجيه", d: "النمو المعرفي: التمثل والمواءمة والمراحل الأربع، مع ٦٧ سؤال مراجعة بمفتاح إجاباتها للاختبارات الجامعية واختبارات التوظيف." },
+  { href: "/booklets/vygotsky", file: "/booklets/vygotsky-booklet.pdf", t: "ملزمة النظرية الاجتماعية الثقافية", d: "نظرية فيجوتسكي: الاستدخال والوساطة واللغة والتفكير ومنطقة النمو القريبة والسقالات." },
 ];
 
 export default function Booklets() {
