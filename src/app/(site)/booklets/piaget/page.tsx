@@ -21,7 +21,7 @@ export default function PiagetBooklet() {
       <h1 className="font-display text-[30px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[36px]">ملزمة نظرية بياجيه</h1>
       <p className="mt-3 text-[16.5px] leading-8 text-[#4A6158]">
         ملزمة من ١٣٦ صفحة تشرح نظرية النمو المعرفي: البنائية، والتمثل والمواءمة، والمراحل الأربع بأمثلة من البيت والصف.
-        في آخرها أسئلة مراجعة ومفتاح إجاباتها.
+        في آخرها ٦٧ سؤال مراجعة بمفتاح إجاباتها، تفيد في الاختبارات الجامعية واختبارات التوظيف.
       </p>
       <a href={FILE} download className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#168477] px-6 py-3 text-[16px] font-extrabold text-white hover:bg-[#136F5C]">
         <Download className="h-5 w-5" /> تحميل الملزمة
