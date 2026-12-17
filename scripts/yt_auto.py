@@ -41,6 +41,7 @@ if act:
         if h.returncode == 0 and h.stdout.strip(): old = json.loads(h.stdout)
         old.update(json.loads(r.stdout.strip().splitlines()[-1]))
         print(state_commit({"ids": json.dumps(old, ensure_ascii=False)}, "معرّفات يوتيوب").stderr[-200:], len(old))
+    elif act == "publish_now": sys.exit(subprocess.run([sys.executable, "scripts/yt_publish_now.py"]).returncode)
     elif act.startswith("delete="): sys.exit(subprocess.run([sys.executable, "scripts/yt_delete.py", act.split("=")[1]]).returncode)
     elif act.startswith("pointer="): print(state_commit({"pointer": act.split("=")[1]}, "مؤشر").stderr[-200:])
     sys.exit(0)
@@ -170,7 +171,7 @@ if w.returncode == 0:
         ts = max(2.0, ta / 1.1 + 2 - 1.2)
         thumb = f"/tmp/thumb{vid}.jpg"
         if sh("ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ts:.2f}", "-i", path, "-frames:v", "1", "-q:v", "3", thumb).returncode != 0: thumb = ""
-env = dict(os.environ, PRIVACY="private", PUBLISH_AT=slot.strftime("%Y-%m-%dT%H:%M:00Z"),
+env = dict(os.environ, PRIVACY="public",
            THUMB=thumb, AXIS=axis_of(x["tags"]), PLAYLISTS=show("playlists") or "{}")
 r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env, capture_output=True, text=True)
 print(r.stdout, end="")

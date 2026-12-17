@@ -1,13 +1,13 @@
 name: رفع تلقائي إلى يوتيوب
 on:
   schedule:
-    - cron: "0 15 * * *"   # يرفع لموعد ٦:٣٠ مساءً (السعودية)
+    - cron: "0 15 * * *"   # ينشر فورًا (٦:٠٠ مساءً بتوقيت السعودية)
     - cron: "30 16 * * *"  # لموعد ٨:٠٠ مساءً
     - cron: "30 17 * * *"  # لموعد ٩:٠٠ مساءً
   workflow_dispatch:
     inputs:
       action:
-        description: "enable أو disable أو backfill أو pointer=12 (اتركه فارغًا لرفع التالي)"
+        description: "enable أو disable أو publish_now (ينشر المجدول فورًا) أو backfill أو pointer=12 (اتركه فارغًا لرفع التالي)"
         required: false
         default: ""
 concurrency: yt-auto

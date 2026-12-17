@@ -1,4 +1,4 @@
-"""رفع فيديو إلى يوتيوب (خاص افتراضيًا). الأسرار من متغيرات البيئة."""
+"""رفع فيديو إلى يوتيوب (علني افتراضيًا في الرفع التلقائي). الأسرار من متغيرات البيئة."""
 import json, os, sys, urllib.parse, urllib.request
 
 def post(url, data, headers=None, raw=False):
