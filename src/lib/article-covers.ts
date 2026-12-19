@@ -93,6 +93,7 @@ export const ARTICLE_COVERS = new Set<string>([
   "higher-order-questions",
   "homework-research",
   "hot-seat",
+  "identity-teens",
   "iep-individual-plan",
   "inclusive-classroom",
   "infographic-teaching",
