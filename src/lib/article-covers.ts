@@ -20,6 +20,7 @@ export const ARTICLE_COVERS = new Set<string>([
   "autism-classroom",
   "backward-design",
   "bandura-social-learning",
+  "bedwetting-children",
   "behavior-contract",
   "bloom-taxonomy-revised",
   "brainstorming-classroom",
