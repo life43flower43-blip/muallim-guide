@@ -1,7 +1,23 @@
 // الملازم المتاحة للقراءة والتحميل: المعرّف هو اسم الملف (public/booklets/<id>-booklet.pdf) ومعاينة أول ٣٠ صفحة
-export type Booklet = { id: string; title: string; pages: number; short: string; desc: string; related: { href: string; label: string } };
+export type Booklet = { id: string; title: string; pages: number; school: SchoolKey; short: string; desc: string; related: { href: string; label: string } };
 
-export const BOOKLETS: Booklet[] = [
+// المدارس التي تُجمع تحتها الملازم في صفحة الملازم، بحسب التصنيف المعروف لنظريات التعلم
+export type SchoolKey = "behavior" | "cognitive" | "social" | "humanistic";
+export const SCHOOLS: { key: SchoolKey; label: string }[] = [
+  { key: "behavior", label: "المدرسة السلوكية" },
+  { key: "cognitive", label: "المدرسة المعرفية" },
+  { key: "social", label: "النظريات الاجتماعية" },
+  { key: "humanistic", label: "المدرسة الإنسانية" },
+];
+const SCHOOL_OF: Record<string, SchoolKey> = {
+  pavlov: "behavior", thorndike: "behavior", skinner: "behavior",
+  piaget: "cognitive", bruner: "cognitive", ausubel: "cognitive", gagne: "cognitive", kohler: "cognitive", tolman: "cognitive", gardner: "cognitive",
+  vygotsky: "social", bandura: "social",
+  maslow: "humanistic", rogers: "humanistic",
+};
+
+type Raw = Omit<Booklet, "school">;
+const RAW: Raw[] = [
   { id: "piaget", title: "ملزمة نظرية بياجيه", pages: 144, related: { href: "/articles/piaget-stages", label: "مراحل النمو المعرفي عند بياجيه" },
     short: "النمو المعرفي: التمثل والمواءمة والمراحل الأربع.",
     desc: "ملزمة من ١٤٤ صفحة عن نظرية النمو المعرفي عند بياجيه: البنائية، والمخطط، والتمثل والمواءمة، والاختلال والتوازن، والمراحل الأربع، والمقارنة مع فيجوتسكي، وتنتهي بأسئلة مراجعة ومفتاح إجاباتها، مفيدة للاختبارات الجامعية واختبارات التوظيف." },
@@ -45,3 +61,4 @@ export const BOOKLETS: Booklet[] = [
     short: "نظرية جاردنر: الذكاءات الثمانية وتطبيقها في الصف.",
     desc: "ملزمة من ١٥٣ صفحة تشرح نظرية جاردنر: ليس للذكاء شكل واحد، وتعريف الذكاء عنده، وذكاء الكلمة والمنطق، والمكان والنغمة والجسد، وفهم الناس وفهم النفس، والذكاء الثامن والتاسع المرشح، وتطبيقها في الصف، وتنتهي بأسئلة مراجعة ومفتاح إجاباتها." },
 ];
+export const BOOKLETS: Booklet[] = RAW.map((b) => ({ ...b, school: SCHOOL_OF[b.id] }));

@@ -5,7 +5,7 @@ import { Download } from "lucide-react";
 import BookletActions from "@/components/site/BookletActions";
 import BookletReader from "@/components/site/BookletReader";
 
-export default function BookletBody({ id, title, pages, file }: { id: string; title: string; pages: number; file: string }) {
+export default function BookletBody({ id, title, pages, file, children }: { id: string; title: string; pages: number; file: string; children?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => { if (location.hash === "#read") setOpen(true); }, 0);
@@ -18,6 +18,7 @@ export default function BookletBody({ id, title, pages, file }: { id: string; ti
   return (
     <>
       <BookletActions id={id} file={file} onRead={() => setOpen(true)} />
+      {children}
       {open && (
         <section id="read" className="scroll-mt-20">
           <h2 className="mt-9 font-display text-[22px] font-extrabold text-[#14302A]">اقرأ أول ٣٠ صفحة</h2>

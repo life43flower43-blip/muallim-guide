@@ -2,11 +2,27 @@
 import Link from "@/components/NoPrefetchLink";
 import BookletBody from "@/components/site/BookletBody";
 import { Crumbs } from "@/components/site/Blocks";
-import { BOOKLETS } from "@/lib/booklets";
+import { statSync } from "node:fs";
+import path from "node:path";
+import BookletShare from "@/components/site/BookletShare";
+import { SITE_URL } from "@/lib/public-bank";
+import { BOOKLETS, SCHOOLS } from "@/lib/booklets";
+
+const ar = (n: number | string) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]).replace(".", "٫");
 
 export default function BookletView({ id, title, desc, pages }: { id: string; title: string; desc: string; pages: number; related: { href: string; label: string } }) {
   const file = `/booklets/${id}-booklet.pdf`;
   const i = BOOKLETS.findIndex((b) => b.id === id);
+  const school = SCHOOLS.find((x) => x.key === BOOKLETS[i]?.school)?.label ?? "";
+  const bytes = statSync(path.join(process.cwd(), "public", file)).size;
+  const sizeLabel = bytes >= 1048576 ? `${ar((bytes / 1048576).toFixed(1))} ميغابايت` : `${ar(Math.round(bytes / 1024))} كيلوبايت`;
+  const rows: [string, string][] = [
+    ["التصنيف", "نظريات التعلم"],
+    ["المدرسة", school],
+    ["عدد الصفحات", ar(pages)],
+    ["حجم الملف", sizeLabel],
+    ["الناشر", "تربوي"],
+  ];
   const others = Array.from({ length: 4 }, (_, k) => BOOKLETS[(i + 1 + k) % BOOKLETS.length]).filter((b) => b.id !== id);
   return (
     <div id="top" className="mx-auto max-w-4xl">
@@ -17,7 +33,17 @@ export default function BookletView({ id, title, desc, pages }: { id: string; ti
         <h1 className="mt-4 font-display text-[28px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[34px]">{title}</h1>
         <p className="mt-2 text-[16px] leading-8 text-[#4A6158]">{desc}</p>
       </div>
-      <BookletBody id={id} title={title} pages={pages} file={file} />
+      <BookletBody id={id} title={title} pages={pages} file={file}>
+        <BookletShare url={`${SITE_URL}/booklets/${id}`} title={title} />
+        <dl className="mt-4 overflow-hidden rounded-2xl border border-[#E2ECE6] bg-white text-[15px]">
+          {rows.map(([k, v], n) => (
+            <div key={k} className={`flex items-center justify-between gap-3 px-4 py-3 ${n ? "border-t border-[#E2ECE6]" : ""}`}>
+              <dt className="font-bold text-[#4A6158]">{k}</dt>
+              <dd className="font-extrabold text-[#14302A]">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </BookletBody>
 
       <h2 className="mt-10 font-display text-[22px] font-extrabold text-[#14302A]">ملازم مشابهة</h2>
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
