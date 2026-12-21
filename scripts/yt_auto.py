@@ -91,15 +91,11 @@ def make_title(tags):
         topics.pop()
     return pre.rstrip(" |")
 
-def unique_title(tags, question, taken):
-    """عنوان فريد: إن تطابق مع عنوان سابق أُضيف إليه مطلع السؤال بكلمات كاملة (أقل من ٩٠ حرفًا)."""
-    t = make_title(tags)
-    if t not in taken: return t
-    clause = re.split(r"[،,؟?]", question)[0].strip()
-    words = clause.split()
-    for n in range(len(words), 1, -1):
-        cand = t + " – " + " ".join(words[:n])
-        if len(cand) < 90 and cand not in taken: return cand
+def unique_title(question, taken):
+    """العنوان هو نص السؤال نفسه كما في الطابور، مقصوصًا عند كلمة كاملة إن زاد على ١٠٠ حرف."""
+    t = question.strip()
+    if len(t) > 100:
+        t = t[:100].rsplit(" ", 1)[0]
     return t
 
 def semantic_dup(x, others):
@@ -114,7 +110,7 @@ def semantic_dup(x, others):
 
 def make_hashtags(tags):
     ts = [t for t in tags.split() if t.startswith("#")][:3]
-    for extra in ("#الرخصة_المهنية", "#تربوي"):
+    for extra in ("#تربوي",):
         if len(ts) < 5 and extra not in ts: ts.append(extra)
     return " ".join(ts)
 
@@ -130,16 +126,16 @@ def next_slot(force):
         if force or gap <= 6: return t, key
         return None, None
     return None, None
-slot, slot_key = next_slot(bool(os.environ.get("FORCE")))
-if slot is None:
-    print("لا موعد نشر قريب غير محجوز الآن"); sys.exit(0)
+if not os.environ.get("FORCE"):
+    print("وضع المسودات: لا رفع تلقائي بالمواعيد؛ يُرفع فقط بالتشغيل اليدوي"); sys.exit(0)
+slot = now; slot_key = now.strftime("%Y-%m-%d@draft")
 
 n = int(show("pointer") or "0")
 q = json.load(open("yt/queue.json", encoding="utf-8"))
 sh("git", "fetch", "-q", "origin", "media-voice")
 done = set(json.loads(show("done") or "[]")) | {x["id"] for x in q[:n]}
 uploaded = [x for x in q if x["id"] in done]
-taken = {make_title(x["tags"]) for x in uploaded}  # (العناوين المستعملة تقريبية للقديم)
+taken = set()
 path = None; skipped = []
 for k, x in enumerate(q):
     if x["id"] in done: continue
@@ -154,7 +150,7 @@ if path is None:
     if skipped: state_commit({"done": json.dumps(sorted(done))}, "تخطي مكرر")
     print("لا فيديو جاهز غير مرفوع الآن"); sys.exit(0)
 vid = x["id"]; q_head = x["title"].split(" | ")[0]
-t = unique_title(x["tags"], q_head, taken)
+t = unique_title(q_head, taken)
 d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout.strip() or 0)
 if not 30 <= d <= 60:
     print("مدة غير صحيحة", d, "لن يُرفع"); sys.exit(1)
@@ -170,7 +166,7 @@ if w.returncode == 0:
         ts = max(2.0, ta / 1.1 + 2 - 1.2)
         thumb = f"/tmp/thumb{vid}.jpg"
         if sh("ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ts:.2f}", "-i", path, "-frames:v", "1", "-q:v", "3", thumb).returncode != 0: thumb = ""
-env = dict(os.environ, PRIVACY="public",
+env = dict(os.environ, PRIVACY="private",
            THUMB=thumb, AXIS=axis_of(x["tags"]), PLAYLISTS=show("playlists") or "{}")
 r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env, capture_output=True, text=True)
 print(r.stdout, end="")
@@ -180,12 +176,11 @@ if r.returncode != 0:
 ids = json.loads(show("ids") or "{}")
 mm = re.search(r"المعرّف: (\S+)", r.stdout)
 if mm:
-    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": slot.strftime("%Y-%m-%d")}
+    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": slot.strftime("%Y-%m-%d"), "draft": 1}
 pl = json.loads(show("playlists") or "{}")
 for ln in r.stdout.splitlines():
     m2 = re.match(r"قائمة جديدة: (.+) = (\S+)", ln)
     if m2: pl[m2.group(1)] = m2.group(2)
-used.add(slot_key)
 p = state_commit({"done": json.dumps(sorted(done | {vid})), "slots": json.dumps(sorted(used)[-60:]),
                   "ids": json.dumps(ids, ensure_ascii=False), "playlists": json.dumps(pl, ensure_ascii=False)}, f"رُفع v{vid}")
 print("رُفع v%s" % vid, p.stderr[-200:])

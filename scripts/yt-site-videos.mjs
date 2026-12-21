@@ -5,9 +5,14 @@ const ids = rd("yt/ids.json", {});
 const map = rd("yt/article-map.json", {});
 const queue = rd("yt/queue.json", []);
 const out = {};
+// المسودات (خاص) لا تظهر في الموقع حتى تُنشر علنًا: نسأل يوتيوب إن كان الفيديو متاحًا للعامة
+async function isPublic(id) {
+  try { return (await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`)).ok; } catch { return false; }
+}
 for (const x of queue) {
   const v = ids[String(x.id)], slug = map[String(x.id)];
   if (!v || !v.yt || !slug) continue;
+  if (v.draft && !(await isPublic(v.yt))) continue;
   const head = x.title.split(" | ")[0];
   (out[slug] ||= []).push({
     id: v.yt, title: head,

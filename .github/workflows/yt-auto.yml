@@ -7,9 +7,13 @@ on:
         required: false
         default: ""
       force:
-        description: "اكتبي 1 لرفع فيديو فورًا في أي موعد غير محجوز اليوم"
+        description: "اكتبي 1 لرفع الفيديوهات التالية إلى يوتيوب بحالة خاص (مسودة) فورًا"
         required: false
         default: ""
+      count:
+        description: "عدد الفيديوهات المرفوعة في هذا التشغيل (حصة يوتيوب اليومية تكفي نحو ٥)"
+        required: false
+        default: "1"
 concurrency: yt-auto
 permissions:
   contents: write
@@ -19,8 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg
-      - run: python3 scripts/yt_auto.py
+      - run: |
+          if [ -n "$FORCE" ] && [ -z "$ACTION" ]; then for i in $(seq 1 "${COUNT:-1}"); do python3 scripts/yt_auto.py || break; done; else python3 scripts/yt_auto.py; fi
         env:
+          COUNT: ${{ inputs.count }}
           ACTION: ${{ inputs.action }}
           FORCE: ${{ inputs.force }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
