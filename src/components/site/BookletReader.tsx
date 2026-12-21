@@ -16,7 +16,7 @@ export default function BookletReader({ id, title, pages }: { id: string; title:
     <div className="mt-4 rounded-2xl border border-[#E2ECE6] bg-white">
       <div className="sticky top-0 z-10 flex items-center gap-2 rounded-t-2xl border-b border-[#E2ECE6] bg-white p-3">
         <select aria-label="رقم الصفحة" defaultValue={1} onChange={(e) => jump(Number(e.target.value))} className={sel}>
-          {Array.from({ length: N }, (_, i) => <option key={i} value={i + 1}>{num(i + 1)}</option>)}
+          {Array.from({ length: N }, (_, i) => <option key={i} value={i + 1}>{i === 0 ? "الغلاف" : num(i + 1)}</option>)}
         </select>
         <select aria-label="تكبير" value={z} onChange={(e) => setZ(Number(e.target.value))} className={sel}>
           {ZOOMS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
@@ -27,7 +27,6 @@ export default function BookletReader({ id, title, pages }: { id: string; title:
         <div className="mx-auto space-y-4" style={{ width: `${z}%`, maxWidth: z === 100 ? "36rem" : undefined }}>
           {Array.from({ length: N }, (_, i) => (
             <div key={i} id={`${id}-p${i + 1}`} className="scroll-mt-2">
-              <div className="mx-auto mb-1 w-fit rounded-lg bg-[#C5E5DF] px-4 py-1 text-[14px] font-bold text-[#14302A]">صفحة {num(i + 1)}</div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src(i + 1)} alt={`${title}: صفحة ${num(i + 1)} من ${num(pages)}`} width={827} height={1169} loading={i < 2 ? "eager" : "lazy"} className="w-full rounded-lg border border-[#E2ECE6]" />
             </div>
