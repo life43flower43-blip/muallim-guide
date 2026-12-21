@@ -181,12 +181,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           {heads.length > 2 && (
             <nav className="mt-6 rounded-2xl p-4" style={{ background: `${courseMeta(course).color}0F` }} aria-label="محتويات المقال">
-              <p className="font-display text-[16px] font-extrabold" style={{ color: courseMeta(course).color }}>محتويات المقال</p>
+              <details className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-display text-[16px] font-extrabold [&::-webkit-details-marker]:hidden" style={{ color: courseMeta(course).color }}>محتويات المقال<span aria-hidden className="text-[18px] transition-transform group-open:rotate-180">⌄</span></summary>
               <ol className="mt-2 space-y-1.5 text-[15px]">
                 {heads.map((h, i) => (
                   <li key={h}><a href={`#s-${i + 1}`} className="block ps-6 leading-7 text-[#24403A] [text-indent:-1.5rem] hover:underline"><span className="font-bold" style={{ color: courseMeta(course).color }}>{ad(i + 1)}.</span>{" "}{h.replace(/^[0-9٠-٩]+\s*[.\-):،]\s*/, "")}</a></li>
                 ))}
               </ol>
+              </details>
             </nav>
           )}
 
