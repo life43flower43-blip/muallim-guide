@@ -26,6 +26,7 @@ export const RESOURCES = [
   { href: "/booklets", label: "المكتبة" },
   { href: "/glossary", label: "معجم المصطلحات" },
   { href: "/topics", label: "مواضيع تربوية" },
+  { href: "/videos", label: "الفيديوهات" },
   { href: "/classroom-problems", label: "مشكلات صفية" },
   { href: "/misconceptions", label: "مفاهيم خاطئة شائعة" },
   { href: "/comparisons", label: "مقارنات تربوية" },
