@@ -37,7 +37,6 @@ export const RESOURCES = [
 const TOP_NAV = [
   { href: "/booklets", label: "المكتبة" },
   { href: "/glossary", label: "المفاهيم" },
-  { href: "/mind-maps", label: "الخريطة التفاعلية" },
 ];
 const SIDE_RESOURCES = RESOURCES.filter((r) => !TOP_NAV.some((t) => t.href === r.href));
 
@@ -123,7 +122,7 @@ export function SiteHeader() {
                       ? LICENSE
                       : RESOURCES
                   ).map((x) => (
-                    <Link prefetch={false} key={x.href} href={x.href} className={x.href === "/booklets" ? "flex items-center gap-2 rounded-lg bg-[#FDEFD0] px-3 py-2 font-extrabold text-[#8A5A00] hover:bg-[#FBE5B5]" : "flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-[#1E3A32] hover:bg-[#EEF5F1]"}>
+                    <Link prefetch={false} key={x.href} href={x.href} className={x.href === "/booklets" ? "flex items-center gap-2 rounded-lg bg-[#168477] px-3 py-2 font-extrabold text-white hover:bg-[#136F5C]" : "flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-[#1E3A32] hover:bg-[#EEF5F1]"}>
                       {x.label}
                     </Link>
                   ))}
