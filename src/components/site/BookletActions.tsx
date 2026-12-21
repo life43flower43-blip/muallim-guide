@@ -33,7 +33,7 @@ export function BookletMini({ id }: { id: string }) {
   return <div className="flex justify-center"><Stars avg={s?.avg ?? 0} count={s?.count ?? 0} /></div>;
 }
 
-export default function BookletActions({ id, file }: { id: string; file: string }) {
+export default function BookletActions({ id, file, onRead }: { id: string; file: string; onRead?: () => void }) {
   const [s, setS] = useBookletStat(id);
   const [mine, setMine] = useState(0);
   useEffect(() => { const t = setTimeout(() => { try { setMine(Number(localStorage.getItem(`bk-rate-${id}`)) || 0); } catch {} }, 0); return () => clearTimeout(t); }, [id]);
@@ -50,7 +50,7 @@ export default function BookletActions({ id, file }: { id: string; file: string 
   return (
     <>
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <a href="#read" onClick={() => { count("read"); }} className={card}>
+        <a href="#read" onClick={(e) => { e.preventDefault(); count("read"); onRead?.(); }} className={card}>
           <span><span className="block text-[17px] font-extrabold">قراءة</span><span className="block text-[13px] font-bold text-[#4A6158]">{num(s?.reads ?? 0)} قراءة</span></span>
           <span className="rounded-xl bg-[#C5E5DF] p-2"><BookOpen className="h-6 w-6" /></span>
         </a>
