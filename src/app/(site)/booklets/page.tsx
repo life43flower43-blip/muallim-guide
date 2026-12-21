@@ -17,7 +17,7 @@ export default function Booklets() {
   return (
     <div className="mx-auto max-w-4xl">
       <Crumbs items={[{ label: "الملازم" }]} />
-      <h1 className="font-display text-[30px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[36px]">الملازم</h1>
+      <h1 className="font-display text-[20px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[24px]">الملازم</h1>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
         {BOOKLETS.map((x) => { const b = { href: `/booklets/${x.id}`, cover: `/booklets/preview/${x.id}-01.webp`, t: x.title }; return (
           <div key={b.href} className="flex flex-col rounded-2xl border border-[#E2ECE6] bg-white p-3 text-center">

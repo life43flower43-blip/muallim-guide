@@ -33,7 +33,7 @@ export default function BookletReader({ id, title, pages }: { id: string; title:
           ))}
         </div>
       </div>
-      <p className="border-t border-[#E2ECE6] p-3 text-center text-[14px] font-bold text-[#4A6158]">هذه معاينة أول {num(N)} صفحة من {num(pages)}. حمّلي الملزمة لقراءتها كاملة.</p>
+      <p className="border-t border-[#E2ECE6] p-3 text-center text-[14px] font-bold text-[#4A6158]">هذه معاينة أول {num(N)} صفحة من {num(pages)}. حمّل الملزمة لقراءتها كاملة.</p>
     </div>
   );
 }
