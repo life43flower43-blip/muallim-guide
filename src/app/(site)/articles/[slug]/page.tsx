@@ -197,17 +197,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div key={k}>
                 {k === Math.ceil(parts.length / 2) && k > 0 && <AdSlot inArticle />}
                 <ReactMarkdown remarkPlugins={[remarkGfm, remarkHindiDigits]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={typeof src === "string" && src.startsWith("/article-images/") ? altFor(alt ?? "", topicToks, headTitle) : (alt ?? "")} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
-                {k === parts.length - 1 && ytVideos.map((y) => (
+                {k === 0 && ytVideos.map((y) => (
                   <figure key={y.id} className="mx-auto my-8 max-w-[340px]">
                     <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">شاهد الحل في دقيقة</p>
-                    <iframe src={`https://www.youtube-nocookie.com/embed/${y.id}`} title={y.title} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen className="aspect-[9/16] w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
+                    <iframe src={`https://www.youtube-nocookie.com/embed/${y.id}`} title={y.title} allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen className="aspect-[9/16] w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
                     <a href={`https://www.youtube.com/shorts/${y.id}`} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13.5px] font-bold text-[#136F5C]">شاهده على يوتيوب</a>
                   </figure>
                 ))}
-                {k === parts.length - 1 && video && (
+                {k === 0 && video && (
                   <figure className="mx-auto my-8 max-w-[340px]">
                     <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">سؤال محلول بالفيديو</p>
-                    <video src={video.src} poster={video.poster} controls playsInline preload="none" width={720} height={1280} className="h-auto w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
+                    <video src={video.src} poster={video.poster} controls playsInline preload="metadata" width={720} height={1280} className="h-auto w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
                   </figure>
                 )}
               </div>
