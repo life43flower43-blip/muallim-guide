@@ -68,3 +68,6 @@ const AR = (n: string) => n.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(
 export const bookletNum = (id: string) => String(RAW.findIndex((b) => b.id === id) + 1).padStart(2, "0");
 export const bookletCode = (id: string) => `ملزمة رقم ${AR(bookletNum(id))}`;
 export const bookletSearchTerms = (id: string) => `${bookletCode(id)} ${bookletNum(id)}`;
+
+// العنوان الظاهر في الصفحة والبطاقات بلا كلمة «ملزمة» في أوله (وسم title والرابط والبيانات المنظمة تبقى بالعنوان الكامل)
+export const shownTitle = (t: string) => t.replace(/^ملزمة\s+/, "");
