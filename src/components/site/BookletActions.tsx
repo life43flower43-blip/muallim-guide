@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen, Download, Star } from "lucide-react";
 
-type Stat = { reads: number; downloads: number; avg: number; count: number };
+type Stat = { reads: number; downloads: number; avg: number; count: number; dist: number[] };
 const num = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
 const post = (body: object): Promise<Stat | null> =>
   fetch("/api/booklets", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
@@ -39,7 +39,7 @@ export default function BookletActions({ id, file, onRead }: { id: string; file:
   useEffect(() => { const t = setTimeout(() => { try { setMine(Number(localStorage.getItem(`bk-rate-${id}`)) || 0); } catch {} }, 0); return () => clearTimeout(t); }, [id]);
   const [hover, setHover] = useState(0);
   const [msg, setMsg] = useState("");
-  const count = (action: "read" | "download") => post({ id, action }).then((r) => r && setS(r));
+  const count = (action: "read" | "download") => post({ id, action }).then((r) => r && setS((p) => ({ ...r, dist: p?.dist ?? r.dist })));
   const rate = async (n: number) => {
     setMine(n);
     try { localStorage.setItem(`bk-rate-${id}`, String(n)); } catch {}
@@ -68,7 +68,36 @@ export default function BookletActions({ id, file, onRead }: { id: string; file:
             </button>
           ))}
         </div>
-        {s && s.count > 0 && <p className="mt-1 text-[14px] font-bold text-[#4A6158]">{avgAr(s.avg)} من ٥ ({s.count === 1 ? "تقييم واحد" : `${num(s.count)} ${s.count <= 10 ? "تقييمات" : "تقييمًا"}`})</p>}
+        {s && s.count > 0 && (
+          <div className="mt-4 border-t border-[#E2ECE6] pt-3 text-right">
+            {[5, 4, 3, 2, 1].map((n) => {
+              const c = s.dist?.[n - 1] ?? 0;
+              const pct = Math.round((c / s.count) * 100);
+              return (
+                <div key={n} className="flex items-center gap-2 py-1">
+                  <span className="w-[4.5rem] shrink-0 text-[13px] font-bold text-[#4A6158]">{num(c)} {c === 1 ? "تقييم" : "تقييمات"}</span>
+                  <div className="relative h-5 flex-1 overflow-hidden rounded bg-[#ECEFEC]">
+                    <div className="absolute inset-y-0 start-0 bg-[#F5A623]" style={{ width: `${pct}%` }} />
+                    <span className="absolute inset-0 flex items-center justify-center text-[12px] font-extrabold text-[#14302A]">{num(pct)}٪</span>
+                  </div>
+                  <span className="inline-flex shrink-0">{[1, 2, 3, 4, 5].map((i) => <Star key={i} className={`h-3.5 w-3.5 ${n >= i ? "fill-[#F5A623] text-[#F5A623]" : "text-[#C9D6D0]"}`} />)}</span>
+                </div>
+              );
+            })}
+            <div className="mt-3 flex flex-col items-center border-t border-[#E2ECE6] pt-3">
+              <div className="relative h-24 w-24">
+                <svg viewBox="0 0 100 100" className="h-24 w-24 -rotate-90" aria-hidden>
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="#ECEFEC" strokeWidth="9" />
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="#F5A623" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(s.avg / 5) * 263.9} 263.9`} />
+                </svg>
+                <span className="absolute inset-0 flex items-center justify-center text-[20px] font-extrabold text-[#14302A]">{num(Math.round((s.avg / 5) * 100))}٪</span>
+              </div>
+              <Stars avg={s.avg} count={0} />
+              <p className="mt-1 text-[15px] font-extrabold text-[#14302A]">{avgAr(s.avg)} من ٥</p>
+              <p className="text-[14px] font-bold text-[#4A6158]">{s.count === 1 ? "تقييم واحد" : `${num(s.count)} ${s.count <= 10 ? "تقييمات" : "تقييمًا"}`}</p>
+            </div>
+          </div>
+        )}
         {msg && <p className="mt-1 text-[14px] font-bold text-[#168477]">{msg}</p>}
       </div>
     </>

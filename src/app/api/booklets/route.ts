@@ -8,17 +8,24 @@ import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit
 export const dynamic = 'force-dynamic'
 
 const ip = (r: Request) => r.headers.get('cf-connecting-ip') || r.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-const shape = (s?: { reads: number; downloads: number; ratingSum: number; ratingCount: number } | null) => ({
+const shape = (s?: { reads: number; downloads: number; ratingSum: number; ratingCount: number } | null, dist: number[] = [0, 0, 0, 0, 0]) => ({
   reads: s?.reads ?? 0,
   downloads: s?.downloads ?? 0,
   avg: s && s.ratingCount ? Math.round((s.ratingSum / s.ratingCount) * 10) / 10 : 0,
   count: s?.ratingCount ?? 0,
+  dist, // عدد التقييمات لكل من النجمة ١ إلى ٥
 })
+const distOf = (rows: { booklet: string; stars: number; _count: { _all: number } }[], id: string) => {
+  const d = [0, 0, 0, 0, 0]
+  for (const r of rows) if (r.booklet === id && r.stars >= 1 && r.stars <= 5) d[r.stars - 1] = r._count._all
+  return d
+}
 
 export async function GET() {
   const rows = await db.bookletStat.findMany().catch(() => [])
+  const votes = await db.bookletVote.groupBy({ by: ['booklet', 'stars'], _count: { _all: true } }).catch(() => [])
   const out: Record<string, ReturnType<typeof shape>> = {}
-  for (const b of BOOKLETS) out[b.id] = shape(rows.find((r) => r.id === b.id))
+  for (const b of BOOKLETS) out[b.id] = shape(rows.find((r) => r.id === b.id), distOf(votes, b.id))
   return NextResponse.json(out, { headers: { 'cache-control': 'public, max-age=60' } })
 }
 
@@ -45,7 +52,8 @@ export async function POST(request: NextRequest) {
       create: { id, ratingSum: stars, ratingCount: 1 },
       update: { ratingSum: { increment: stars - (old?.stars ?? 0) }, ratingCount: { increment: old ? 0 : 1 } },
     })
-    return NextResponse.json(shape(s))
+    const votes = await db.bookletVote.groupBy({ by: ['booklet', 'stars'], where: { booklet: id }, _count: { _all: true } }).catch(() => [])
+    return NextResponse.json(shape(s, distOf(votes, id)))
   }
   return NextResponse.json({ error: 'invalid' }, { status: 400 })
 }

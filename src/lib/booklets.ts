@@ -62,3 +62,9 @@ const RAW: Raw[] = [
     desc: "ملزمة من ١٥٣ صفحة تشرح نظرية جاردنر: ليس للذكاء شكل واحد، وتعريف الذكاء عنده، وذكاء الكلمة والمنطق، والمكان والنغمة والجسد، وفهم الناس وفهم النفس، والذكاء الثامن والتاسع المرشح، وتطبيقها في الصف، وتنتهي بأسئلة مراجعة ومفتاح إجاباتها." },
 ];
 export const BOOKLETS: Booklet[] = RAW.map((b) => ({ ...b, school: SCHOOL_OF[b.id] }));
+
+// رمز كل ملزمة: رقم ثابت بترتيب إضافتها، يُكتب في صفحتها ويُبحث به في الموقع
+const AR = (n: string) => n.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+export const bookletNum = (id: string) => String(RAW.findIndex((b) => b.id === id) + 1).padStart(2, "0");
+export const bookletCode = (id: string) => `ملزمة رقم ${AR(bookletNum(id))}`;
+export const bookletSearchTerms = (id: string) => `${bookletCode(id)} ${bookletNum(id)}`;
