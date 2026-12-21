@@ -3,9 +3,9 @@
 // نتائج البحث تُحسب في المتصفح من ملف بيانات ثابت، فلا تحتاج الصفحة إلى خادم
 import Link from "@/components/NoPrefetchLink";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Newspaper, Layers, School, AlertTriangle, SearchX } from "lucide-react";
+import { BookOpen, Newspaper, Layers, School, AlertTriangle, SearchX } from "lucide-react";
 
-type Data = { a: [string, string, string, string, string][]; c: [string, string, string, string][]; p: [string, string, string, string][]; m: [string, string, number][]; k: Record<string, [string, string]> };
+type Data = { a: [string, string, string, string, string][]; c: [string, string, string, string][]; p: [string, string, string, string][]; m: [string, string, number][]; x: [string, string, string, string][]; k: Record<string, [string, string]> };
 
 const norm = (s: string) => s.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const ad = (n: number) => n.toLocaleString("ar-EG");
@@ -40,6 +40,7 @@ export default function SearchResults() {
   const has = (t: string) => words.length > 0 && words.every((w) => norm(t).includes(w));
   const arts = data.a.filter((a) => has(`${a[1]} ${a[2]}`));
   const probs = data.p.filter((p) => has(`${p[1]} ${p[3]}`));
+  const others = (data.x ?? []).filter((x) => has(`${x[1]} ${x[2]}`));
   const myths = data.m.filter((m) => has(`${m[0]} ${m[1]}`));
   const concepts = data.c
     .map((c) => ({ c, s: words.every((w) => norm(c[2]).includes(w)) ? 2 : has(`${c[2]} ${c[3]}`) ? 1 : 0 }))
@@ -47,7 +48,7 @@ export default function SearchResults() {
     .sort((a, b) => b.s - a.s)
     .slice(0, 60)
     .map((x) => x.c);
-  const total = arts.length + probs.length + myths.length + concepts.length;
+  const total = others.length + arts.length + probs.length + myths.length + concepts.length;
   const byCourse = new Map<string, typeof concepts>();
   for (const c of concepts) byCourse.set(c[1], [...(byCourse.get(c[1]) ?? []), c]);
   const meta = (id: string) => data.k[id] ?? [id, "#136F5C"];
@@ -61,6 +62,18 @@ export default function SearchResults() {
           <p className="mt-2 font-bold text-[#14302A]">لم نجد نتيجة بهذه الكلمات</p>
           <p className="mt-1 text-[14px] text-[#6B8077]">جرّب كلمة أقصر، أو مرادفًا، أو تصفح <Link prefetch={false} href="/glossary" className="font-bold text-[#136F5C]">معجم المصطلحات</Link>.</p>
         </div>
+      )}
+      {others.length > 0 && (
+        <Group icon={BookOpen} title="ملازم ومواضيع ومقارنات" count={others.length} color="#168477">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {others.map((x) => (
+              <Link key={x[0]} href={x[0]} className={`${card} hover:border-[#168477]`}>
+                <span className="text-[12px] font-bold text-[#168477]">{x[3]}</span>
+                <span className="mt-1 block font-bold leading-7 text-[#14302A]">{x[1]}</span>
+              </Link>
+            ))}
+          </div>
+        </Group>
       )}
       {arts.length > 0 && (
         <Group icon={Newspaper} title="مقالات" count={arts.length} color="#B4532A">
