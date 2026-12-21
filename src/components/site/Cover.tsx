@@ -135,14 +135,18 @@ function Drawn({ id, title, courseId, small = false }: { id: string; title: stri
 
 /** صورة الغلاف: WebP بعرضين (400 و800) للأغلفة، وتبقى الـJPG احتياطًا */
 function Photo({ src, alt, compact }: { src: string; alt: string; compact: boolean }) {
-  const img = <img src={src} alt={alt} loading={compact ? "lazy" : "eager"} decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 45%" }} />;
   const m = src.match(/^\/covers\/(.+)\.jpg$/);
-  if (!m) return img;
+  const cls = "absolute inset-0 h-full w-full object-cover";
+  const st = { objectPosition: "50% 45%" };
+  if (!m) return <img src={src} alt={alt} loading={compact ? "lazy" : "eager"} decoding="async" className={cls} style={st} />;
+  // WebP مباشرة في الوسم (أخف بكثير من JPG، فلا يحمّل جوجل والمتصفح ١٠٠ كيلوبايت لكل غلاف)
   return (
-    <picture>
-      <source type="image/webp" srcSet={`/covers/${m[1]}-400.webp 400w, /covers/${m[1]}-800.webp 800w`} sizes={compact ? "(max-width: 640px) 46vw, 400px" : "(max-width: 800px) 100vw, 800px"} />
-      {img}
-    </picture>
+    <img
+      src={`/covers/${m[1]}-${compact ? 400 : 800}.webp`}
+      srcSet={`/covers/${m[1]}-400.webp 400w, /covers/${m[1]}-800.webp 800w`}
+      sizes={compact ? "(max-width: 640px) 46vw, 400px" : "(max-width: 800px) 100vw, 800px"}
+      alt={alt} loading={compact ? "lazy" : "eager"} decoding="async" className={cls} style={st}
+    />
   );
 }
 
