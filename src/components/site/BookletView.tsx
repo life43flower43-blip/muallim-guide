@@ -1,12 +1,20 @@
-// عرض ملزمة: عنوان ووصف وزر تحميل وقارئ معاينة أول ٣٠ صفحة قبل التحميل
-import { Download } from "lucide-react";
+// عرض ملزمة: عنوان ووصف وأزرار القراءة والتحميل، وتحتها ملازم ومقالات مشابهة
 import Link from "@/components/NoPrefetchLink";
-import BookletActions from "@/components/site/BookletActions";
-import BookletReader from "@/components/site/BookletReader";
+import BookletBody from "@/components/site/BookletBody";
 import { Crumbs } from "@/components/site/Blocks";
+import { BOOKLETS } from "@/lib/booklets";
+import { articleBySlug, relatedArticles } from "@/lib/articles";
 
 export default function BookletView({ id, title, desc, pages, related }: { id: string; title: string; desc: string; pages: number; related: { href: string; label: string } }) {
   const file = `/booklets/${id}-booklet.pdf`;
+  const i = BOOKLETS.findIndex((b) => b.id === id);
+  const others = Array.from({ length: 4 }, (_, k) => BOOKLETS[(i + 1 + k) % BOOKLETS.length]).filter((b) => b.id !== id);
+  const slug = related.href.replace("/articles/", "");
+  const first = articleBySlug(slug);
+  const arts = [
+    { href: related.href, label: first?.title ?? related.label },
+    ...relatedArticles(title.replace(/^ملزمة\s+/, ""), 5).filter((a) => a.slug !== slug).map((a) => ({ href: `/articles/${a.slug}`, label: a.title })),
+  ].slice(0, 4);
   return (
     <div id="top" className="mx-auto max-w-4xl">
       <Crumbs items={[{ href: "/learn/M3", label: "نظريات التعلم" }, { href: "/booklets", label: "الملازم" }, { label: title }]} />
@@ -16,13 +24,27 @@ export default function BookletView({ id, title, desc, pages, related }: { id: s
         <h1 className="mt-4 font-display text-[28px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[34px]">{title}</h1>
         <p className="mt-2 text-[16px] leading-8 text-[#4A6158]">{desc}</p>
       </div>
-      <BookletActions id={id} file={file} />
-      <h2 id="read" className="mt-9 scroll-mt-20 font-display text-[22px] font-extrabold text-[#14302A]">اقرأ أول ٣٠ صفحة</h2>
-      <BookletReader id={id} title={title} pages={pages} />
-      <a href={file} download className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#168477] px-6 py-3 text-[16px] font-extrabold text-white hover:bg-[#136F5C]">
-        <Download className="h-5 w-5" /> تحميل الملزمة كاملة ({String(pages).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)])} صفحة)
-      </a>
-      <p className="mt-6 text-[15px] leading-8 text-[#4A6158]">للشرح المختصر اقرأ مقال <Link href={related.href} className="font-bold text-[#168477] hover:underline">{related.label}</Link>.</p>
+      <BookletBody id={id} title={title} pages={pages} file={file} />
+
+      <h2 className="mt-10 font-display text-[22px] font-extrabold text-[#14302A]">ملازم مشابهة</h2>
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {others.map((b) => (
+          <Link key={b.id} href={`/booklets/${b.id}`} className="block rounded-2xl border border-[#E2ECE6] bg-white p-2.5 text-center hover:border-[#168477]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/booklets/preview/${b.id}-01.webp`} alt={b.title} width={600} height={800} loading="lazy" className="mx-auto aspect-[148/210] w-full rounded-lg border border-[#E2ECE6] object-contain" />
+            <span className="mt-2 block h-12 text-[14px] font-extrabold leading-6 text-[#14302A]">{b.title}</span>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="mt-10 font-display text-[22px] font-extrabold text-[#14302A]">مقالات مشابهة</h2>
+      <ul className="mt-3 space-y-2">
+        {arts.map((a) => (
+          <li key={a.href}>
+            <Link href={a.href} className="block rounded-xl border border-[#E2ECE6] bg-white px-4 py-3 text-[16px] font-bold leading-7 text-[#168477] hover:border-[#168477]">{a.label}</Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
