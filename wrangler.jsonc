@@ -23,7 +23,7 @@
     "nodemailer": "./worker/shims/nodemailer.ts"
   },
   "triggers": {
-    "crons": ["30 5,9,13,17 * * *", "0 6,11,16 * * *", "17 7 * * 5", "22 */3 * * *"]
+    "crons": ["30 5,9,13,17 * * *", "0 6,11,16 * * *", "17 7 * * 5", "26,56 15,16 * * *"]
   },
   "observability": { "enabled": true }
 }

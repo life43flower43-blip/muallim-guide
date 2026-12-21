@@ -1,13 +1,13 @@
 name: رفع تلقائي إلى يوتيوب
 on:
-  schedule:
-    - cron: "30 15 * * *"  # ٦:٣٠ مساءً (السعودية): نشر علني فوري
-    - cron: "0 16 * * *"   # ٧:٠٠ مساءً
-    - cron: "0 17 * * *"   # ٨:٠٠ مساءً
   workflow_dispatch:
     inputs:
       action:
         description: "enable أو disable أو publish_now (ينشر المجدول فورًا) أو backfill أو pointer=12 (اتركه فارغًا لرفع التالي)"
+        required: false
+        default: ""
+      force:
+        description: "اكتبي 1 لرفع فيديو فورًا في أي موعد غير محجوز اليوم"
         required: false
         default: ""
 concurrency: yt-auto
@@ -22,7 +22,7 @@ jobs:
       - run: python3 scripts/yt_auto.py
         env:
           ACTION: ${{ inputs.action }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE: ${{ inputs.force }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

@@ -91,8 +91,8 @@ const worker = {
   },
   async scheduled(event: { cron: string; scheduledTime: number }, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
     g.__waitUntil = (p) => ctx.waitUntil(p);
-    if (event.cron === "22 */3 * * *") {
-      // تشغيل رفع يوتيوب من كلاودفلير لأن مجدول GitHub يتأخر
+    if (event.cron === "26,56 15,16 * * *") {
+      // تشغيل رفع يوتيوب من كلاودفلير في أوقات دقيقة (قبل ٦:٣٠ و٧:٠٠ و٨:٠٠ مساءً بالسعودية بأربع دقائق) لأن مجدول GitHub يتأخر ساعات
       const tok = process.env.GH_DISPATCH_TOKEN;
       if (tok) {
         for (const wf of ["yt-auto.yml"]) {
