@@ -14,19 +14,19 @@ export default function BookletReader({ id, title, pages }: { id: string; title:
   const sel = "h-11 rounded-xl border border-[#168477] bg-white px-3 text-[15px] font-bold text-[#14302A]";
   return (
     <div className="mt-4 rounded-2xl border border-[#E2ECE6] bg-white">
-      <div className="sticky top-0 z-10 flex items-center gap-2 rounded-t-2xl border-b border-[#E2ECE6] bg-white p-3">
+      <div className="sticky top-14 z-30 flex items-center gap-2 rounded-t-2xl border-b border-[#E2ECE6] bg-white p-3">
         <select aria-label="رقم الصفحة" defaultValue={1} onChange={(e) => jump(Number(e.target.value))} className={sel}>
           {Array.from({ length: N }, (_, i) => <option key={i} value={i + 1}>{i === 0 ? "الغلاف" : num(i + 1)}</option>)}
         </select>
         <select aria-label="تكبير" value={z} onChange={(e) => setZ(Number(e.target.value))} className={sel}>
           {ZOOMS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
         </select>
-        <a href="#top" className="mr-auto inline-flex h-11 items-center gap-1 rounded-xl border border-[#168477] px-4 text-[15px] font-bold text-[#168477]">عودة <ChevronRight className="h-4 w-4 rotate-180" /></a>
+        <a href="#top" className="mr-auto inline-flex h-11 items-center gap-1 rounded-xl border border-[#168477] px-4 text-[15px] font-bold text-[#168477]">إلى أعلى الصفحة <ChevronRight className="h-4 w-4 -rotate-90" /></a>
       </div>
-      <div className="max-h-[80vh] overflow-auto p-3 sm:p-4">
+      <div className="p-3 sm:p-4">
         <div className="mx-auto space-y-4" style={{ width: `${z}%`, maxWidth: z === 100 ? "36rem" : undefined }}>
           {Array.from({ length: N }, (_, i) => (
-            <div key={i} id={`${id}-p${i + 1}`} className="scroll-mt-2">
+            <div key={i} id={`${id}-p${i + 1}`} className="scroll-mt-36">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src(i + 1)} alt={`${title}: صفحة ${num(i + 1)} من ${num(pages)}`} width={827} height={1169} loading={i < 2 ? "eager" : "lazy"} className="w-full rounded-lg border border-[#E2ECE6]" />
             </div>

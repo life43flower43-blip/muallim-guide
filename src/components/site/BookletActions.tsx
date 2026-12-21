@@ -9,6 +9,8 @@ const post = (body: object): Promise<Stat | null> =>
   fetch("/api/booklets", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
     .then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
+const avgAr = (a: number) => String(a).replace(".", "٫").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+
 export function useBookletStat(id: string) {
   const [s, setS] = useState<Stat | null>(null);
   useEffect(() => {
@@ -66,7 +68,7 @@ export default function BookletActions({ id, file }: { id: string; file: string 
             </button>
           ))}
         </div>
-        <div className="mt-1"><Stars avg={s?.avg ?? 0} count={s?.count ?? 0} /></div>
+        {s && s.count > 0 && <p className="mt-1 text-[14px] font-bold text-[#4A6158]">{avgAr(s.avg)} من ٥ ({s.count === 1 ? "تقييم واحد" : `${num(s.count)} ${s.count <= 10 ? "تقييمات" : "تقييمًا"}`})</p>}
         {msg && <p className="mt-1 text-[14px] font-bold text-[#168477]">{msg}</p>}
       </div>
     </>

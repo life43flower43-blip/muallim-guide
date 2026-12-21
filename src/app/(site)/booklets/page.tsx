@@ -15,7 +15,7 @@ export const metadata: Metadata = withOg({
 
 export default function Booklets() {
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-4xl pb-24 md:pb-0">
       <Crumbs items={[{ label: "الملازم" }]} />
       <h1 className="font-display text-[30px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[36px]">الملازم</h1>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -24,7 +24,7 @@ export default function Booklets() {
             <BookletMini id={x.id} />
             <Link href={b.href} className="mt-2 block overflow-hidden rounded-xl border border-[#E2ECE6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={b.cover} alt={b.t} width={600} height={800} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
+              <img src={b.cover} alt={b.t} width={600} height={800} loading="lazy" className="aspect-[148/210] w-full object-contain" />
             </Link>
             <h2 className="mt-3 text-[16px] font-extrabold leading-7 text-[#14302A]"><Link href={b.href} className="hover:text-[#136F5C]">{b.t}</Link></h2>
           </div>
