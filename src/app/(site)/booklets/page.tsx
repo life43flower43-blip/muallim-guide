@@ -26,12 +26,12 @@ export default function Booklets() {
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
         {BOOKLETS.map((b) => (
           <div key={b.href} className="flex flex-col rounded-2xl border border-[#E2ECE6] bg-white p-3 text-center">
-            <Link href={b.href} className="block overflow-hidden rounded-xl border border-[#E2ECE6]">
+            <BookletMini id={b.href.split("/").pop()!} />
+            <Link href={b.href} className="mt-2 block overflow-hidden rounded-xl border border-[#E2ECE6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={b.cover} alt={b.t} width={600} height={800} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
             </Link>
             <h2 className="mt-3 text-[16px] font-extrabold leading-7 text-[#14302A]"><Link href={b.href} className="hover:text-[#136F5C]">{b.t}</Link></h2>
-            <BookletMini id={b.href.split("/").pop()!} />
             <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
               <Link href={b.href} className="rounded-lg bg-[#C5E5DF] py-2 text-[14px] font-extrabold text-[#14302A]">قراءة</Link>
               <a href={b.file} download className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#168477] py-2 text-[14px] font-extrabold text-white"><Download className="h-4 w-4" /> تحميل</a>

@@ -28,7 +28,7 @@ export function Stars({ avg, count }: { avg: number; count: number }) {
 
 export function BookletMini({ id }: { id: string }) {
   const [s] = useBookletStat(id);
-  return <div className="mt-1 flex justify-center"><Stars avg={s?.avg ?? 0} count={s?.count ?? 0} /></div>;
+  return <div className="flex justify-center"><Stars avg={s?.avg ?? 0} count={s?.count ?? 0} /></div>;
 }
 
 export default function BookletActions({ id, file }: { id: string; file: string }) {
