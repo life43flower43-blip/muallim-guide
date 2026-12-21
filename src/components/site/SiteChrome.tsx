@@ -24,7 +24,7 @@ export const LICENSE = [
 /** قائمة «مصادر التعلم»: صفحات المحتوى التفاعلي */
 export const RESOURCES = [
   { href: "/booklets", label: "المكتبة" },
-  { href: "/glossary", label: "المفاهيم" },
+  { href: "/glossary", label: "معجم المصطلحات" },
   { href: "/topics", label: "مواضيع تربوية" },
   { href: "/classroom-problems", label: "مشكلات صفية" },
   { href: "/misconceptions", label: "مفاهيم خاطئة شائعة" },
@@ -36,7 +36,8 @@ export const RESOURCES = [
 /** مقدمة القائمة الجانبية */
 const TOP_NAV = [
   { href: "/booklets", label: "المكتبة" },
-  { href: "/glossary", label: "المفاهيم" },
+  { href: "/glossary", label: "معجم المصطلحات" },
+  { href: "/mind-maps", label: "الخرائط الذهنية التفاعلية" },
 ];
 const SIDE_RESOURCES = RESOURCES.filter((r) => !TOP_NAV.some((t) => t.href === r.href));
 
@@ -122,7 +123,7 @@ export function SiteHeader() {
                       ? LICENSE
                       : RESOURCES
                   ).map((x) => (
-                    <Link prefetch={false} key={x.href} href={x.href} className={x.href === "/booklets" ? "flex items-center gap-2 rounded-lg bg-[#168477] px-3 py-2 font-extrabold text-white hover:bg-[#136F5C]" : "flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-[#1E3A32] hover:bg-[#EEF5F1]"}>
+                    <Link prefetch={false} key={x.href} href={x.href} className={x.href === "/booklets" ? "flex items-center gap-2 rounded-lg bg-[#C5E5DF] px-3 py-2 font-extrabold text-[#0E4F45] hover:bg-[#B3DAD2]" : "flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-[#1E3A32] hover:bg-[#EEF5F1]"}>
                       {x.label}
                     </Link>
                   ))}
