@@ -4,7 +4,7 @@ import { withOg } from "@/lib/og";
 import { SITE_URL } from "@/lib/public-bank";
 import { Crumbs } from "@/components/site/Blocks";
 import { BookletMini } from "@/components/site/BookletActions";
-import { BOOKLETS, SCHOOLS } from "@/lib/booklets";
+import { BOOKLETS, SCHOOLS, shownTitle } from "@/lib/booklets";
 import Link from "@/components/NoPrefetchLink";
 
 export const metadata: Metadata = withOg({
@@ -29,7 +29,7 @@ export default function Booklets() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={b.cover} alt={b.t} width={600} height={800} loading="lazy" className="aspect-[148/210] w-full object-contain" />
             </Link>
-            <h3 className="mt-3 h-12 text-[14px] font-extrabold leading-6 text-[#14302A]"><Link href={b.href} className="hover:text-[#136F5C]">{b.t}</Link></h3>
+            <h3 className="mt-3 h-12 text-[14px] font-extrabold leading-6 text-[#14302A]"><Link href={b.href} className="hover:text-[#136F5C]">{shownTitle(b.t)}</Link></h3>
           </div>
         ); })}
       </div>

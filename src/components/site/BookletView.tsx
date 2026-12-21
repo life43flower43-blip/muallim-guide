@@ -7,7 +7,7 @@ import path from "node:path";
 import BookletShare from "@/components/site/BookletShare";
 import { SITE_URL } from "@/lib/public-bank";
 import QRCode from "qrcode";
-import { BOOKLETS, SCHOOLS, bookletCode } from "@/lib/booklets";
+import { BOOKLETS, SCHOOLS, bookletCode, shownTitle } from "@/lib/booklets";
 
 const ar = (n: number | string) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]).replace(".", "٫");
 
@@ -34,7 +34,7 @@ export default async function BookletView({ id, title, desc, pages }: { id: stri
       <div className="mt-2 flex flex-col items-center text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/booklets/preview/${id}-01.webp`} alt={title} width={600} height={800} className="w-56 rounded-xl border border-[#E2ECE6] shadow-sm sm:w-64" />
-        <h1 className="mt-4 font-display text-[28px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[34px]">{title}</h1>
+        <h1 className="mt-4 font-display text-[28px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[34px]">{shownTitle(title)}</h1>
         <p className="mt-2 text-[16px] leading-8 text-[#4A6158]">{desc}</p>
       </div>
       <BookletBody id={id} title={title} pages={pages} file={file}>
@@ -55,7 +55,7 @@ export default async function BookletView({ id, title, desc, pages }: { id: stri
           <Link key={b.id} href={`/booklets/${b.id}`} className="block rounded-2xl border border-[#E2ECE6] bg-white p-2.5 text-center hover:border-[#168477]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/booklets/preview/${b.id}-01.webp`} alt={b.title} width={600} height={800} loading="lazy" className="mx-auto aspect-[148/210] w-full rounded-lg border border-[#E2ECE6] object-contain" />
-            <span className="mt-2 block h-12 text-[14px] font-extrabold leading-6 text-[#14302A]">{b.title}</span>
+            <span className="mt-2 block h-12 text-[14px] font-extrabold leading-6 text-[#14302A]">{shownTitle(b.title)}</span>
           </Link>
         ))}
       </div>
