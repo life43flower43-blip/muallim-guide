@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "vercel-redirect",
   "git": {
     "deploymentEnabled": {
       "ccr-c7a0c810-dkja7f": false
@@ -6,8 +10,9 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://tarbawye.com/:path*",
+      "source": "/:path((?!google82109dcf82d9945c\\.html).*)",
+      "has": [{ "type": "host", "value": "muallim-guide.vercel.app" }],
+      "destination": "https://tarbawye.com/:path",
       "permanent": true
     }
   ]
