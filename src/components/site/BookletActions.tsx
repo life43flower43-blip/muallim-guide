@@ -60,7 +60,7 @@ export default function BookletActions({ id, file }: { id: string; file: string 
         </a>
       </div>
       <div className="mt-4 rounded-2xl border border-[#E2ECE6] bg-white p-4 text-center">
-        <p className="text-[16px] font-extrabold text-[#14302A]">قيّمي الملزمة</p>
+        <p className="text-[16px] font-extrabold text-[#14302A]">قيّم الملزمة</p>
         <div className="mt-2 flex justify-center gap-1" onMouseLeave={() => setHover(0)}>
           {[1, 2, 3, 4, 5].map((i) => (
             <button key={i} type="button" aria-label={`${num(i)} نجوم`} onMouseEnter={() => setHover(i)} onClick={() => rate(i)} className="p-1">
