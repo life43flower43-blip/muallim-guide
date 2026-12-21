@@ -8,7 +8,7 @@ import { Crumbs } from "@/components/site/Blocks";
 export default function BookletView({ id, title, desc, pages, related }: { id: string; title: string; desc: string; pages: number; related: { href: string; label: string } }) {
   const file = `/booklets/${id}-booklet.pdf`;
   return (
-    <div id="top" className="mx-auto max-w-4xl pb-24 md:pb-0">
+    <div id="top" className="mx-auto max-w-4xl">
       <Crumbs items={[{ href: "/learn/M3", label: "نظريات التعلم" }, { href: "/booklets", label: "الملازم" }, { label: title }]} />
       <div className="mt-2 flex flex-col items-center text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}

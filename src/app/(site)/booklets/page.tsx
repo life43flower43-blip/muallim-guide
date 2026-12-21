@@ -15,7 +15,7 @@ export const metadata: Metadata = withOg({
 
 export default function Booklets() {
   return (
-    <div className="mx-auto max-w-4xl pb-24 md:pb-0">
+    <div className="mx-auto max-w-4xl">
       <Crumbs items={[{ label: "الملازم" }]} />
       <h1 className="font-display text-[30px] font-extrabold leading-[1.4] text-[#14302A] sm:text-[36px]">الملازم</h1>
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
