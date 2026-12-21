@@ -27,6 +27,9 @@ import ReadProgress from "@/components/site/ReadProgress";
 import { withConceptLinks, conceptIdsInText } from "@/lib/concept-links";
 
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
+// التاريخ مع المنطقة الزمنية (توقيت مكة) كما تشترط جوجل في بيانات الفيديو
+const withZone = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+03:00` : d);
+
 export const revalidate = 3600;
 
 export const dynamicParams = false;
@@ -138,9 +141,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqOf(a.body).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
       : []),
     ...(video
-      ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: video.title, description: video.description, thumbnailUrl: `${SITE_URL}${video.poster}`, contentUrl: `${SITE_URL}${video.src}`, uploadDate: video.uploadDate, duration: video.duration, inLanguage: "ar" }]
+      ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: video.title, description: video.description, thumbnailUrl: `${SITE_URL}${video.poster}`, contentUrl: `${SITE_URL}${video.src}`, uploadDate: withZone(video.uploadDate), duration: video.duration, inLanguage: "ar" }]
       : []),
-    ...ytVideos.map((y) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: y.title, description: y.description, thumbnailUrl: `https://i.ytimg.com/vi/${y.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${y.id}`, uploadDate: y.uploadDate, duration: y.duration, inLanguage: "ar" })),
+    ...ytVideos.map((y) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: y.title, description: y.description, thumbnailUrl: `https://i.ytimg.com/vi/${y.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${y.id}`, uploadDate: withZone(y.uploadDate), duration: y.duration, inLanguage: "ar" })),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
