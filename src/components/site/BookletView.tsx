@@ -1,20 +1,13 @@
-// عرض ملزمة: عنوان ووصف وأزرار القراءة والتحميل، وتحتها ملازم ومقالات مشابهة
+// عرض ملزمة: عنوان ووصف وأزرار القراءة والتحميل، وتحتها ملازم مشابهة
 import Link from "@/components/NoPrefetchLink";
 import BookletBody from "@/components/site/BookletBody";
 import { Crumbs } from "@/components/site/Blocks";
 import { BOOKLETS } from "@/lib/booklets";
-import { articleBySlug, relatedArticles } from "@/lib/articles";
 
-export default function BookletView({ id, title, desc, pages, related }: { id: string; title: string; desc: string; pages: number; related: { href: string; label: string } }) {
+export default function BookletView({ id, title, desc, pages }: { id: string; title: string; desc: string; pages: number; related: { href: string; label: string } }) {
   const file = `/booklets/${id}-booklet.pdf`;
   const i = BOOKLETS.findIndex((b) => b.id === id);
   const others = Array.from({ length: 4 }, (_, k) => BOOKLETS[(i + 1 + k) % BOOKLETS.length]).filter((b) => b.id !== id);
-  const slug = related.href.replace("/articles/", "");
-  const first = articleBySlug(slug);
-  const arts = [
-    { href: related.href, label: first?.title ?? related.label },
-    ...relatedArticles(title.replace(/^ملزمة\s+/, ""), 5).filter((a) => a.slug !== slug).map((a) => ({ href: `/articles/${a.slug}`, label: a.title })),
-  ].slice(0, 4);
   return (
     <div id="top" className="mx-auto max-w-4xl">
       <Crumbs items={[{ href: "/learn/M3", label: "نظريات التعلم" }, { href: "/booklets", label: "الملازم" }, { label: title }]} />
@@ -36,15 +29,6 @@ export default function BookletView({ id, title, desc, pages, related }: { id: s
           </Link>
         ))}
       </div>
-
-      <h2 className="mt-10 font-display text-[22px] font-extrabold text-[#14302A]">مقالات مشابهة</h2>
-      <ul className="mt-3 space-y-2">
-        {arts.map((a) => (
-          <li key={a.href}>
-            <Link href={a.href} className="block rounded-xl border border-[#E2ECE6] bg-white px-4 py-3 text-[16px] font-bold leading-7 text-[#168477] hover:border-[#168477]">{a.label}</Link>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
