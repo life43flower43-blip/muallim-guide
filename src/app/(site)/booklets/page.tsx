@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import { withOg } from "@/lib/og";
 import { SITE_URL } from "@/lib/public-bank";
 import { Crumbs } from "@/components/site/Blocks";
+import { BookletMini } from "@/components/site/BookletActions";
 import Link from "@/components/NoPrefetchLink";
 
 export const metadata: Metadata = withOg({
@@ -30,6 +31,7 @@ export default function Booklets() {
               <img src={b.cover} alt={b.t} width={600} height={800} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
             </Link>
             <h2 className="mt-3 text-[16px] font-extrabold leading-7 text-[#14302A]"><Link href={b.href} className="hover:text-[#136F5C]">{b.t}</Link></h2>
+            <BookletMini id={b.href.split("/").pop()!} />
             <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
               <Link href={b.href} className="rounded-lg bg-[#C5E5DF] py-2 text-[14px] font-extrabold text-[#14302A]">قراءة</Link>
               <a href={b.file} download className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#168477] py-2 text-[14px] font-extrabold text-white"><Download className="h-4 w-4" /> تحميل</a>
