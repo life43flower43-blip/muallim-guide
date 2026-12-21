@@ -23,7 +23,7 @@ export const LICENSE = [
 
 /** قائمة «مصادر التعلم»: صفحات المحتوى التفاعلي */
 export const RESOURCES = [
-  { href: "/booklets", label: "مكتبة الملازم" },
+  { href: "/booklets", label: "المكتبة" },
   { href: "/glossary", label: "المفاهيم" },
   { href: "/topics", label: "مواضيع تربوية" },
   { href: "/classroom-problems", label: "مشكلات صفية" },
@@ -32,6 +32,14 @@ export const RESOURCES = [
   { href: "/mind-maps", label: "خرائط ذهنية تفاعلية" },
   { href: "/sections", label: "أقسام التطبيق" },
 ];
+
+/** مقدمة القائمة الجانبية */
+const TOP_NAV = [
+  { href: "/booklets", label: "المكتبة" },
+  { href: "/glossary", label: "المفاهيم" },
+  { href: "/mind-maps", label: "الخريطة التفاعلية" },
+];
+const SIDE_RESOURCES = RESOURCES.filter((r) => !TOP_NAV.some((t) => t.href === r.href));
 
 const MAIN_NAV: { href: string; label: string; drop?: "courses" | "license" | "resources" }[] = [
   { href: "/", label: "الرئيسية" },
@@ -77,8 +85,8 @@ export function SiteHeader() {
           </Link>
           {/* أزرار الهاتف: بحث وقائمة */}
           <MobileBar
-            nav={[{ href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
-            groups={[{ title: "الرخصة المهنية", items: LICENSE }, { title: "مصادر التعلم", items: RESOURCES }, { title: "عن تربوي", items: [{ href: "/about", label: "من نحن" }, { href: "/contact", label: "اتصل بنا" }] }]}
+            nav={[...TOP_NAV, { href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
+            groups={[{ title: "الرخصة المهنية", items: LICENSE }, { title: "مصادر التعلم", items: SIDE_RESOURCES }, { title: "عن تربوي", items: [{ href: "/about", label: "من نحن" }, { href: "/contact", label: "اتصل بنا" }] }]}
             courses={courses.map((c) => ({ href: `/learn/${c.id}`, label: courseMeta(c.id).short }))}
           />
         </div>
@@ -92,8 +100,8 @@ export function SiteHeader() {
         </Link>
         <div className="min-w-0 flex-1"><SearchBox /></div>
         <MobileBar
-          nav={[{ href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
-          groups={[{ title: "الرخصة المهنية", items: LICENSE }, { title: "مصادر التعلم", items: RESOURCES }, { title: "عن تربوي", items: [{ href: "/about", label: "من نحن" }, { href: "/contact", label: "اتصل بنا" }] }]}
+          nav={[...TOP_NAV, { href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
+          groups={[{ title: "الرخصة المهنية", items: LICENSE }, { title: "مصادر التعلم", items: SIDE_RESOURCES }, { title: "عن تربوي", items: [{ href: "/about", label: "من نحن" }, { href: "/contact", label: "اتصل بنا" }] }]}
           courses={courses.map((c) => ({ href: `/learn/${c.id}`, label: courseMeta(c.id).short }))}
           menuOnly
         />
@@ -115,7 +123,7 @@ export function SiteHeader() {
                       ? LICENSE
                       : RESOURCES
                   ).map((x) => (
-                    <Link prefetch={false} key={x.href} href={x.href} className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-[#1E3A32] hover:bg-[#EEF5F1]">
+                    <Link prefetch={false} key={x.href} href={x.href} className={x.href === "/booklets" ? "flex items-center gap-2 rounded-lg bg-[#FDEFD0] px-3 py-2 font-extrabold text-[#8A5A00] hover:bg-[#FBE5B5]" : "flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-[#1E3A32] hover:bg-[#EEF5F1]"}>
                       {x.label}
                     </Link>
                   ))}

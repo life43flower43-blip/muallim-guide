@@ -119,8 +119,8 @@ export default function MobileBar({ nav, groups = [], courses, menuOnly = false 
                   </div>
                 );
               return (
-                <Link key={n.href} href={n.href} className={`flex items-center gap-3 px-5 py-3.5 text-[16px] font-bold ${active ? "bg-[#EEF5F1] text-[#136F5C]" : "text-[#14302A]"}`}>
-                  <Icon className="h-5 w-5 text-[#136F5C]" />
+                <Link key={n.href} href={n.href} className={`flex items-center gap-3 px-5 py-3.5 text-[16px] font-bold ${n.href === "/booklets" ? "bg-[#FDEFD0] font-extrabold text-[#8A5A00]" : active ? "bg-[#EEF5F1] text-[#136F5C]" : "text-[#14302A]"}`}>
+                  <Icon className={`h-5 w-5 ${n.href === "/booklets" ? "text-[#C77A1E]" : "text-[#136F5C]"}`} />
                   <span className="flex-1">{n.label}</span>
                   <ChevronLeft className="h-4 w-4 text-[#B5C6BE]" />
                 </Link>
@@ -133,8 +133,8 @@ export default function MobileBar({ nav, groups = [], courses, menuOnly = false 
                   const Icon = ICONS[n.href] ?? BookOpen;
                   const active = path.startsWith(n.href);
                   return (
-                    <Link key={n.href} href={n.href} className={`flex items-center gap-3 px-5 py-3 text-[15px] font-bold ${active ? "bg-[#EEF5F1] text-[#136F5C]" : "text-[#14302A]"}`}>
-                      <Icon className="h-[18px] w-[18px] text-[#136F5C]" />
+                    <Link key={n.href} href={n.href} className={`flex items-center gap-3 px-5 py-3 text-[15px] font-bold ${n.href === "/booklets" ? "bg-[#FDEFD0] font-extrabold text-[#8A5A00]" : active ? "bg-[#EEF5F1] text-[#136F5C]" : "text-[#14302A]"}`}>
+                      <Icon className={`h-[18px] w-[18px] ${n.href === "/booklets" ? "text-[#C77A1E]" : "text-[#136F5C]"}`} />
                       <span className="flex-1">{n.label}</span>
                     </Link>
                   );
