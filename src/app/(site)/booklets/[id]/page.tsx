@@ -13,7 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const b = BOOKLETS.find((x) => x.id === id);
   if (!b) return {};
-  return withOg({ title: `${b.title} | تربوي`, description: b.desc, alternates: { canonical: `${SITE_URL}/booklets/${b.id}` } });
+  const url = `${SITE_URL}/booklets/${b.id}`;
+  const img = `${SITE_URL}/booklets/og/${b.id}.jpg`;
+  return withOg({
+    title: `${b.title} | تربوي`, description: b.desc, alternates: { canonical: url },
+    openGraph: { type: "website", siteName: "تربوي", locale: "ar_SA", title: `${b.title} | تربوي`, description: b.desc, url, images: [{ url: img, width: 467, height: 662 }] },
+    twitter: { card: "summary_large_image", images: [img] },
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
