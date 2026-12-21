@@ -85,7 +85,7 @@ export function SiteHeader() {
           </Link>
           {/* أزرار الهاتف: بحث وقائمة */}
           <MobileBar
-            nav={[...TOP_NAV, { href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
+            nav={[{ href: "/", label: "الرئيسية" }, ...TOP_NAV, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
             groups={[{ title: "الرخصة المهنية", items: LICENSE }, { title: "مصادر التعلم", items: SIDE_RESOURCES }, { title: "عن تربوي", items: [{ href: "/about", label: "من نحن" }, { href: "/contact", label: "اتصل بنا" }] }]}
             courses={courses.map((c) => ({ href: `/learn/${c.id}`, label: courseMeta(c.id).short }))}
           />
@@ -100,7 +100,7 @@ export function SiteHeader() {
         </Link>
         <div className="min-w-0 flex-1"><SearchBox /></div>
         <MobileBar
-          nav={[...TOP_NAV, { href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
+          nav={[{ href: "/", label: "الرئيسية" }, ...TOP_NAV, { href: "/articles", label: "المقالات" }, { href: "/articles/c/child-teen-psychology", label: "علم النفس" }, { href: "/learn", label: "المحاور" }, { href: "/tatbeeq", label: "التطبيق" }]}
           groups={[{ title: "الرخصة المهنية", items: LICENSE }, { title: "مصادر التعلم", items: SIDE_RESOURCES }, { title: "عن تربوي", items: [{ href: "/about", label: "من نحن" }, { href: "/contact", label: "اتصل بنا" }] }]}
           courses={courses.map((c) => ({ href: `/learn/${c.id}`, label: courseMeta(c.id).short }))}
           menuOnly
