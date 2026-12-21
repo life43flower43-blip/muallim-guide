@@ -21,7 +21,7 @@ export function Stars({ avg, count }: { avg: number; count: number }) {
   return (
     <span className="inline-flex items-center gap-1 text-[14px] font-bold text-[#4A6158]" dir="rtl">
       <span className="inline-flex">{[1, 2, 3, 4, 5].map((i) => <Star key={i} className={`h-4 w-4 ${avg >= i - 0.25 ? "fill-[#F5A623] text-[#F5A623]" : "text-[#C9D6D0]"}`} />)}</span>
-      {count ? `(${num(count)})` : "بلا تقييم بعد"}
+      {count ? `(${num(count)})` : null}
     </span>
   );
 }
