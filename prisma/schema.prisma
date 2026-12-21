@@ -211,3 +211,20 @@ model EmailToken {
 
   @@index([userId])
 }
+
+/// إحصاءات الملازم: عدد القراءات والتحميلات ومجموع التقييم
+model BookletStat {
+  id          String @id // معرّف الملزمة: piaget أو vygotsky
+  reads       Int    @default(0)
+  downloads   Int    @default(0)
+  ratingSum   Int    @default(0)
+  ratingCount Int    @default(0)
+}
+
+/// تقييم ملزمة: صوت واحد لكل بصمة زائر (عنوان ومتصفح) بلا حساب
+model BookletVote {
+  booklet String
+  voter   String
+  stars   Int
+  @@id([booklet, voter])
+}
