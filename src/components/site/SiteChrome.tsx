@@ -23,12 +23,13 @@ export const LICENSE = [
 
 /** قائمة «مصادر التعلم»: صفحات المحتوى التفاعلي */
 export const RESOURCES = [
+  { href: "/booklets", label: "مكتبة الملازم" },
+  { href: "/glossary", label: "المفاهيم" },
   { href: "/topics", label: "مواضيع تربوية" },
   { href: "/classroom-problems", label: "مشكلات صفية" },
   { href: "/misconceptions", label: "مفاهيم خاطئة شائعة" },
   { href: "/comparisons", label: "مقارنات تربوية" },
   { href: "/mind-maps", label: "خرائط ذهنية تفاعلية" },
-  { href: "/glossary", label: "معجم المصطلحات" },
   { href: "/sections", label: "أقسام التطبيق" },
 ];
 
