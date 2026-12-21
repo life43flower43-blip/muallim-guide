@@ -55,7 +55,7 @@ async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<M
   const url = `${SITE_URL}/articles/${a.slug}`;
   return {
     // قالب واحد لكل المقالات: «العنوان | تربوي»
-    title: `${a.seoTitle ?? a.title} | تربوي`,
+    title: (() => { const t = a.seoTitle ?? a.title; return t.length > 52 ? { absolute: t } : `${t} | تربوي`; })(),
     description: a.description,
     keywords: a.tags,
     alternates: { canonical: url },
