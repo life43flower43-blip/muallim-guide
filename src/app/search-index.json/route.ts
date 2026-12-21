@@ -4,7 +4,7 @@ import { allArticles } from "@/lib/articles";
 import { courseMeta } from "@/lib/site-nav";
 import { TOPICS } from "@/lib/topics";
 import { COMPARISONS } from "@/lib/comparisons";
-import { BOOKLETS } from "@/lib/booklets";
+import { BOOKLETS, bookletSearchTerms } from "@/lib/booklets";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -15,7 +15,7 @@ export function GET() {
     ...publicBank().concepts.map((c) => ({ t: c.title, u: `/learn/${c.courseId}/${c.id}`, c: courseMeta(c.courseId).short })),
     ...TOPICS.map((t) => ({ t: t.name, u: `/topics/${t.slug}`, c: "موضوع" })),
     ...COMPARISONS.map((x) => ({ t: `الفرق بين ${x.a} و${x.b}`, u: `/comparisons/${x.slug}`, c: "مقارنة" })),
-    ...BOOKLETS.map((b) => ({ t: b.title, u: `/booklets/${b.id}`, c: "ملزمة" })),
+    ...BOOKLETS.map((b) => ({ t: `${b.title} ${bookletSearchTerms(b.id)}`, u: `/booklets/${b.id}`, c: "ملزمة" })),
   ];
   return Response.json(items, { headers: { "Cache-Control": "public, max-age=3600" } });
 }
