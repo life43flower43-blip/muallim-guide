@@ -4,7 +4,7 @@ import { courseMeta, type SiteQ } from "./site-nav";
 import PICKS from "./article-quiz.json";
 import { BOOKLETS, type Booklet } from "./booklets";
 
-/** ثلاثة أسئلة على الأكثر عن موضوع المقال نفسه. الدروس مختارة يدويًا في article-quiz.json، والمقال غير المذكور فيه بلا أسئلة */
+/** ثلاثة أسئلة على الأكثر عن موضوع المقال نفسه. الدروس مختارة يدويًا في article-quiz.json، والمقال غير المذكور فيه بلا أسئلة. لا تُضاف إليه إلا المقالات المختصة بالتعليم، لا مقالات الأسرة والنفس العامة */
 export function articleQuiz(slug: string, max = 3): SiteQ[] {
   const byId = new Map(publicBank().concepts.map((c) => [c.id, c]));
   const sets = ((PICKS as Record<string, string[]>)[slug] ?? [])
