@@ -19,6 +19,7 @@ import { useApp, useAppHydrated, xpToday, DAILY_GOAL_XP } from "@/lib/store";
 import { useUi, OPEN_SETTINGS_EVENT } from "@/lib/ui-store";
 import { loadQbank } from "@/lib/qbank";
 import { readPeerHash } from "@/lib/peer";
+import { appLinkParams } from "@/lib/app-link";
 import { useAccount, afterSignIn } from "@/lib/account-client";
 import { startProgressSync } from "@/lib/progress-sync";
 import { useMistakes } from "@/lib/mistakes-client";
@@ -290,7 +291,7 @@ export default function AppShell() {
   // ورابط مفهوم من صفحات الموقع العامة (?concept=) يفتح على «التعلّم»
   const [tab, setTab] = useState<Tab>(() => {
     if (typeof window === "undefined") return "today";
-    const q = new URLSearchParams(window.location.search);
+    const q = appLinkParams();
     const asked = q.get("tab");
     if (asked && NAV.some((n) => n.id === asked)) return asked as Tab;
     return q.has("login") ? "profile" : "today";
@@ -434,13 +435,19 @@ export default function AppShell() {
     } catch {}
   }, []);
 
-  // روابط الموقع العام (?concept= لمفهوم، و?open= لقسم): يُحفظ الطلب أولًا،
+  // روابط الموقع العام (#concept= لمفهوم، و#open= لقسم، و#tab= لتبويب): يُحفظ الطلب أولًا،
   // ثم يُنفَّذ بعد أن يكمل الزائر الجديد شاشة البداية، حتى لا يضيع ما ضغطه في الموقع
   const PENDING = "turbawy-pending-open";
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
+    const q = appLinkParams();
     const what = q.get("open");
     const concept = q.get("concept");
+    // عند الانتقال من صفحة في الموقع لا يكون العنوان قد تغيّر وقت الرسم الأول، فيُقرأ التبويب هنا أيضًا
+    if (window.location.hash.startsWith("#tab=")) {
+      const asked = q.get("tab");
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      if (asked && NAV.some((n) => n.id === asked)) setTimeout(() => setTab(asked as Tab), 0);
+    }
     if (!what && !concept) return;
     try { sessionStorage.setItem(PENDING, JSON.stringify({ what, concept })); } catch {}
     window.history.replaceState(null, "", window.location.pathname);
