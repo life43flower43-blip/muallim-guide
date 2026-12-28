@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
-import { AlertTriangle, BookOpenText, ChevronDown, FileQuestion, Layers, Network, Scale, School, Search } from "lucide-react";
+import { AlertTriangle, BookOpenText, ChevronDown, FileQuestion, Layers, Library, Network, Scale, School, Search } from "lucide-react";
 import { SITE_URL, chapterLabel, courseChapters, courseList, publicBank } from "@/lib/public-bank";
 import { allArticles } from "@/lib/articles";
 import { courseMeta, pickQuestions, COURSE_EMOJI } from "@/lib/site-nav";
@@ -172,6 +172,7 @@ export default function Home() {
         <SectionTitle title="مصادر التعلم" />
         <ul className="grid gap-3 sm:grid-cols-2">
           {[
+            { href: "/booklets", t: "المكتبة", d: "ملازم مجانية في نظريات التعلم، للقراءة والتحميل.", Icon: Library },
             { href: "/classroom-problems", t: "مشكلات صفية", d: "مواقف حقيقية: التصرف التقليدي وأثره، والتصرف الأفضل ولماذا ينجح.", Icon: School },
             { href: "/misconceptions", t: "مفاهيم خاطئة شائعة", d: "أفكار يتداولها المعلمون عن التعلم. صحيحة أم خاطئة؟", Icon: AlertTriangle },
             { href: "/comparisons", t: "مقارنات تربوية", d: "مفاهيم يكثر الخلط بينها جنبًا إلى جنب، مع مفتاح للتمييز.", Icon: Scale },
