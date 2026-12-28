@@ -7,6 +7,7 @@ import { SITE_URL, courseList, publicBank } from "@/lib/public-bank";
 import { allArticles } from "@/lib/articles";
 import { ad } from "@/lib/arabic";
 import { Crumbs } from "@/components/site/Blocks";
+import { AUTHOR } from "@/lib/editorial";
 
 export const metadata: Metadata = withOg({
   title: "من نحن | تربوي",
@@ -57,6 +58,12 @@ export default function About() {
           </div>
         ))}
       </dl>
+
+      <section className="mt-12 rounded-2xl border border-[#E2ECE6] bg-white p-6 sm:p-8">
+        <h2 className="font-display text-[23px] font-extrabold text-[#14302A]">من وراء تربوي</h2>
+        <p className="mt-3 text-[16px] font-extrabold text-[#136F5C]">{AUTHOR.name}</p>
+        <p className="mt-1 text-[15.5px] leading-8 text-[#4A6158]">مدرّسة لغة عربية في السنة التحضيرية الجامعية بتركيا، وحاصلة على الماجستير في المناهج. أسست تربوي، وتحدد موضوعاته، وتشرف على محتواه.</p>
+      </section>
 
       <section className="mt-12">
         <h2 className="font-display text-[23px] font-extrabold text-[#14302A]">لمن نكتب</h2>
