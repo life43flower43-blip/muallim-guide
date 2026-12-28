@@ -57,7 +57,7 @@ export default function Home() {
       />
 
       {/* الترحيب والبحث */}
-      <section className="relative rounded-[28px] bg-[linear-gradient(135deg,#0E4F42,#136F5C_55%,#1F8A70)] px-5 py-9 text-white sm:px-10 sm:py-12">
+      <section className="relative rounded-[28px] bg-[linear-gradient(135deg,#0E4F42,#136F5C_55%,#1F8A70)] px-5 py-6 text-white sm:px-10 sm:py-12">
 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
         <svg className="absolute inset-0 h-full w-full opacity-[0.12]" aria-hidden="true">
           <defs><pattern id="hero-dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#fff" /></pattern></defs>
@@ -67,9 +67,9 @@ export default function Home() {
         </div>
         <div className="relative max-w-2xl">
           <h1 className="font-display text-[28px] font-extrabold leading-[1.45] sm:text-[40px]">تعلّم كيف تتعلّم</h1>
-          <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للجميع</p>
-          <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات في التعلّم وعلم النفس والأسرة، ومفاهيم مشروحة بأمثلة من الحياة والصف، واستعداد حقيقي لاختبارات المعلمين.</p>
-          <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
+          <p className="mt-2 hidden rounded-full bg-white/15 sm:inline-block px-3 py-1 text-[13px] font-bold">مجاني للجميع</p>
+          <p className="mt-3 hidden text-[18px] leading-8 text-white/85 sm:block">مقالات في التعلّم وعلم النفس والأسرة، ومفاهيم مشروحة بأمثلة من الحياة والصف، واستعداد حقيقي لاختبارات المعلمين.</p>
+          <div className="relative z-30 mt-4 max-w-xl text-right sm:mt-6"><SearchBox /></div>
           <div className="mt-6 hidden max-w-xl grid-cols-3 gap-2.5 sm:grid">
             {stats.map((x) => (
               <div key={x.l} className="rounded-2xl bg-white/12 px-2 py-3 text-center">

@@ -36,7 +36,7 @@ export default function AdSlot({ slot, feed, inArticle, multi }: { slot?: string
   }, []);
   if (!CLIENT || !SLOT) return null;
   return (
-    <div ref={box} className={filled ? "my-8" : "h-0 overflow-hidden"} aria-hidden={filled ? undefined : true}>
+    <div ref={box} className={filled ? "my-8" : "!my-0 h-0 overflow-hidden"} aria-hidden={filled ? undefined : true}>
       <p className="mb-1 text-center text-xs text-muted-foreground">إعلان</p>
       {multi ? (
         <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-format="autorelaxed" data-ad-client={CLIENT} data-ad-slot={MULTI_SLOT} />
