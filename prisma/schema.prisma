@@ -37,6 +37,7 @@ model User {
   progress          UserProgress?
   bookAccess        BookAccess[]
   bookOrders        BookOrder[]
+  bookProgress      BookProgress[]
 }
 
 // يربط المستخدم بحساب Google (مستخدم واحد يمكن أن يربط أكثر من مزوّد)
@@ -267,4 +268,16 @@ model BookOrder {
 
   @@unique([userId, bookId])
   @@index([status])
+}
+
+/// تقدّم القارئ في كتابه، ليكمل من أيّ جهاز
+model BookProgress {
+  userId    String
+  bookId    String
+  data      String // JSON
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, bookId])
 }
