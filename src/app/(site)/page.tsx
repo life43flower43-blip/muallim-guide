@@ -70,10 +70,6 @@ export default function Home() {
           <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للجميع</p>
           <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات في التعلّم وعلم النفس والأسرة، ومفاهيم مشروحة بأمثلة من الحياة والصف، واستعداد حقيقي لاختبارات المعلمين.</p>
           <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
-          <div className="mt-5 grid gap-3">
-            <Link prefetch={false} href="/license-guide" className="flex h-[58px] w-full items-center justify-center rounded-2xl bg-white text-[19px] font-extrabold text-[#0E4F42] shadow-lg">أستعد للرخصة</Link>
-            <Link prefetch={false} href="/articles/c/child-teen-psychology" className="flex h-[58px] w-full items-center justify-center rounded-2xl border-2 border-white/70 text-[19px] font-extrabold text-white hover:bg-white/10">علم النفس والأسرة</Link>
-          </div>
           <div className="mt-6 hidden max-w-xl grid-cols-3 gap-2.5 sm:grid">
             {stats.map((x) => (
               <div key={x.l} className="rounded-2xl bg-white/12 px-2 py-3 text-center">

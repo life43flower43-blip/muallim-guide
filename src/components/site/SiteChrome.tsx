@@ -8,6 +8,7 @@ import TodayDate from "./TodayDate";
 import SearchBox from "./SearchBox";
 import MobileBar from "./MobileBar";
 import ScrollHeader from "./ScrollHeader";
+import MobileTabs from "./MobileTabs";
 
 /** قائمة «الرخصة المهنية»: كل ما يحتاجه المتقدم للاختبار */
 export const LICENSE = [
@@ -46,10 +47,23 @@ const MAIN_NAV: { href: string; label: string; drop?: "courses" | "license" | "r
   { href: "/", label: "الرئيسية" },
   { href: "/articles", label: "المقالات" },
   { href: "/articles/c/child-teen-psychology", label: "علم النفس" },
+  { href: "/articles/c/family", label: "الأسرة" },
   { href: "/learn", label: "المحاور", drop: "courses" },
   { href: "/license-guide", label: "الرخصة المهنية", drop: "license" },
   { href: "/classroom-problems", label: "مصادر التعلم", drop: "resources" },
   { href: "/tatbeeq", label: "التطبيق" },
+];
+
+/** تبويبات الهاتف: الأقسام الكبيرة وحدها، والباقي في القائمة */
+const TABS = [
+  { href: "/", label: "الرئيسية" },
+  { href: "/articles", label: "المقالات" },
+  { href: "/articles/c/child-teen-psychology", label: "علم النفس" },
+  { href: "/articles/c/family", label: "الأسرة" },
+  { href: "/license-guide", label: "الرخصة", also: LICENSE.map((l) => l.href).filter((h) => h !== "/practice-test") },
+  { href: "/practice-test", label: "اختبر نفسك" },
+  { href: "/learn", label: "المحاور" },
+  { href: "/booklets", label: "المكتبة" },
 ];
 
 export function SiteHeader() {
@@ -92,6 +106,8 @@ export function SiteHeader() {
           />
         </div>
       </div>
+
+      <MobileTabs tabs={TABS} />
 
       {/* الشريط المختصر عند النزول: الشعار والبحث والقائمة */}
       <ScrollHeader>
