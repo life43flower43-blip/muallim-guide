@@ -50,10 +50,7 @@ tags: الانطوائي، الانطوائية، الخجل، الأطفال، 
 
 ## المراجع
 
-Coplan, R. J., & Armer, M. (2007). [A multitude of solitudes: a closer look at social withdrawal and nonsocial play in early childhood](https://dmessinger.nyc3.cdn.digitaloceanspaces.com/www/c_c/rsrcs/rdgs/peers_social_general/coplan.multitudeofsolitude.cdperspectives07.pdf). Child Development Perspectives.
-
-Kopala-Sibley, D. C., et al. (2017). [Distinguishing types of social withdrawal in children: internalizing and externalizing outcomes of conflicted shyness versus social disinterest across childhood](https://pmc.ncbi.nlm.nih.gov/articles/PMC5881907/). Journal of Research in Personality.
-
-Clauss, J. A., & Blackford, J. U. (2012). [Behavioral inhibition and risk for developing social anxiety disorder: a meta-analytic study](https://pubmed.ncbi.nlm.nih.gov/23021481/). Journal of the American Academy of Child & Adolescent Psychiatry.
-
-Weber, M., & Huebner, E. S. (2015). [Early adolescents' personality and life satisfaction: a closer look at global vs. domain-specific satisfaction](https://psycnet.apa.org/record/2015-23313-010). Personality and Individual Differences.
+- Coplan, R. J., & Armer, M. (2007). [A multitude of solitudes: a closer look at social withdrawal and nonsocial play in early childhood](https://dmessinger.nyc3.cdn.digitaloceanspaces.com/www/c_c/rsrcs/rdgs/peers_social_general/coplan.multitudeofsolitude.cdperspectives07.pdf). Child Development Perspectives.
+- Kopala-Sibley, D. C., et al. (2017). [Distinguishing types of social withdrawal in children: internalizing and externalizing outcomes of conflicted shyness versus social disinterest across childhood](https://pmc.ncbi.nlm.nih.gov/articles/PMC5881907/). Journal of Research in Personality.
+- Clauss, J. A., & Blackford, J. U. (2012). [Behavioral inhibition and risk for developing social anxiety disorder: a meta-analytic study](https://pubmed.ncbi.nlm.nih.gov/23021481/). Journal of the American Academy of Child & Adolescent Psychiatry.
+- Weber, M., & Huebner, E. S. (2015). [Early adolescents' personality and life satisfaction: a closer look at global vs. domain-specific satisfaction](https://psycnet.apa.org/record/2015-23313-010). Personality and Individual Differences.

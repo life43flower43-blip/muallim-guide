@@ -52,10 +52,7 @@ tags: الطفل الوحيد، الأشقاء، التنشئة الاجتماع
 
 ## المراجع
 
-Falbo, T., & Polit, D. F. (1986). [Quantitative review of the only child literature: research evidence and theory development](https://psycnet.apa.org/record/1987-00682-001). Psychological Bulletin.
-
-Downey, D. B., & Condron, D. J. (2004). [Playing well with others in kindergarten: the benefit of siblings at home](https://www.newswise.com/articles/siblings-help-children-get-along-with-others-in-kindergarten). Journal of Marriage and Family.
-
-Dufner, M., Back, M. D., Oehme, F. F., & Schmukle, S. C. (2020). [The end of a stereotype: only children are not more narcissistic than people with siblings](https://awspntest.apa.org/record/2020-24916-013). Social Psychological and Personality Science.
-
-Bobbitt-Zeher, D., & Downey, D. B. (2010). [Only children not so lonely](https://www.scientificamerican.com/article/only-children-not-so-lonely/). Scientific American.
+- Falbo, T., & Polit, D. F. (1986). [Quantitative review of the only child literature: research evidence and theory development](https://psycnet.apa.org/record/1987-00682-001). Psychological Bulletin.
+- Downey, D. B., & Condron, D. J. (2004). [Playing well with others in kindergarten: the benefit of siblings at home](https://www.newswise.com/articles/siblings-help-children-get-along-with-others-in-kindergarten). Journal of Marriage and Family.
+- Dufner, M., Back, M. D., Oehme, F. F., & Schmukle, S. C. (2020). [The end of a stereotype: only children are not more narcissistic than people with siblings](https://awspntest.apa.org/record/2020-24916-013). Social Psychological and Personality Science.
+- Bobbitt-Zeher, D., & Downey, D. B. (2010). [Only children not so lonely](https://www.scientificamerican.com/article/only-children-not-so-lonely/). Scientific American.

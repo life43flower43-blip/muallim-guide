@@ -54,12 +54,8 @@ tags: الإبداع، الأطفال، التنشئة الإبداعية، ال
 
 ## المراجع
 
-Kim, K. H. (2011). [The creativity crisis: the decrease in creative thinking scores on the Torrance Tests of Creative Thinking](https://psycnet.apa.org/record/2011-26355-002). Creativity Research Journal.
-
-Amabile, T. M., Hennessey, B. A., & Grossman, B. S. (1986). [Social influences on creativity: the effects of contracted-for reward](https://psycnet.apa.org/record/1986-16972-001). Journal of Personality and Social Psychology.
-
-Scott, G., Leritz, L. E., & Mumford, M. D. (2004). [The effectiveness of creativity training: a quantitative review](https://psycnet.apa.org/record/2004-19655-001). Creativity Research Journal.
-
-Hoffmann, J., & Russ, S. (2012). [Pretend play, creativity, and emotion regulation in children](https://psycnet.apa.org:443/doi/10.1037/a0026299). Psychology of Aesthetics, Creativity, and the Arts.
-
-Russ, S. W., & Dillon, J. A. (2011). [Changes in children's pretend play over two decades](https://psycnet.apa.org/record/2011-26355-006). Creativity Research Journal.
+- Kim, K. H. (2011). [The creativity crisis: the decrease in creative thinking scores on the Torrance Tests of Creative Thinking](https://psycnet.apa.org/record/2011-26355-002). Creativity Research Journal.
+- Amabile, T. M., Hennessey, B. A., & Grossman, B. S. (1986). [Social influences on creativity: the effects of contracted-for reward](https://psycnet.apa.org/record/1986-16972-001). Journal of Personality and Social Psychology.
+- Scott, G., Leritz, L. E., & Mumford, M. D. (2004). [The effectiveness of creativity training: a quantitative review](https://psycnet.apa.org/record/2004-19655-001). Creativity Research Journal.
+- Hoffmann, J., & Russ, S. (2012). [Pretend play, creativity, and emotion regulation in children](https://psycnet.apa.org/doi/10.1037/a0026299). Psychology of Aesthetics, Creativity, and the Arts.
+- Russ, S. W., & Dillon, J. A. (2011). [Changes in children's pretend play over two decades](https://psycnet.apa.org/record/2011-26355-006). Creativity Research Journal.

@@ -56,10 +56,7 @@ tags: التعاطف، اللطف، الأطفال، التربية الإيجا
 
 ## المراجع
 
-Warneken, F., & Tomasello, M. (2006). [Altruistic helping in human infants and young chimpanzees](https://pubmed.ncbi.nlm.nih.gov/16513986/). Science.
-
-Warneken, F., & Tomasello, M. (2008). [Extrinsic rewards undermine altruistic tendencies in 20-month-olds](https://pubmed.ncbi.nlm.nih.gov/18999339/). Developmental Psychology.
-
-Eisenberg, N., Spinrad, T. L., & Morris, A. S. (2013). [Prosocial development](https://psycnet.apa.org/record/2013-01013-013). In Handbook of Child Psychology and Developmental Science.
-
-Layous, K., et al. (2012). [Kindness counts: prompting prosocial behavior in preadolescents boosts peer acceptance and well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC3530573/). PLOS ONE.
+- Warneken, F., & Tomasello, M. (2006). [Altruistic helping in human infants and young chimpanzees](https://pubmed.ncbi.nlm.nih.gov/16513986/). Science.
+- Warneken, F., & Tomasello, M. (2008). [Extrinsic rewards undermine altruistic tendencies in 20-month-olds](https://pubmed.ncbi.nlm.nih.gov/18999339/). Developmental Psychology.
+- Eisenberg, N., Spinrad, T. L., & Morris, A. S. (2013). [Prosocial development](https://psycnet.apa.org/record/2013-01013-013). In Handbook of Child Psychology and Developmental Science.
+- Layous, K., et al. (2012). [Kindness counts: prompting prosocial behavior in preadolescents boosts peer acceptance and well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC3530573/). PLOS ONE.

@@ -39,7 +39,7 @@ tags: الجدّان، الأحفاد، الأسرة الممتدة، الترب
 
 ## المراجع
 
-- Sadruddin, A. F. A., Ponguta, L. A., Zonderman, A. L., Wiley, K. S., Grimshaw, A., & Panter-Brick, C. (2019). How do grandparents influence child health and development? A systematic review. Social Science & Medicine, 239, 112476. https://chns.cpc.unc.edu/resources/publications/bib/2977/
-- Wang, Y., Chen, X., Wang, A., Jordan, L. P., & Lu, S. (2024). Research review: Grandparental care and child mental health – a systematic review and meta-analysis. Journal of Child Psychology and Psychiatry, 65(4), 568–586. https://researchonline.jcu.edu.au/81904/
-- Coall, D. A., & Hertwig, R. (2010). Grandparental investment: Past, present, and future. Behavioral and Brain Sciences, 33(1), 1–59. https://philpapers.org/rec/COAGIP
-- Mustillo, S., Li, M., & Wang, W. (2021). Parent work-to-family conflict and child psychological well-being: Moderating role of grandparent coresidence. Journal of Marriage and Family, 83(1), 27–39. https://psycnet.apa.org/record/2020-54211-001
+- Sadruddin, A. F. A., Ponguta, L. A., Zonderman, A. L., Wiley, K. S., Grimshaw, A., & Panter-Brick, C. (2019). [How do grandparents influence child health and development? A systematic review](https://chns.cpc.unc.edu/resources/publications/bib/2977/). Social Science & Medicine, 239, 112476.
+- Wang, Y., Chen, X., Wang, A., Jordan, L. P., & Lu, S. (2024). [Research review: Grandparental care and child mental health – a systematic review and meta-analysis](https://researchonline.jcu.edu.au/81904/). Journal of Child Psychology and Psychiatry, 65(4), 568–586.
+- Coall, D. A., & Hertwig, R. (2010). [Grandparental investment: Past, present, and future](https://philpapers.org/rec/COAGIP). Behavioral and Brain Sciences, 33(1), 1–59.
+- Mustillo, S., Li, M., & Wang, W. (2021). [Parent work-to-family conflict and child psychological well-being: Moderating role of grandparent coresidence](https://psycnet.apa.org/record/2020-54211-001). Journal of Marriage and Family, 83(1), 27–39.

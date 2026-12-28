@@ -51,10 +51,7 @@ tags: التعلق، أنماط التعلق، الأطفال، الثقة، ا�
 
 ## المراجع
 
-Groh, A. M., et al. (2014). [The significance of attachment security for children's social competence with peers: a meta-analytic study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4021853/). Attachment & Human Development.
-
-Fearon, R. P., et al. (2010). [The significance of insecure attachment and disorganization in the development of children's externalizing behavior: a meta-analytic study](https://pubmed.ncbi.nlm.nih.gov/20438450). Child Development.
-
-Pinquart, M., Feussner, C., & Ahnert, L. (2013). [Meta-analytic evidence for stability in attachments from infancy to early adulthood](https://pubmed.ncbi.nlm.nih.gov/23210665/). Attachment & Human Development.
-
-Bakermans-Kranenburg, M. J., van IJzendoorn, M. H., & Juffer, F. (2003). [Less is more: meta-analyses of sensitivity and attachment interventions in early childhood](https://pubmed.ncbi.nlm.nih.gov/12696839). Psychological Bulletin.
+- Groh, A. M., et al. (2014). [The significance of attachment security for children's social competence with peers: a meta-analytic study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4021853/). Attachment & Human Development.
+- Fearon, R. P., et al. (2010). [The significance of insecure attachment and disorganization in the development of children's externalizing behavior: a meta-analytic study](https://pubmed.ncbi.nlm.nih.gov/20438450). Child Development.
+- Pinquart, M., Feussner, C., & Ahnert, L. (2013). [Meta-analytic evidence for stability in attachments from infancy to early adulthood](https://pubmed.ncbi.nlm.nih.gov/23210665/). Attachment & Human Development.
+- Bakermans-Kranenburg, M. J., van IJzendoorn, M. H., & Juffer, F. (2003). [Less is more: meta-analyses of sensitivity and attachment interventions in early childhood](https://pubmed.ncbi.nlm.nih.gov/12696839). Psychological Bulletin.

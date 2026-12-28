@@ -45,7 +45,7 @@ tags: الموسيقى، الطفل، تنظيم الانفعال، اللغة،
 
 ## المراجع
 
-- Schellenberg, E. G. (2004). Music lessons enhance IQ. Psychological Science, 15(8), 511–514. https://pubmed.ncbi.nlm.nih.gov/15270994
-- Sala, G., & Gobet, F. (2020). Cognitive and academic benefits of music training with children: A multilevel meta-analysis. Memory & Cognition, 48(8), 1429–1441. https://pmc.ncbi.nlm.nih.gov/articles/PMC7683441/
-- Hallam, S. (2010). The power of music: Its impact on the intellectual, social and personal development of children and young people. International Journal of Music Education, 28(3), 269–289. https://eric.ed.gov/?id=EJ895315
-- Kirschner, S., & Tomasello, M. (2010). Joint music making promotes prosocial behavior in 4-year-old children. Evolution and Human Behavior, 31(5), 354–364. https://scholars.duke.edu/publication/1458003
+- Schellenberg, E. G. (2004). [Music lessons enhance IQ](https://pubmed.ncbi.nlm.nih.gov/15270994). Psychological Science, 15(8), 511–514.
+- Sala, G., & Gobet, F. (2020). [Cognitive and academic benefits of music training with children: A multilevel meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC7683441/). Memory & Cognition, 48(8), 1429–1441.
+- Hallam, S. (2010). [The power of music: Its impact on the intellectual, social and personal development of children and young people](https://eric.ed.gov/?id=EJ895315). International Journal of Music Education, 28(3), 269–289.
+- Kirschner, S., & Tomasello, M. (2010). [Joint music making promotes prosocial behavior in 4-year-old children](https://scholars.duke.edu/publication/1458003). Evolution and Human Behavior, 31(5), 354–364.

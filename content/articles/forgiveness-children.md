@@ -42,7 +42,7 @@ tags: التسامح، العلاقات، الأقران، الأطفال، ال
 
 ## المراجع
 
-- Oostenbroek, J., & Vaish, A. (2019). The emergence of forgiveness in young children. Child Development, 90(6), 1969–1986. https://pubmed.ncbi.nlm.nih.gov/29607484/
-- Oostenbroek, J., & Vaish, A. (2019). The benefits of forgiving: Young children respond positively to those who forgive. Journal of Experimental Psychology: General, 148(11), 1914–1924. https://psycnet.apa.org/record/2019-22449-001
-- Rapp, H., Wang Xu, J., & Enright, R. D. (2022). A meta-analysis of forgiveness education interventions' effects on forgiveness and anger in children and adolescents. Child Development, 93(5), 1249–1269. https://pmc.ncbi.nlm.nih.gov/articles/PMC9544775/
-- Enright, R. D., Santos, M. J., & Al-Mabuk, R. (1989). The adolescent as forgiver. Journal of Adolescence, 12(1), 95–110. https://pubmed.ncbi.nlm.nih.gov/2708604/
+- Oostenbroek, J., & Vaish, A. (2019). [The emergence of forgiveness in young children](https://pubmed.ncbi.nlm.nih.gov/29607484/). Child Development, 90(6), 1969–1986.
+- Oostenbroek, J., & Vaish, A. (2019). [The benefits of forgiving: Young children respond positively to those who forgive](https://psycnet.apa.org/record/2019-22449-001). Journal of Experimental Psychology: General, 148(11), 1914–1924.
+- Rapp, H., Wang Xu, J., & Enright, R. D. (2022). [A meta-analysis of forgiveness education interventions' effects on forgiveness and anger in children and adolescents](https://pmc.ncbi.nlm.nih.gov/articles/PMC9544775/). Child Development, 93(5), 1249–1269.
+- Enright, R. D., Santos, M. J., & Al-Mabuk, R. (1989). [The adolescent as forgiver](https://pubmed.ncbi.nlm.nih.gov/2708604/). Journal of Adolescence, 12(1), 95–110.

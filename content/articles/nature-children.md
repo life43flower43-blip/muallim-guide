@@ -52,10 +52,7 @@ tags: اللعب الخارجي، الطبيعة، الانتباه، الأطف
 
 ## المراجع
 
-Wells, N. M., & Evans, G. W. (2003). [Nearby nature: a buffer of life stress among rural children](https://psycnet.apa.org/record/2003-03573-003). Environment and Behavior.
-
-Faber Taylor, A., & Kuo, F. E. (2009). [Children with attention deficits concentrate better after walk in the park](https://pubmed.ncbi.nlm.nih.gov/18725656/). Journal of Attention Disorders.
-
-Tillmann, S., Tobin, D., Avison, W., & Gilliland, J. (2018). [Mental health benefits of interactions with nature in children and teenagers: a systematic review](https://jech.bmj.com/content/72/10/958). Journal of Epidemiology and Community Health.
-
-Davis, Z., et al. (2021). [The association between natural environments and childhood mental health and development: a systematic review and assessment of different exposure measurements](http://eepro.naaee.org/research/eeresearch/association-between-natural-environments-and-childhood-mental-health-and). International Journal of Hygiene and Environmental Health.
+- Wells, N. M., & Evans, G. W. (2003). [Nearby nature: a buffer of life stress among rural children](https://psycnet.apa.org/record/2003-03573-003). Environment and Behavior.
+- Faber Taylor, A., & Kuo, F. E. (2009). [Children with attention deficits concentrate better after walk in the park](https://pubmed.ncbi.nlm.nih.gov/18725656/). Journal of Attention Disorders.
+- Tillmann, S., Tobin, D., Avison, W., & Gilliland, J. (2018). [Mental health benefits of interactions with nature in children and teenagers: a systematic review](https://jech.bmj.com/content/72/10/958). Journal of Epidemiology and Community Health.
+- Davis, Z., et al. (2021). [The association between natural environments and childhood mental health and development: a systematic review and assessment of different exposure measurements](http://eepro.naaee.org/research/eeresearch/association-between-natural-environments-and-childhood-mental-health-and). International Journal of Hygiene and Environmental Health.

@@ -52,12 +52,8 @@ tags: التنافس، الدافعية، المقارنة، التربية ال
 
 ## المراجع
 
-Johnson, D. W., et al. (1981). [Effects of cooperative, competitive, and individualistic goal structures on achievement: a meta-analysis](https://psycnet.apa.org/record/1981-05387-001). Psychological Bulletin.
-
-Ames, C., & Archer, J. (1988). [Achievement goals in the classroom: students' learning strategies and motivation processes](https://psycnet.apa.org:443/doi/10.1037/0022-0663.80.3.260). Journal of Educational Psychology.
-
-Vallerand, R. J., Gauvin, L. I., & Halliwell, W. R. (1986). [Negative effects of competition on children's intrinsic motivation](https://psycnet.apa.org/record/1988-07230-001). The Journal of Social Psychology.
-
-Vallerand, R. J., Gauvin, L. I., & Halliwell, W. R. (1986). [Effects of zero-sum competition on children's intrinsic motivation and perceived competence](https://psycnet.apa.org/record/1987-33913-001). The Journal of Social Psychology.
-
-Murayama, K., & Elliot, A. J. (2012). [The competition-performance relation: a meta-analytic review and test of the opposing processes model of competition and performance](https://pubmed.ncbi.nlm.nih.gov/23088570/). Psychological Bulletin.
+- Johnson, D. W., et al. (1981). [Effects of cooperative, competitive, and individualistic goal structures on achievement: a meta-analysis](https://psycnet.apa.org/record/1981-05387-001). Psychological Bulletin.
+- Ames, C., & Archer, J. (1988). [Achievement goals in the classroom: students' learning strategies and motivation processes](https://psycnet.apa.org/doi/10.1037/0022-0663.80.3.260). Journal of Educational Psychology.
+- Vallerand, R. J., Gauvin, L. I., & Halliwell, W. R. (1986). [Negative effects of competition on children's intrinsic motivation](https://psycnet.apa.org/record/1988-07230-001). The Journal of Social Psychology.
+- Vallerand, R. J., Gauvin, L. I., & Halliwell, W. R. (1986). [Effects of zero-sum competition on children's intrinsic motivation and perceived competence](https://psycnet.apa.org/record/1987-33913-001). The Journal of Social Psychology.
+- Murayama, K., & Elliot, A. J. (2012). [The competition-performance relation: a meta-analytic review and test of the opposing processes model of competition and performance](https://pubmed.ncbi.nlm.nih.gov/23088570/). Psychological Bulletin.

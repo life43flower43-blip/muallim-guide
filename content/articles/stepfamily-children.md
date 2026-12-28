@@ -11,7 +11,7 @@ tags: الأسر المركبة، زوجة الأب، الأطفال، التر�
 
 ## ماذا يصنع الفرق فعلًا؟
 
-جمع تود جنسن عام 2022 ستًا وخمسين دراسة عن علاقة زوج الأم أو زوجة الأب بالطفل ونتائج الطفل. ارتبطت جودة هذه العلاقة إيجابيًا برفاه الطفل النفسي والأكاديمي، وسلبيًا بمشكلاته النفسية والسلوكية، بآثار متوسطة الحجم تقريبًا. العلاقة الجيدة مع الشريك الجديد ليست زينة اجتماعية، هي عامل حماية يقاس. لكن اتجاه الأثر يمشي في جهتين، فطفل أهدأ يسهّل بناء العلاقة أيضًا.
+جمع تود جنسن عام 2022 ستًا وخمسين دراسة عن علاقة زوج الأم أو زوجة الأب بالطفل ونتائج الطفل. ارتبطت جودة هذه العلاقة إيجابيًا برفاه الطفل النفسي والأكاديمي، وسلبيًا بمشكلاته النفسية والسلوكية، بآثار متوسطة الحجم تقريبًا. العلاقة الجيدة مع الشريك الجديد ليست زينة اجتماعية، بل هي عامل حماية يقاس. لكن اتجاه الأثر يمشي في جهتين، فطفل أهدأ يسهّل بناء العلاقة أيضًا.
 
 دراسة طولية لجنسن وزملائه تابعت 191 طفلًا في أسر مركبة بمتوسط عمر يقارب الحادية عشرة. ارتبطت جودة علاقة الوالد الأصلي بالطفل بمشكلات داخلية وخارجية أقل في الوقت نفسه، وارتبطت جودة علاقة الشريك الجديد بالطفل بانخفاض المشكلات بعد ستة أشهر حتى بعد ضبط مستواها الأول. لم ترتبط علاقة الزوجين ببعضهما مباشرة بنتائج الأطفال في هذه الدراسة. الرسالة مرتبة بوضوح. حافظ أولًا على علاقة الطفل بوالده الأصلي قوية، ثم ابنِ علاقة الشريك الجديد على مهل، ولا تظن أن سعادة الزوجين وحدها تكفي الطفل.
 
@@ -45,7 +45,7 @@ tags: الأسر المركبة، زوجة الأب، الأطفال، التر�
 
 ## المراجع
 
-- Jensen, T. M. (2022). Stepparent–child relationships and child outcomes: A systematic review and meta-analysis. Journal of Family Nursing, 28(4), 321–340. https://psycnet.apa.org/record/2023-10486-003
-- Jensen, T. M., Lippold, M. A., Mills-Koonce, R., & Fosco, G. M. (2018). Stepfamily relationship quality and children's internalizing and externalizing problems. Family Process, 57(2), 477–495. https://pubmed.ncbi.nlm.nih.gov/28266715/
-- Nicholson, J. M., Fergusson, D. M., & Horwood, L. J. (1999). Effects on later adjustment of living in a stepfamily during childhood and adolescence. Journal of Child Psychology and Psychiatry, 40(3), 405–416. https://pubmed.ncbi.nlm.nih.gov/10190342/
-- Sanner, C., Ganong, L., Coleman, M., & Berkley, S. (2022). Effective parenting in stepfamilies: Empirical evidence of what works. Family Relations, 71(3), 884–899. https://onlinelibrary.wiley.com/doi/10.1111/fare.12703
+- Jensen, T. M. (2022). [Stepparent–child relationships and child outcomes: A systematic review and meta-analysis](https://psycnet.apa.org/record/2023-10486-003). Journal of Family Nursing, 28(4), 321–340.
+- Jensen, T. M., Lippold, M. A., Mills-Koonce, R., & Fosco, G. M. (2018). [Stepfamily relationship quality and children's internalizing and externalizing problems](https://pubmed.ncbi.nlm.nih.gov/28266715/). Family Process, 57(2), 477–495.
+- Nicholson, J. M., Fergusson, D. M., & Horwood, L. J. (1999). [Effects on later adjustment of living in a stepfamily during childhood and adolescence](https://pubmed.ncbi.nlm.nih.gov/10190342/). Journal of Child Psychology and Psychiatry, 40(3), 405–416.
+- Sanner, C., Ganong, L., Coleman, M., & Berkley, S. (2022). [Effective parenting in stepfamilies: Empirical evidence of what works](https://onlinelibrary.wiley.com/doi/10.1111/fare.12703). Family Relations, 71(3), 884–899.

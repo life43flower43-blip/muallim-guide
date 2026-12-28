@@ -46,8 +46,8 @@ tags: مفردات المشاعر، التعرف على المشاعر، الأ�
 
 ## المراجع
 
-- Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421–428. https://pubmed.ncbi.nlm.nih.gov/17576282/
-- Streubel, B., Gunzenhauser, C., Grosse, G., & Saalbach, H. (2020). Emotion-specific vocabulary and its contribution to emotion understanding in 4- to 9-year-old children. Journal of Experimental Child Psychology, 193, 104790. https://pubmed.ncbi.nlm.nih.gov/31991263/
-- Streubel, B., Khammous, N., Saalbach, H., & Gunzenhauser, C. (2026). Emotion-specific vocabulary is associated with preschoolers' emotion knowledge and behavioral emotion regulation. Scientific Reports, 16, 5414. https://pmc.ncbi.nlm.nih.gov/articles/PMC12887049/
-- Trentacosta, C. J., & Fine, S. E. (2010). Emotion knowledge, social competence, and behavior problems in childhood and adolescence: A meta-analytic review. Social Development, 19(1), 1–29. https://pmc.ncbi.nlm.nih.gov/articles/PMC2975582/
-- Denham, S. A., Bassett, H. H., Way, E., Mincic, M., Zinsser, K., & Graling, K. (2012). Preschoolers' emotion knowledge: Self-regulatory foundations, and predictions of early school success. Cognition and Emotion, 26(4), 667–679. https://pubmed.ncbi.nlm.nih.gov/21851307/
+- Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). [Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli](https://pubmed.ncbi.nlm.nih.gov/17576282/). Psychological Science, 18(5), 421–428.
+- Streubel, B., Gunzenhauser, C., Grosse, G., & Saalbach, H. (2020). [Emotion-specific vocabulary and its contribution to emotion understanding in 4- to 9-year-old children](https://pubmed.ncbi.nlm.nih.gov/31991263/). Journal of Experimental Child Psychology, 193, 104790.
+- Streubel, B., Khammous, N., Saalbach, H., & Gunzenhauser, C. (2026). [Emotion-specific vocabulary is associated with preschoolers' emotion knowledge and behavioral emotion regulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC12887049/). Scientific Reports, 16, 5414.
+- Trentacosta, C. J., & Fine, S. E. (2010). [Emotion knowledge, social competence, and behavior problems in childhood and adolescence: A meta-analytic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC2975582/). Social Development, 19(1), 1–29.
+- Denham, S. A., Bassett, H. H., Way, E., Mincic, M., Zinsser, K., & Graling, K. (2012). [Preschoolers' emotion knowledge: Self-regulatory foundations, and predictions of early school success](https://pubmed.ncbi.nlm.nih.gov/21851307/). Cognition and Emotion, 26(4), 667–679.

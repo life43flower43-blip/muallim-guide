@@ -39,7 +39,7 @@ tags: الحديث الذاتي، الطمأنينة، تنظيم الذات، �
 
 ## المراجع
 
-- Fernyhough, C., & Fradley, E. (2005). Private speech on an executive task: Relations with task difficulty and task performance. Cognitive Development, 20(1), 103–120. https://psycnet.apa.org/record/2005-04903-007
-- Day, K. L., & Smith, C. L. (2013). Understanding the role of private speech in children's emotion regulation. Early Childhood Research Quarterly, 28(2), 405–414. https://eric.ed.gov/?id=EJ1008292
-- Day, K. L., Tan, L., & Smith, C. L. (2024). Preschoolers' self-regulation: Private speech in cognitive and emotion contexts. Journal of Child and Family Studies, 33(5), 1437–1450. https://psycnet.apa.org/record/2024-13200-001
-- Wood, J. V., Perunovic, W. Q. E., & Lee, J. W. (2009). Positive self-statements: Power for some, peril for others. Psychological Science, 20(7), 860–866. https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2009.02370.x/
+- Fernyhough, C., & Fradley, E. (2005). [Private speech on an executive task: Relations with task difficulty and task performance](https://psycnet.apa.org/record/2005-04903-007). Cognitive Development, 20(1), 103–120.
+- Day, K. L., & Smith, C. L. (2013). [Understanding the role of private speech in children's emotion regulation](https://eric.ed.gov/?id=EJ1008292). Early Childhood Research Quarterly, 28(2), 405–414.
+- Day, K. L., Tan, L., & Smith, C. L. (2024). [Preschoolers' self-regulation: Private speech in cognitive and emotion contexts](https://psycnet.apa.org/record/2024-13200-001). Journal of Child and Family Studies, 33(5), 1437–1450.
+- Wood, J. V., Perunovic, W. Q. E., & Lee, J. W. (2009). [Positive self-statements: Power for some, peril for others](https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2009.02370.x/). Psychological Science, 20(7), 860–866.

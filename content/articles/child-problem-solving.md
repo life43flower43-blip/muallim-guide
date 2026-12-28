@@ -52,12 +52,8 @@ tags: حل المشكلات، التفكير، الأطفال، المهارات
 
 ## المراجع
 
-Shure, M. B., & Spivack, G. (1980). [Interpersonal problem solving as a mediator of behavioral adjustment in preschool and kindergarten children](https://psycnet.apa.org/record/1981-23293-001). Journal of Applied Developmental Psychology.
-
-Shure, M. B., & Spivack, G. (1982). [Interpersonal problem-solving in young children: a cognitive approach to prevention](https://psycnet.apa.org/record/1983-04385-001). American Journal of Community Psychology.
-
-Wood, D., Bruner, J. S., & Ross, G. (1976). [The role of tutoring in problem solving](https://w.pauldowling.me/tmr/readings/Wood,%20Bruner%20&%20Ross.pdf). Journal of Child Psychology and Psychiatry.
-
-Barnes, T. N., Wang, F., & O'Brien, K. M. (2018). [A meta-analytic review of social problem-solving interventions in preschool settings](https://psycnet.apa.org/record/2018-13450-001). Infant and Child Development.
-
-Sinha, T., & Kapur, M. (2021). [When problem solving followed by instruction works: evidence for productive failure](https://psycnet.apa.org/record/2021-81206-004). Review of Educational Research.
+- Shure, M. B., & Spivack, G. (1980). [Interpersonal problem solving as a mediator of behavioral adjustment in preschool and kindergarten children](https://psycnet.apa.org/record/1981-23293-001). Journal of Applied Developmental Psychology.
+- Shure, M. B., & Spivack, G. (1982). [Interpersonal problem-solving in young children: a cognitive approach to prevention](https://psycnet.apa.org/record/1983-04385-001). American Journal of Community Psychology.
+- Wood, D., Bruner, J. S., & Ross, G. (1976). [The role of tutoring in problem solving](https://w.pauldowling.me/tmr/readings/Wood,%20Bruner%20&%20Ross.pdf). Journal of Child Psychology and Psychiatry.
+- Barnes, T. N., Wang, F., & O'Brien, K. M. (2018). [A meta-analytic review of social problem-solving interventions in preschool settings](https://psycnet.apa.org/record/2018-13450-001). Infant and Child Development.
+- Sinha, T., & Kapur, M. (2021). [When problem solving followed by instruction works: evidence for productive failure](https://psycnet.apa.org/record/2021-81206-004). Review of Educational Research.

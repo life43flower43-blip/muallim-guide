@@ -45,7 +45,7 @@ tags: حب القراءة، القراءة، الأطفال، الدافعية،
 
 ## المراجع
 
-- Mol, S. E., & Bus, A. G. (2011). To read or not to read: A meta-analysis of print exposure from infancy to early adulthood. Psychological Bulletin, 137(2), 267–296. https://psycnet.apa.org:443/doi/10.1037/a0021890
-- van Bergen, E., Vasalampi, K., & Torppa, M. (2021). How are practice and performance related? Development of reading from age 5 to 15. Reading Research Quarterly, 56(3), 415–434. https://psycnet.apa.org/record/2020-23380-001
-- Sénéchal, M., & Young, L. (2008). The effect of family literacy interventions on children's acquisition of reading from kindergarten to grade 3: A meta-analytic review. Review of Educational Research, 78(4), 880–907. https://eric.ed.gov/?id=EJ896380
-- Gambrell, L. B. (2011). Seven rules of engagement: What's most important to know about motivation to read. The Reading Teacher, 65(3), 172–178. https://www.researchgate.net/publication/260328427_Seven_Rules_Of_Engagement_What's_Most_Important_to_Know_About_Motivation_to_Read
+- Mol, S. E., & Bus, A. G. (2011). [To read or not to read: A meta-analysis of print exposure from infancy to early adulthood](https://psycnet.apa.org/doi/10.1037/a0021890). Psychological Bulletin, 137(2), 267–296.
+- van Bergen, E., Vasalampi, K., & Torppa, M. (2021). [How are practice and performance related? Development of reading from age 5 to 15](https://psycnet.apa.org/record/2020-23380-001). Reading Research Quarterly, 56(3), 415–434.
+- Sénéchal, M., & Young, L. (2008). [The effect of family literacy interventions on children's acquisition of reading from kindergarten to grade 3: A meta-analytic review](https://eric.ed.gov/?id=EJ896380). Review of Educational Research, 78(4), 880–907.
+- Gambrell, L. B. (2011). [Seven rules of engagement: What's most important to know about motivation to read](https://www.researchgate.net/publication/260328427_Seven_Rules_Of_Engagement_What's_Most_Important_to_Know_About_Motivation_to_Read). The Reading Teacher, 65(3), 172–178.

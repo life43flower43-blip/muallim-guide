@@ -15,7 +15,7 @@ tags: الانتقال السكني، التأقلم، الأمان النفسي
 
 دراسة بريطانية طولية لتيم موريس وزملائه عام 2017 استخدمت بيانات فوج ولادة كبير وحاولت فصل أثر الانتقال نفسه عن أحداث الحياة الكبرى المصاحبة. وجدوا أن فروقًا سابقة بين الأسر المنتقلة وغير المنتقلة تفسر جزءًا كبيرًا من الارتباط، وأن أثرًا داخل الفرد بقي يشير إلى ضرر محتمل لاحق في الصحة النفسية، مع تباين واضح في استجابة الأطفال. تقسيم الأطفال إلى منتقلين ومستقرين تبسيط مخل كما قال الباحثون. طفلان في البيت نفسه قد يعيشان الانتقال نفسه بصورتين مختلفتين تمامًا.
 
-ودراسة أسترالية تابعت 403 أسر وجدت أن الانتقال مرتين أو أكثر قبل عمر السنتين ارتبط بمشكلات داخلية أعلى في عمر التاسعة، بينما لم ترتبط انتقالات الفترات اللاحقة بالمشكلات الداخلية، ولم يظهر أثر للعدد الكلي للانتقالات. عينة واحدة وسياق واحد، فلا تعمم بحذر زائد. لكنها تذكّر بأن الرضيع يحتاج ثبات الوجوه والإيقاع اليومي أكثر من حاجته إلى غرفة أجمل.
+ودراسة أسترالية تابعت 403 أسر وجدت أن الانتقال مرتين أو أكثر قبل عمر السنتين ارتبط بمشكلات داخلية أعلى في عمر التاسعة، بينما لم ترتبط انتقالات الفترات اللاحقة بالمشكلات الداخلية، ولم يظهر أثر للعدد الكلي للانتقالات. عينة واحدة وسياق واحد، فلا تعمّم. لكنها تذكّر بأن الرضيع يحتاج ثبات الوجوه والإيقاع اليومي أكثر من حاجته إلى غرفة أجمل.
 
 أحدث الأدلة يقلب الصورة جزئيًا. حلل ريكاردو فالينتي وسيرجي فيدال عام 2026 بيانات فوج بريطاني من الولادة إلى الرابعة والثلاثين، فوجدا أن الانتقالات المتكررة ليست ضارة بذاتها. ظهرت العواقب السلبية أساسًا حين رافق الانتقالَ هبوطٌ في المكانة الاجتماعية للأسرة، بينما ارتبط تغيير سكني معتدل مع صعود اجتماعي بشعور أقوى بالسيطرة في المراهقة وصحة نفسية أفضل لاحقًا. اتجاه الانتقال أهم من عدده. بيت تنتقل إليه أسرتك وهي تصعد يروي للطفل قصة مختلفة عن بيت تصل إليه وهي تنكسر.
 
@@ -43,7 +43,7 @@ tags: الانتقال السكني، التأقلم، الأمان النفسي
 
 ## المراجع
 
-- Simsek, M., Costa, R., & de Valk, H. A. G. (2021). Childhood residential mobility and health outcomes: A meta-analysis. Health & Place, 71, 102650. https://pubmed.ncbi.nlm.nih.gov/34428708/
-- Morris, T., Manley, D., Northstone, K., & Sabel, C. E. (2017). How do moving and other major life events impact mental health? A longitudinal analysis of UK children. Health & Place, 46, 257–266. https://repository.tudelft.nl/file/File_98840568-0e0a-44f4-961c-7aaf2beaa9fe
-- Rumbold, A. R., et al. (2012). The effects of house moves during early childhood on child mental health at age 9 years. BMC Public Health, 12, 583. https://pmc.ncbi.nlm.nih.gov/articles/PMC3490785/
-- Valente, R., & Vidal, S. (2026). Moving homes, changing perspectives: How residential and social mobility in childhood shape locus of control and adult mental health. Social Science Research, 133, 103272. https://ddd.uab.cat/pub/artpub/2026/322222/1-s2.0-s0049089x25001334-main.pdf
+- Simsek, M., Costa, R., & de Valk, H. A. G. (2021). [Childhood residential mobility and health outcomes: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/34428708/). Health & Place, 71, 102650.
+- Morris, T., Manley, D., Northstone, K., & Sabel, C. E. (2017). [How do moving and other major life events impact mental health? A longitudinal analysis of UK children](https://repository.tudelft.nl/file/File_98840568-0e0a-44f4-961c-7aaf2beaa9fe). Health & Place, 46, 257–266.
+- Rumbold, A. R., et al. (2012). [The effects of house moves during early childhood on child mental health at age 9 years](https://pmc.ncbi.nlm.nih.gov/articles/PMC3490785/). BMC Public Health, 12, 583.
+- Valente, R., & Vidal, S. (2026). [Moving homes, changing perspectives: How residential and social mobility in childhood shape locus of control and adult mental health](https://ddd.uab.cat/pub/artpub/2026/322222/1-s2.0-s0049089x25001334-main.pdf). Social Science Research, 133, 103272.

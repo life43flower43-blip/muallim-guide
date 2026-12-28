@@ -50,10 +50,7 @@ tags: اللعب الحر، اللعب غير الموجه، المهارات ا
 
 ## المراجع
 
-Ginsburg, K. R., & American Academy of Pediatrics Committee on Communications. (2007). [The importance of play in promoting healthy child development and maintaining strong parent-child bonds](https://pubmed.ncbi.nlm.nih.gov/17200287/). Pediatrics.
-
-Barker, J. E., et al. (2014). [Less-structured time in children's daily lives predicts self-directed executive functioning](https://pmc.ncbi.nlm.nih.gov/articles/PMC4060299/). Frontiers in Psychology.
-
-Brussoni, M., et al. (2015). [What is the relationship between risky outdoor play and health in children? A systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC4483710/). International Journal of Environmental Research and Public Health.
-
-Mahoney, J. L., Larson, R. W., & Eccles, J. S. (2006). [Organized activity participation, positive youth development, and the over-scheduling hypothesis](https://eric.ed.gov/?id=ed521752). Social Policy Report.
+- Ginsburg, K. R., & American Academy of Pediatrics Committee on Communications. (2007). [The importance of play in promoting healthy child development and maintaining strong parent-child bonds](https://pubmed.ncbi.nlm.nih.gov/17200287/). Pediatrics.
+- Barker, J. E., et al. (2014). [Less-structured time in children's daily lives predicts self-directed executive functioning](https://pmc.ncbi.nlm.nih.gov/articles/PMC4060299/). Frontiers in Psychology.
+- Brussoni, M., et al. (2015). [What is the relationship between risky outdoor play and health in children? A systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC4483710/). International Journal of Environmental Research and Public Health.
+- Mahoney, J. L., Larson, R. W., & Eccles, J. S. (2006). [Organized activity participation, positive youth development, and the over-scheduling hypothesis](https://eric.ed.gov/?id=ed521752). Social Policy Report.

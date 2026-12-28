@@ -6,7 +6,7 @@ date: 2027-10-26
 category: علم النفس
 tags: الامتنان، العرفان، الأطفال، التربية الإيجابية، المشاعر
 ---
-يقول الطفل شكرًا بصوت واضح، ثم يطلب لعبة أخرى بعد دقيقة. هل هذا امتنان؟ الكلمة مهمة كأدب اجتماعي، لكنها لا تخبرنا وحدهـا بما فهمه الطفل. الامتنان الأعمق يحتاج أن يدرك أن شخصًا اختار أن يساعده، وبذل وقتًا أو جهدًا، وأن ما حصل عليه له قيمة.
+يقول الطفل شكرًا بصوت واضح، ثم يطلب لعبة أخرى بعد دقيقة. هل هذا امتنان؟ الكلمة مهمة كأدب اجتماعي، لكنها لا تخبرنا وحدها بما فهمه الطفل. الامتنان الأعمق يحتاج أن يدرك أن شخصًا اختار أن يساعده، وبذل وقتًا أو جهدًا، وأن ما حصل عليه له قيمة.
 
 لذلك لا تتوقع من طفل في الرابعة ما تتوقعه من طفل في العاشرة. الصغير يقلد الكلمة ويربطها بالموقف. الأكبر يبدأ في قراءة النية والكلفة، ويعبر عن الشكر بكلمات أو فعل يرد الجميل.
 
@@ -54,12 +54,8 @@ tags: الامتنان، العرفان، الأطفال، التربية الإ
 
 ## المراجع
 
-Nelson, J. A., & Freitas, L. B. L. (2013). [Preschool-aged children's understanding of gratitude: relations with emotion and mental state knowledge](https://pmc.ncbi.nlm.nih.gov/articles/PMC5224866/). British Journal of Developmental Psychology.
-
-Froh, J. J., Sefick, W. J., & Emmons, R. A. (2008). [Counting blessings in early adolescents: an experimental study of gratitude and subjective well-being](https://pubmed.ncbi.nlm.nih.gov/19083358/). Journal of School Psychology.
-
-Froh, J. J., et al. (2014). [Nice thinking! An educational intervention that teaches children to think gratefully](https://psycnet.apa.org/record/2014-26971-003). School Psychology Review.
-
-Renshaw, T. L., & Olinger Steeves, R. M. (2016). [What good is gratitude in youth and schools? A systematic review and meta-analysis of correlates and intervention outcomes](https://psycnet.apa.org/record/2016-04979-001). Psychology in the Schools.
-
-Freitas, L. B. L., et al. (2021). [Assessing variations in the expression of gratitude in youth: a three-cohort replication in southern Brazil](https://psycnet.apa.org/record/2019-37632-001). Current Psychology.
+- Nelson, J. A., & Freitas, L. B. L. (2013). [Preschool-aged children's understanding of gratitude: relations with emotion and mental state knowledge](https://pmc.ncbi.nlm.nih.gov/articles/PMC5224866/). British Journal of Developmental Psychology.
+- Froh, J. J., Sefick, W. J., & Emmons, R. A. (2008). [Counting blessings in early adolescents: an experimental study of gratitude and subjective well-being](https://pubmed.ncbi.nlm.nih.gov/19083358/). Journal of School Psychology.
+- Froh, J. J., et al. (2014). [Nice thinking! An educational intervention that teaches children to think gratefully](https://psycnet.apa.org/record/2014-26971-003). School Psychology Review.
+- Renshaw, T. L., & Olinger Steeves, R. M. (2016). [What good is gratitude in youth and schools? A systematic review and meta-analysis of correlates and intervention outcomes](https://psycnet.apa.org/record/2016-04979-001). Psychology in the Schools.
+- Freitas, L. B. L., et al. (2021). [Assessing variations in the expression of gratitude in youth: a three-cohort replication in southern Brazil](https://psycnet.apa.org/record/2019-37632-001). Current Psychology.
