@@ -23,7 +23,7 @@ export function GoogleIcon({ className = "h-5 w-5" }: { className?: string }) {
 
 
 /** onDone يُستدعى قبل الدخول (مثلًا لإنهاء شاشة البداية فلا تعود بعد الدخول) */
-export default function AuthPanel({ label = "المتابعة بحساب Google", onDone, initialMode = "signup" }: { label?: string; onDone?: () => void; initialMode?: "signup" | "login" }) {
+export default function AuthPanel({ label = "المتابعة بحساب Google", onDone, initialMode = "signup", next }: { label?: string; onDone?: () => void; initialMode?: "signup" | "login"; next?: string }) {
   const [google, setGoogle] = useState(false);
   // آخر بريد دخلت به يبقى محفوظًا على الجهاز، فإن كان موجودًا تفتح الصفحة على «دخول»
   const [mode, setMode] = useState<"signup" | "login">(initialMode);
@@ -70,7 +70,7 @@ export default function AuthPanel({ label = "المتابعة بحساب Google"
       } catch {}
       onDone?.();
       // العودة نفسها التي تتبع دخول Google: رسالة، ثم نقل بيانات الجهاز إلى الحساب
-      window.location.href = "/app?login=success";
+      window.location.href = `${next ?? "/app"}?login=success`;
     } catch {
       setError("تعذّر الاتصال، تحقق من الإنترنت");
       setBusy(false);
@@ -84,7 +84,7 @@ export default function AuthPanel({ label = "المتابعة بحساب Google"
       {google && (
         <>
           <a
-            href="/api/auth/google"
+            href={next ? `/api/auth/google?next=${encodeURIComponent(next)}` : "/api/auth/google"}
             onClick={() => onDone?.()}
             className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-[20px] border border-[#D6E6DE] bg-white px-4 text-base font-bold text-foreground transition-colors hover:bg-[#F3F8F5] dark:bg-card dark:text-foreground"
           >
