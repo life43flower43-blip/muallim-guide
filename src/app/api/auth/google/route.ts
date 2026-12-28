@@ -7,6 +7,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { cookies } from 'next/headers'
 import { requestOrigin } from '@/lib/request-origin'
 import { STATE_COOKIE_NAME } from '@/lib/auth'
+import { NEXT_COOKIE, safeNext } from '@/lib/next-path'
 
 const STATE_TTL_SECONDS = 10 * 60
 
@@ -30,6 +31,10 @@ export async function GET(request: NextRequest) {
     maxAge: STATE_TTL_SECONDS,
     path: '/',
   })
+  // الصفحة التي طلبت الدخول (الكتب فقط)، وإلا عاد إلى التطبيق
+  const next = safeNext(request.nextUrl.searchParams.get('next'))
+  if (next) cookieStore.set(NEXT_COOKIE, next, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', maxAge: STATE_TTL_SECONDS, path: '/' })
+  else cookieStore.delete(NEXT_COOKIE)
 
   const params = new URLSearchParams({
     client_id: clientId,

@@ -35,6 +35,8 @@ model User {
   gemMigrationFlags GemMigrationFlag[]
   reviewItems       ReviewItem[]
   progress          UserProgress?
+  bookAccess        BookAccess[]
+  bookOrders        BookOrder[]
 }
 
 // يربط المستخدم بحساب Google (مستخدم واحد يمكن أن يربط أكثر من مزوّد)
@@ -227,4 +229,42 @@ model BookletVote {
   voter   String
   stars   Int
   @@id([booklet, voter])
+}
+
+/// كتاب تفاعلي للبيع: السعر وطريقة الدفع تكتبهما صاحبة الموقع في /books/manage، والنصّ الكامل هنا لا في ملفات الموقع
+model Book {
+  id       String    @id // phrasal-verbs
+  open     Boolean   @default(false) // هل الشراء مفتوح
+  price    String    @default("")
+  payNote  String    @default("") // طريقة الدفع كما يراها المشتري
+  content  String    @default("")
+  fileAt   DateTime?
+}
+
+/// من يملك الكتاب
+model BookAccess {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  source    String   @default("order") // order | gift | payment
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+}
+
+/// طلب شراء ينتظر تأكيد الدفع
+model BookOrder {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  note      String   @default("") // ما كتبه المشتري ليُعرف دفعه
+  status    String   @default("pending") // pending | done | refused
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([status])
 }
