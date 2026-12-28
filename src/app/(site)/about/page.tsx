@@ -7,7 +7,7 @@ import { SITE_URL, courseList, publicBank } from "@/lib/public-bank";
 import { allArticles } from "@/lib/articles";
 import { ad } from "@/lib/arabic";
 import { Crumbs } from "@/components/site/Blocks";
-import { AUTHOR } from "@/lib/editorial";
+import { AUTHOR, REVIEWER } from "@/lib/editorial";
 
 export const metadata: Metadata = withOg({
   title: "من نحن | تربوي",
@@ -81,7 +81,7 @@ export default function About() {
       <section className="mt-12 grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="font-display text-[23px] font-extrabold text-[#14302A]">كيف نكتب المحتوى</h2>
-          <p className="mt-3 text-[15.5px] leading-8 text-[#4A6158]">المحتوى التربوي الجيد ليس قائمة تعريفات. هذه المبادئ التي نلتزم بها في كل ما ننشره في الموقع والتطبيق. <Link href="/editorial-policy" className="font-bold text-[#136F5C]">التفاصيل في سياسة التحرير</Link>.</p>
+          <p className="mt-3 text-[15.5px] leading-8 text-[#4A6158]">المحتوى التربوي الجيد ليس قائمة تعريفات. هذه المبادئ التي نلتزم بها في كل ما ننشره في الموقع والتطبيق.</p>
         </div>
         <ul className="divide-y divide-[#EEF3F0] rounded-2xl border border-[#E2ECE6] bg-white">
           {PRINCIPLES.map(({ icon: Icon, t, d }) => (
@@ -94,6 +94,15 @@ export default function About() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="content-policy" className="mt-12 scroll-mt-24">
+        <h2 className="font-display text-[23px] font-extrabold text-[#14302A]">كيف نعد المحتوى</h2>
+        <div className="mt-3 space-y-3 text-[15.5px] leading-8 text-[#4A6158]">
+          <p>نعد المقالات وشروح المفاهيم والأسئلة بمساعدة أدوات الذكاء الاصطناعي، تحت إشراف {AUTHOR.name} التي تحدد الموضوعات وتشرف على المحتوى.{REVIEWER ? ` ويراجعه ${REVIEWER.name}، ${REVIEWER.title}.` : ""}</p>
+          <p>نعتمد على الكتب والدراسات المعروفة في علم النفس التربوي والقياس والتقويم وطرق التدريس، وعلى الأدلة التي تنشرها الجهات الرسمية، ونذكر المراجع في نهاية المقالات. ولا ننشر رقمًا أو موعدًا إلا إذا وجدناه في مصدر واضح. ولأن المواعيد والرسوم والشروط تتغير، تأكد منها دائمًا من الجهة الرسمية.</p>
+          <p>تربوي موقع مستقل، لا يتبع أي جهة رسمية أو جهة تنظم اختبارات المعلمين. والأسئلة هنا للتدريب، وليست أسئلة الاختبارات الرسمية.</p>
+        </div>
       </section>
 
       <section className="mt-12 rounded-2xl border border-[#E2ECE6] bg-white p-6 sm:p-8">

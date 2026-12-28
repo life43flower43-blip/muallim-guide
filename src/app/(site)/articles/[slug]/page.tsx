@@ -263,7 +263,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )}
           <p className="mt-4 text-[13px] leading-7 text-[#6B8077]">
             {REVIEWER ? <>راجعه: {REVIEWER.name}، {REVIEWER.title}. </> : null}
-            <Link href="/editorial-policy" className="font-bold text-[#136F5C]">كيف نعد المحتوى ونراجعه</Link>. لاحظت خطأ؟ <Link href="/contact" className="font-bold text-[#136F5C]">أخبرنا</Link>.
+            <Link href="/about#content-policy" className="font-bold text-[#136F5C]">كيف نعد المحتوى ونراجعه</Link>. لاحظت خطأ؟ <Link href="/contact" className="font-bold text-[#136F5C]">أخبرنا</Link>.
           </p>
 
           {a.tags.length > 0 && (
