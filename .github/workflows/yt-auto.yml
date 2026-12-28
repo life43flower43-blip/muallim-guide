@@ -7,7 +7,7 @@ on:
         required: false
         default: ""
       force:
-        description: "اكتبي 1 لرفع الفيديوهات التالية إلى يوتيوب بحالة خاص (مسودة) فورًا"
+        description: "اكتبي 1 لرفع الفيديوهات التالية بحالة خاص (مسودة) فورًا، واتركيه فارغًا للنشر اليومي"
         required: false
         default: ""
       count:

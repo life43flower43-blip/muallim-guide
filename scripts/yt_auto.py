@@ -1,5 +1,6 @@
-"""رفع الفيديو التالي من الطابور إلى يوتيوب بموعد نشر ثابت: ٣ فيديوهات يوميًا (٦:٣٠ و٨:٠٠ و٩:٠٠ مساءً بتوقيت السعودية).
-يرفع قبل الموعد بنحو نصف ساعة مجدولًا، ويتخطى المكرر، ولا يعمل إلا إذا وُجد الملف go في الفرع yt-state."""
+"""ينشر فيديو واحدًا علنيًا كل يوم على يوتيوب (نحو ٦:٣٠ مساءً بتوقيت السعودية): المسودات أولًا، ثم التالي من الطابور.
+كلاودفلير يشغّله أربع مرات مساءً: الأولى تنشر، والبقية محاولات احتياطية لا تفعل شيئًا إن نُشر فيديو اليوم.
+التشغيل اليدوي (force=1) يرفع التالي مسودة خاصة. يتخطى المكرر، ولا يعمل إلا إذا وُجد الملف go في الفرع yt-state."""
 import json, os, subprocess, sys
 
 def sh(*a, **k):
@@ -53,8 +54,6 @@ def show(name):
 if show("go") is None:
     print("الرفع التلقائي غير مفعّل"); sys.exit(0)
 import re, time, datetime as dt
-
-SLOTS = [(15, 30), (16, 0), (17, 0)]  # بتوقيت UTC = ٦:٣٠ و٧:٠٠ و٨:٠٠ مساءً بتوقيت السعودية
 
 # محاور قوائم التشغيل: أول محور تطابق كلمة من وسومه
 AXES = [
@@ -116,19 +115,34 @@ def make_hashtags(tags):
 
 now = dt.datetime.now(dt.timezone.utc)
 used = set(json.loads(show("slots") or "[]"))
-def next_slot(force):
-    # التشغيل يتم قبل الموعد بأربع دقائق تقريبًا (مهلة التشغيل والرفع) فيظهر الفيديو في وقته: لا نرفع إلا إذا كان أقرب موعد غير مستخدم خلال ست دقائق (أو أي موعد غير مستخدم عند التشغيل القسري)
-    base = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    c = [(abs((base.replace(hour=h, minute=m) - now).total_seconds()) / 60, base.replace(hour=h, minute=m)) for h, m in SLOTS]
-    for gap, t in sorted(c):
-        key = t.strftime("%Y-%m-%d@%H:%M")
-        if key in used: continue
-        if force or gap <= 6: return t, key
-        return None, None
-    return None, None
-if not os.environ.get("FORCE"):
-    print("وضع المسودات: لا رفع تلقائي بالمواعيد؛ يُرفع فقط بالتشغيل اليدوي"); sys.exit(0)
-slot = now; slot_key = now.strftime("%Y-%m-%d@draft")
+force = bool(os.environ.get("FORCE"))
+today = now.strftime("%Y-%m-%d")
+slot = now; slot_key = today + "@daily"
+if not force:
+    if slot_key in used:
+        print("نُشر فيديو اليوم من قبل"); sys.exit(0)
+    # المسودات أولًا: تُنشر واحدة وينتهي عمل اليوم، وما نشرته صاحبة القناة أو حذفته يُتخطى
+    ids0 = json.loads(show("ids") or "{}")
+    drafts = sorted((k for k, v in ids0.items() if v.get("draft")), key=int)
+    if drafts:
+        r = sh(sys.executable, "scripts/yt_publish_one.py", *[ids0[k]["yt"] for k in drafts])
+        print(r.stdout, end="")
+        if r.returncode != 0:
+            print(r.stderr[-300:], file=sys.stderr); sys.exit(1)
+        res = json.loads(r.stdout.strip().splitlines()[-1])
+        for k in drafts:
+            st = res["seen"].get(ids0[k]["yt"])
+            if st == "missing": del ids0[k]
+            elif st in ("public", "published"):
+                ids0[k].pop("draft")
+                if st == "published": ids0[k]["date"] = today
+        files = {"ids": json.dumps(ids0, ensure_ascii=False)}
+        if res["published"]: files["slots"] = json.dumps(sorted(used | {slot_key})[-60:])
+        p = state_commit(files, "نُشرت مسودة" if res["published"] else "تحديث المسودات")
+        if p.returncode != 0:
+            print("تعذر حفظ الحالة", p.stderr[-200:], file=sys.stderr); sys.exit(1)
+        if res["published"]: sys.exit(0)
+        sh("git", "fetch", "-q", "origin", "+yt-state:refs/remotes/origin/yt-state")
 
 n = int(show("pointer") or "0")
 q = json.load(open("yt/queue.json", encoding="utf-8"))
@@ -166,7 +180,7 @@ if w.returncode == 0:
         ts = max(2.0, ta / 1.1 + 2 - 1.2)
         thumb = f"/tmp/thumb{vid}.jpg"
         if sh("ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ts:.2f}", "-i", path, "-frames:v", "1", "-q:v", "3", thumb).returncode != 0: thumb = ""
-env = dict(os.environ, PRIVACY="private",
+env = dict(os.environ, PRIVACY="private" if force else "public",
            THUMB=thumb, AXIS=axis_of(x["tags"]), PLAYLISTS=show("playlists") or "{}")
 r = subprocess.run([sys.executable, "scripts/yt_upload.py", path, t, desc], env=env, capture_output=True, text=True)
 print(r.stdout, end="")
@@ -176,11 +190,13 @@ if r.returncode != 0:
 ids = json.loads(show("ids") or "{}")
 mm = re.search(r"المعرّف: (\S+)", r.stdout)
 if mm:
-    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": slot.strftime("%Y-%m-%d"), "draft": 1}
+    ids[str(vid)] = {"yt": mm.group(1), "d": "PT%dS" % round(d), "date": today, **({"draft": 1} if force else {})}
 pl = json.loads(show("playlists") or "{}")
 for ln in r.stdout.splitlines():
     m2 = re.match(r"قائمة جديدة: (.+) = (\S+)", ln)
     if m2: pl[m2.group(1)] = m2.group(2)
+if not force: used.add(slot_key)
 p = state_commit({"done": json.dumps(sorted(done | {vid})), "slots": json.dumps(sorted(used)[-60:]),
                   "ids": json.dumps(ids, ensure_ascii=False), "playlists": json.dumps(pl, ensure_ascii=False)}, f"رُفع v{vid}")
 print("رُفع v%s" % vid, p.stderr[-200:])
+if p.returncode != 0: sys.exit(1)
