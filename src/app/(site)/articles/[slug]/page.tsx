@@ -177,7 +177,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           {AUTHOR.name && (
             <div className="mt-3 flex items-start gap-3 text-[13.5px] leading-6 text-[#4A6158]">
               {AUTHOR.photo && <img src={AUTHOR.photo} alt={AUTHOR.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover" />}
-              <p><span className="font-bold text-[#14302A]">بقلم {AUTHOR.name}</span>{AUTHOR.role ? `، ${AUTHOR.role}` : ""}. {AUTHOR.bio ? `${AUTHOR.bio} ` : ""} <Link href="/about" className="font-bold text-[#136F5C]">من نحن</Link></p>
+              <p><Link href="/about" className="font-bold text-[#14302A] hover:underline">بقلم {AUTHOR.name}</Link>{AUTHOR.role ? `، ${AUTHOR.role}` : ""}{AUTHOR.bio ? `. ${AUTHOR.bio}` : ""}</p>
             </div>
           )}
           <p className="mt-3 border-s-4 ps-4 text-[17px] leading-8 text-[#3A5249]" style={{ borderColor: courseMeta(course).color }}>{a.description}</p>
