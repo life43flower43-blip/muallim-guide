@@ -1,0 +1,342 @@
+{
+"license-exam-situational-questions": [
+"R104"
+],
+"jigsaw-strategy": [
+"NC030",
+"D1807",
+"D1478"
+],
+"iep-individual-plan": [
+"N302",
+"N301"
+],
+"ausubel-meaningful-learning": [
+"D1218",
+"G202",
+"D1274"
+],
+"test-blueprint": [
+"D1684",
+"D1683",
+"D1682"
+],
+"shy-students": [
+"P202"
+],
+"inquiry-based-learning": [
+"D1271",
+"C110"
+],
+"student-self-assessment": [
+"C287",
+"D1527"
+],
+"skinner-operant-conditioning": [
+"C061",
+"D1209"
+],
+"professional-learning-communities": [
+"C253",
+"C252"
+],
+"play-based-learning": [
+"D1512"
+],
+"information-processing": [
+"D1234"
+],
+"action-research": [
+"N310",
+"N311",
+"N307"
+],
+"learned-helplessness": [
+"D1249"
+],
+"digital-citizenship": [
+"NC039",
+"C497"
+],
+"reading-comprehension-strategies": [
+"D1808",
+"D2105"
+],
+"praise-vs-rewards": [
+"D1483"
+],
+"perfectionism-students": [
+"P203",
+"D1264"
+],
+"metacognition-students": [
+"D1245",
+"D1240"
+],
+"reflective-teaching": [
+"N511"
+],
+"erikson-stages": [
+"D1328"
+],
+"portfolio-assessment": [
+"C092",
+"C091",
+"D1644"
+],
+"gamification-classroom": [
+"C129"
+],
+"autism-classroom": [
+"N206",
+"D1005",
+"N201"
+],
+"sleep-children": [
+"C076"
+],
+"license-exam-day": [
+"D1757"
+],
+"constructivism-classroom": [
+"C066",
+"D1226"
+],
+"positive-discipline": [
+"D1207",
+"C167",
+"NC033"
+],
+"first-days-anxiety": [
+"D1006",
+"D963"
+],
+"norm-criterion-referenced": [
+"C290"
+],
+"academic-failure": [
+"D1246",
+"D1244"
+],
+"emotion-regulation-children": [
+"D1120"
+],
+"lesson-closure": [
+"C098"
+],
+"school-refusal": [
+"D963",
+"D1006"
+],
+"ai-lesson-prep": [
+"D1832",
+"A804"
+],
+"friendship-skills-children": [
+"D2069"
+],
+"dyslexia-classroom": [
+"N108",
+"D1260"
+],
+"multiple-intelligences-gardner": [
+"D1303",
+"C049",
+"D1913"
+],
+"maslow-hierarchy-classroom": [
+"C078"
+],
+"special-education-inclusion-exam": [
+"N101"
+],
+"professional-knowledge-effective-practice": [
+"N512",
+"P304"
+],
+"flipped-classroom": [
+"D1273",
+"C230"
+],
+"adhd-classroom": [
+"D1004",
+"D1262",
+"N116"
+],
+"cognitive-load-theory": [
+"NC007",
+"D1235"
+],
+"test-item-analysis": [
+"D1695",
+"D1694",
+"D1696"
+],
+"essay-questions": [
+"D1627",
+"D1672",
+"D1673"
+],
+"wait-time-questioning": [
+"D1787"
+],
+"rubric-design": [
+"C091",
+"D1516"
+],
+"growth-mindset": [
+"D1244"
+],
+"bloom-taxonomy-revised": [
+"NC012",
+"D1461"
+],
+"national-identity-classroom": [
+"C114"
+],
+"professional-development-plan": [
+"N511",
+"C252",
+"C251"
+],
+"teacher-ethics-situations": [
+"N318",
+"D1783"
+],
+"school-community-partnership": [
+"L122",
+"C199",
+"N501"
+],
+"language-skills-teacher-exam": [
+"N702"
+],
+"21st-century-skills": [
+"D2084"
+],
+"effective-feedback": [
+"D1275",
+"D2097"
+],
+"cooperative-learning": [
+"D1807",
+"C181"
+],
+"authentic-assessment": [
+"D1713",
+"D1712"
+],
+"ai-homework-design": [
+"N804"
+],
+"bullying-teacher-plan": [
+"C507"
+],
+"critical-thinking": [
+"D953",
+"D1423",
+"D1984"
+],
+"student-motivation": [
+"D1248",
+"D1483"
+],
+"study-methods-research": [
+"D2035"
+],
+"lesson-plan-steps": [
+"D1779",
+"C098"
+],
+"negative-reinforcement": [
+"D1207"
+],
+"higher-order-questions": [
+"D1670",
+"D1660"
+],
+"active-learning-crowded-class": [
+"D1266",
+"C180"
+],
+"project-based-learning": [
+"C265",
+"D1514"
+],
+"zpd-scaffolding": [
+"D925",
+"C064",
+"D1228"
+],
+"parents-communication": [
+"N502"
+],
+"adolescent-students": [
+"D924",
+"D994"
+],
+"graphic-organizers": [
+"D1269"
+],
+"writing-objectives": [
+"D1467",
+"D1465"
+],
+"differentiated-instruction": [
+"D1001",
+"C268",
+"D1257"
+],
+"validity-reliability": [
+"D1311",
+"D1629"
+],
+"writing-mcq": [
+"D1653",
+"D1657",
+"D1658"
+],
+"bandura-social-learning": [
+"C065",
+"D1211",
+"NC008"
+],
+"gifted-students": [
+"D1258",
+"N215",
+"N218"
+],
+"inclusive-classroom": [
+"N102",
+"N106"
+],
+"piaget-stages": [
+"D1223",
+"D1225",
+"D922"
+],
+"formative-assessment-tools": [
+"C282",
+"D1603"
+],
+"first-year-classroom": [
+"D1814",
+"C099"
+],
+"pavlov-classical-conditioning": [
+"C059",
+"D1204"
+],
+"thorndike-laws": [
+"C060",
+"D1206"
+],
+"gagne-nine-events": [
+"D1407",
+"D1409",
+"D1405"
+],
+"rogers-humanistic": [
+"D1332"
+]
+}

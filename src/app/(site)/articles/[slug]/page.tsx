@@ -25,6 +25,9 @@ import { ARTICLE_COVERS } from "@/lib/article-covers";
 import { ARTICLE_VIDEOS, YT_VIDEOS } from "@/lib/article-videos";
 import ReadProgress from "@/components/site/ReadProgress";
 import { withConceptLinks, conceptIdsInText } from "@/lib/concept-links";
+import { articleQuiz, articleBooklet } from "@/lib/article-practice";
+import dynamic from "next/dynamic";
+const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
 // التاريخ مع المنطقة الزمنية (توقيت مكة) كما تشترط جوجل في بيانات الفيديو
@@ -113,6 +116,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const byId = new Map(bank.concepts.map((c) => [c.id, c]));
   const lessonIds = conceptIdsInText(a.body, 6);
   const lessons = [...lessonIds.map((id) => byId.get(id)!).filter(Boolean), ...bank.concepts.filter((c) => c.courseId === course && !lessonIds.includes(c.id))].slice(0, 6);
+  // ثلاثة أسئلة عن مفاهيم المقال نفسه، وملزمة صاحب النظرية إن وُجدت
+  const quiz = articleQuiz(a.slug);
+  const booklet = articleBooklet(a);
   // نص المقال يُقسم عند عنوان في منتصفه، ليوضع إعلان بين الجزأين
   const fullMd = withCoverInside(withConceptLinks(withInternalLinks(a, all)), a.slug, a.title);
   const h2At = [...fullMd.matchAll(/\n## /g)].map((m) => m.index!);
@@ -228,6 +234,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 ))}
               </ul>
             </section>
+          )}
+
+          {quiz.length > 0 && (
+            <section className="mt-9">
+              <h2 className="mb-3 font-display text-[21px] font-extrabold text-[#14302A]">اختبر فهمك</h2>
+              <QuizRunner questions={quiz} title="اختبر فهمك" />
+            </section>
+          )}
+          {booklet && (
+            <Link href={`/booklets/${booklet.id}`} className="mt-5 block rounded-2xl border border-[#C5E5DF] bg-[#F7FAF8] p-5 hover:border-[#136F5C]">
+              <span className="block font-display text-[18px] font-extrabold text-[#14302A]">{booklet.title}</span>
+              <span className="mt-1 block text-[14.5px] leading-7 text-[#4A6158]">{booklet.short}</span>
+              <span className="mt-2 block text-[14.5px] font-bold text-[#136F5C]">افتح الملزمة وحمّلها مجانًا</span>
+            </Link>
           )}
 
           <HelpfulVote id={a.slug} />
