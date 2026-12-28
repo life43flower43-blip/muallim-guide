@@ -98,6 +98,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const headTitle = a.title.split(":")[0].trim();
   const heads = a.body.split("\n").filter((l) => l.startsWith("## ")).map((l) => l.slice(3).trim());
   let hi = 0;
+  // مراجع المقال المكتوبة في نصّه تُغني عن القائمة القديمة، فلا تظهر قائمتان
+  const ownRefs = a.body.split(/\n## المراجع\s*\n/)[1];
+  const refs = ownRefs ? ownRefs.split("\n").filter((l) => l.startsWith("- ")).map((l) => l.slice(2).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")) : ARTICLE_REFS[a.slug] ?? [];
   const path = `/articles/${a.slug}`;
   const all = allArticles();
   // ذات الصلة: الأكثر اشتراكًا في الوسوم، ثم التصنيف نفسه
@@ -126,7 +129,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       description: a.description,
       datePublished: a.date,
       dateModified: a.updated,
-      ...(ARTICLE_REFS[a.slug] ? { citation: ARTICLE_REFS[a.slug] } : {}),
+      ...(refs.length ? { citation: refs } : {}),
       inLanguage: "ar",
       keywords: a.tags.join("، "),
       articleSection: a.category,
@@ -230,11 +233,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <HelpfulVote id={a.slug} />
 
           {/* المراجع ومن راجع المحتوى */}
-          {(ARTICLE_REFS[a.slug]?.length ?? 0) > 0 && (
+          {!ownRefs && refs.length > 0 && (
             <section className="mt-8 rounded-2xl bg-[#F7FAF8] p-5">
               <h2 className="font-display text-[17px] font-extrabold text-[#14302A]">المراجع</h2>
               <ol className="mt-2 list-decimal space-y-1.5 ps-5 text-[13.5px] leading-7 text-[#4A6158]">
-                {ARTICLE_REFS[a.slug].map((r) => <li key={r} dir="auto" className="text-start">{r}</li>)}
+                {refs.map((r) => <li key={r} dir="auto" className="text-start">{r}</li>)}
               </ol>
             </section>
           )}
