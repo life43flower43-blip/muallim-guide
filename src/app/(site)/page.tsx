@@ -153,9 +153,9 @@ export default function Home() {
                 </Link>
                 <ul className="px-4 py-2">
                   {chs.slice(0, 8).map((ch, i) => (
-                    <li key={ch.chapter}><Link href={`/learn/${c.id}#ch-${i + 1}`} className="block py-1.5 text-[15px] text-[#24403A] hover:text-[#168477]">{chapterLabel(ch.chapter)}</Link></li>
+                    <li key={ch.chapter} className={i > 2 ? "hidden sm:block" : undefined}><Link href={`/learn/${c.id}#ch-${i + 1}`} className="block py-1.5 text-[15px] text-[#24403A] hover:text-[#168477]">{chapterLabel(ch.chapter)}</Link></li>
                   ))}
-                  {chs.length > 8 && <li><Link href={`/learn/${c.id}`} className="block py-1.5 text-[14px] font-bold" style={{ color: m.color }}>كل الفصول ←</Link></li>}
+                  {chs.length > 3 && <li className={chs.length > 8 ? undefined : "sm:hidden"}><Link href={`/learn/${c.id}`} className="block py-1.5 text-[14px] font-bold" style={{ color: m.color }}>كل الفصول ←</Link></li>}
                 </ul>
               </section>
             );
