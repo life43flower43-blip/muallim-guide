@@ -128,8 +128,11 @@ if not force:
         r = sh(sys.executable, "scripts/yt_publish_one.py", *[ids0[k]["yt"] for k in drafts])
         print(r.stdout, end="")
         if r.returncode != 0:
-            print(r.stderr[-300:], file=sys.stderr); sys.exit(1)
-        res = json.loads(r.stdout.strip().splitlines()[-1])
+            # إذن يوتيوب الحالي للرفع فقط (بلا تعديل الحالة): تبقى المسودات لصاحبة القناة، ويُرفع التالي علنيًا
+            print("تعذر نشر المسودات آليًا، ننتقل إلى الفيديو التالي:", " ".join(r.stderr.split())[:160])
+            res = {"published": None, "seen": {}}
+        else:
+            res = json.loads(r.stdout.strip().splitlines()[-1])
         for k in drafts:
             st = res["seen"].get(ids0[k]["yt"])
             if st == "missing": del ids0[k]
@@ -138,8 +141,8 @@ if not force:
                 if st == "published": ids0[k]["date"] = today
         files = {"ids": json.dumps(ids0, ensure_ascii=False)}
         if res["published"]: files["slots"] = json.dumps(sorted(used | {slot_key})[-60:])
-        p = state_commit(files, "نُشرت مسودة" if res["published"] else "تحديث المسودات")
-        if p.returncode != 0:
+        p = state_commit(files, "نُشرت مسودة" if res["published"] else "تحديث المسودات") if res["seen"] else None
+        if p and p.returncode != 0:
             print("تعذر حفظ الحالة", p.stderr[-200:], file=sys.stderr); sys.exit(1)
         if res["published"]: sys.exit(0)
         sh("git", "fetch", "-q", "origin", "+yt-state:refs/remotes/origin/yt-state")
