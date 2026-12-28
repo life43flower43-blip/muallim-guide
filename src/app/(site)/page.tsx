@@ -66,9 +66,9 @@ export default function Home() {
         <span className="absolute -start-16 -top-16 h-56 w-56 rounded-full bg-white/10" aria-hidden="true" />
         </div>
         <div className="relative max-w-2xl">
-          <h1 className="font-display text-[28px] font-extrabold leading-[1.45] sm:text-[40px]">كل ما يحتاجه المعلم العربي، في مكان واحد</h1>
-          <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للمعلمين وطلاب كليات التربية</p>
-          <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات تربوية، ومفاهيم مشروحة بأمثلة من الصف، واستعداد حقيقي لاختبارات الرخصة المهنية والتوظيف.</p>
+          <h1 className="font-display text-[28px] font-extrabold leading-[1.45] sm:text-[40px]">تعلّم كيف تتعلّم</h1>
+          <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للجميع</p>
+          <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات في التعلّم وعلم النفس والأسرة، ومفاهيم مشروحة بأمثلة من الحياة والصف، واستعداد حقيقي لاختبارات المعلمين.</p>
           <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
           <div className="mt-5 hidden gap-3 sm:grid">
             <Link prefetch={false} href="/license-guide" className="flex h-[58px] w-full items-center justify-center rounded-2xl bg-white text-[19px] font-extrabold text-[#0E4F42] shadow-lg">أستعد للرخصة</Link>
