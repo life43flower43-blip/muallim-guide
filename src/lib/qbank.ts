@@ -1,3 +1,4 @@
+import { fairOrder } from "@/lib/fair";
 import { useEffect, useState } from "react";
 import type { Concept, Course, Question } from "./types";
 
@@ -229,7 +230,7 @@ export const OPTION_LETTERS = ["أ", "ب", "ج", "د"];
 export function buildProficiencySet(total = 50): string[] {
   const per = Math.ceil(total / Math.max(1, COURSES.length));
   const parts = COURSES.map((c) =>
-    shuffle(questionsOfCourse(c.id).map((q) => q.id)).slice(0, per)
+    fairOrder(shuffle(questionsOfCourse(c.id))).slice(0, per).map((q) => q.id)
   );
   return shuffle(parts.flat()).slice(0, total);
 }

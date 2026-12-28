@@ -55,7 +55,7 @@ export default function Calc() {
 
       <ul className="mt-4 grid gap-2 sm:grid-cols-3">
         {LEVELS.map((l) => (
-          <li key={l.t} className={`rounded-xl border p-3 text-center ${level?.t === l.t ? "border-2" : "border-[#E2ECE6]"}`} style={level?.t === l.t ? { borderColor: l.c } : undefined}>
+          <li key={l.t} className={`!mb-0 !ms-0 !list-none rounded-xl border p-3 text-center ${level?.t === l.t ? "border-2" : "border-[#E2ECE6]"}`} style={level?.t === l.t ? { borderColor: l.c } : undefined}>
             <p className="text-[14.5px] font-extrabold" style={{ color: l.c }}>{l.t}</p>
             <p className="mt-0.5 text-[13px] text-[#6B8077]">{l.d}</p>
           </li>

@@ -155,7 +155,7 @@ export function SiteFooter() {
               <img src="/icons/logo-96.webp" alt="" className="h-9 w-9 rounded-xl bg-white object-contain p-0.5" />
               <span className="font-display text-[20px] font-extrabold text-white">تربوي</span>
             </div>
-            <p className="mt-2 text-[13.5px] leading-7">دليل عربي مجاني للمعلمين وطلاب كليات التربية، للاستعداد لاختبار الرخصة المهنية والتوظيف.</p>
+            <p className="mt-2 text-[13.5px] leading-7">موقع عربي مجاني في التعلّم وعلم النفس والتربية، للمعلم والأسرة والطالب.</p>
           </div>
           <Link prefetch={false} href="/tatbeeq" className="inline-flex h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-[#168477] px-5 text-[14px] font-bold text-white md:self-auto">
             <Smartphone className="h-4 w-4" /> أضف تربوي إلى شاشتك
@@ -184,7 +184,7 @@ export function SiteFooter() {
           </div>
           <div className="col-span-2 sm:col-span-1">
             <h3 className="mb-3 text-[13px] font-bold text-white">تابع الجديد</h3>
-            <p className="text-[13.5px] leading-7">مقالات جديدة كل أحد وثلاثاء وخميس.</p>
+            <p className="text-[13.5px] leading-7">مقال جديد كل يوم.</p>
             {TELEGRAM_URL && (
               <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-1.5 text-[13.5px] font-bold text-[#A7F3D0] hover:text-white"><Send className="h-4 w-4" /> قناتنا على تيليجرام: سؤال كل يوم</a>
             )}

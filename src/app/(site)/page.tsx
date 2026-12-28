@@ -11,7 +11,7 @@ import SearchBox from "@/components/site/SearchBox";
 import CatChips from "@/components/site/CatChips";
 import { ArticleCard, CardGrid, GridCard, SectionTitle, TelegramCard } from "@/components/site/Blocks";
 import AdSlot from "@/components/site/AdSlot";
-import { RotateOne, Shuffle } from "@/components/site/Rotate";
+import { Shuffle } from "@/components/site/Rotate";
 import { articleCourse } from "@/lib/articles";
 import { ad } from "@/lib/arabic";
 
@@ -70,7 +70,7 @@ export default function Home() {
           <p className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">مجاني للجميع</p>
           <p className="mt-3 text-[16px] leading-8 text-white/85 sm:text-[18px]">مقالات في التعلّم وعلم النفس والأسرة، ومفاهيم مشروحة بأمثلة من الحياة والصف، واستعداد حقيقي لاختبارات المعلمين.</p>
           <div className="relative z-30 mt-6 max-w-xl text-right"><SearchBox /></div>
-          <div className="mt-5 hidden gap-3 sm:grid">
+          <div className="mt-5 grid gap-3">
             <Link prefetch={false} href="/license-guide" className="flex h-[58px] w-full items-center justify-center rounded-2xl bg-white text-[19px] font-extrabold text-[#0E4F42] shadow-lg">أستعد للرخصة</Link>
             <Link prefetch={false} href="/articles/c/child-teen-psychology" className="flex h-[58px] w-full items-center justify-center rounded-2xl border-2 border-white/70 text-[19px] font-extrabold text-white hover:bg-white/10">علم النفس والأسرة</Link>
           </div>
@@ -92,9 +92,9 @@ export default function Home() {
         <SectionTitle title="أحدث المقالات" more={{ href: "/articles", label: "كل المقالات" }} />
         <div className="mb-4"><CatChips /></div>
         <div className="space-y-5">
-          {/* مقال مميز مختلف في كل زيارة من أحدث ١٢ مقالًا، وبقية الشريط مخلوطة */}
-          <RotateOne ids={articles.slice(0, 12).map((a) => a.slug)}>{articles.slice(0, 12).map((a) => <ArticleCard key={a.slug} a={a} wide />)}</RotateOne>
-          <CardGrid><Shuffle show={8}>{articles.slice(0, 24).map((a) => <GridCard key={a.slug} href={`/articles/${a.slug}`} id={a.slug} title={a.title} courseId={articleCourse(a)} badge={a.category} />)}</Shuffle></CardGrid>
+          {/* الأول هو الأحدث فعلًا، وبقية الشريط مخلوطة من أحدث المقالات */}
+          {articles.slice(0, 1).map((a) => <ArticleCard key={a.slug} a={a} wide />)}
+          <CardGrid><Shuffle show={8}>{articles.slice(1, 25).map((a) => <GridCard key={a.slug} href={`/articles/${a.slug}`} id={a.slug} title={a.title} courseId={articleCourse(a)} badge={a.category} />)}</Shuffle></CardGrid>
         </div>
       </section>
 

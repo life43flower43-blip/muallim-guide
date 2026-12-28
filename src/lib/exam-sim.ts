@@ -2,6 +2,7 @@
 
 // محاكي الرخصة والمسابقات — بلاتنات محاكاة بأقسام ووقت ومحك نجاح
 // + سجل محاولات محفوظ محليًا + منطق اختبار تحديد المستوى
+import { fairOrder } from "@/lib/fair";
 import { COURSES, QUESTIONS, conceptById, shuffle } from "./qbank";
 
 // ---------- بلاتنات المحاكاة ----------
@@ -83,7 +84,9 @@ export function buildExamSet(bp: ExamBlueprint): ExamItem[] {
       const c = conceptById(q.conceptId);
       return c?.courseId === sec.courseId;
     });
-    const picked = shuffle(pool).slice(0, sec.quota);
+    const fair = fairOrder(shuffle(pool));
+    // محور قليل الأسئلة: تُكمل الحصة من بقية أسئلته
+    const picked = [...fair, ...shuffle(pool.filter((q) => !fair.includes(q)))].slice(0, sec.quota);
     for (const q of picked) items.push({ qid: q.id, courseId: sec.courseId });
   }
   return shuffle(items);
@@ -145,7 +148,7 @@ export interface PlacementResult {
 export function buildPlacementSet(): ExamItem[] {
   const items: ExamItem[] = [];
   for (const course of COURSES) {
-    const pool = QUESTIONS.filter((q) => conceptById(q.conceptId)?.courseId === course.id);
+    const pool = fairOrder(shuffle(QUESTIONS.filter((q) => conceptById(q.conceptId)?.courseId === course.id)));
     // سؤال متوسط وسؤال صعب — يقيسان الفهم والعمق معًا
     const mid = shuffle(pool.filter((q) => q.difficulty === "متوسط")).slice(0, 1);
     const hard = shuffle(pool.filter((q) => q.difficulty === "صعب")).slice(0, 1);

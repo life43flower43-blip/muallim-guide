@@ -1,4 +1,5 @@
 // خريطة الموقع العام: تصنيفات المقالات (المحاور) وأقسام التطبيق، مع صورة ولون لكل منها
+import { fairOrder } from "@/lib/fair";
 import { publicBank, summary } from "@/lib/public-bank";
 import type { Concept } from "@/lib/types";
 
@@ -142,7 +143,7 @@ export function pickQuestions(n: number, offset = 0): SiteQ[] {
   const byId = new Map(b.concepts.map((c) => [c.id, c]));
   const courses = ["M1", "M2", "M3", "M4", "M5", "SE1", "F1"];
   const pools = courses.map((cid) =>
-    b.questions.filter((q) => q.type === "mcq" && q.options.length >= 3 && !q.fixedOrder && byId.get(q.conceptId)?.courseId === cid)
+    fairOrder(b.questions.filter((q) => q.type === "mcq" && q.options.length >= 3 && !q.fixedOrder && byId.get(q.conceptId)?.courseId === cid))
   );
   const out: SiteQ[] = [];
   for (let i = 0; out.length < n && i < 10000; i++) {
