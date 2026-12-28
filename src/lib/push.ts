@@ -22,7 +22,7 @@ export const pushConfigured = () => Boolean(PUBLIC && PRIVATE)
 let ready = false
 function setup() {
   if (ready || !pushConfigured()) return
-  webpush.setVapidDetails(`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@turbawy.app'}`, PUBLIC, PRIVATE)
+  webpush.setVapidDetails(`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'info@tarbawye.com'}`, PUBLIC, PRIVATE)
   ready = true
 }
 

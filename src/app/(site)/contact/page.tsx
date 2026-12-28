@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/public-bank";
 
 export const metadata: Metadata = withOg({ title: "اتصل بنا | تربوي", description: "تواصل مع فريق تربوي لاقتراح، أو ملاحظة على محتوى، أو سؤال عن الخصوصية.", alternates: { canonical: `${SITE_URL}/contact` } });
 
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@tarbawye.com";
 
 const TOPICS = [
   { icon: Lightbulb, t: "اقتراح", d: "موضوع تريد مقالًا عنه، أو ميزة في التطبيق." },
