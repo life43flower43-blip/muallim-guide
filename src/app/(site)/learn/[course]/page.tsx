@@ -7,7 +7,6 @@ import { SITE_URL, chapterLabel, courseChapters, publicBank } from "@/lib/public
 import { courseMeta } from "@/lib/site-nav";
 import { arCount, CHAPTER_FORMS, CONCEPT_FORMS, ad } from "@/lib/arabic";
 import { ConceptList, Crumbs, SectionTitle, WithSidebar } from "@/components/site/Blocks";
-import AdSlot from "@/components/site/AdSlot";
 import { COURSE_INTROS, INTRO_TAIL } from "@/lib/course-intros";
 import { catBySlug } from "@/lib/articles";
 
@@ -41,7 +40,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const total = chapters.reduce((n, ch) => n + ch.concepts.length, 0);
 
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ href: "/learn", label: "المحاور" }, { label: m.short }]} />
 
       <header className="relative overflow-hidden rounded-2xl">
@@ -83,7 +82,6 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           <section key={ch.chapter} id={`ch-${i + 1}`} className="scroll-mt-16">
             <SectionTitle title={`${ad(i + 1)}. ${chapterLabel(ch.chapter)}`} color={m.color} />
             <ConceptList concepts={ch.concepts} />
-            {i === 1 && <AdSlot />}
           </section>
         ))}
       </div>

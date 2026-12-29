@@ -128,7 +128,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   ) : null;
 
   return (
-    <WithSidebar lessAds>
+    <WithSidebar>
       <ReadProgress color={m.color} />
       <script
         type="application/ld+json"

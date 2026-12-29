@@ -36,7 +36,7 @@ export default async function ArticleCategory({ params }: { params: Promise<{ ca
   if (!name) notFound();
   const [first, ...rest] = allArticles().filter((a) => a.category === name);
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={STANDALONE_CATS.has(name) ? [{ label: name }] : [{ href: "/articles", label: "مقالات تربوية" }, { label: name }]} />
       <PageHero kicker={STANDALONE_CATS.has(name) ? "قسم" : "تصنيف"} title={name} color={courseMeta(ARTICLE_CATS[name] ?? "M5").color} />
       {!STANDALONE_CATS.has(name) && <div className="mt-4"><CatChips active={name} /></div>}
