@@ -28,12 +28,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "تربوي",
-              alternateName: "Turbawy",
+              alternateName: ["Tarbawye", "موقع تربوي", "tarbawye.com"],
               url: `${SITE_URL}/`,
               inLanguage: "ar",
               potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
             },
-            { "@context": "https://schema.org", "@type": "EducationalOrganization", name: "تربوي", url: `${SITE_URL}/`, logo: `${SITE_URL}/icons/icon-512-v4.png`, sameAs: [YOUTUBE_URL, TELEGRAM_URL, FACEBOOK_URL] },
+            { "@context": "https://schema.org", "@type": "EducationalOrganization", name: "تربوي", alternateName: "Tarbawye", url: `${SITE_URL}/`, logo: `${SITE_URL}/icons/icon-512-v4.png`, sameAs: [YOUTUBE_URL, TELEGRAM_URL, FACEBOOK_URL] },
           ]),
         }}
       />

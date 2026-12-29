@@ -210,7 +210,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 text-[12.5px] text-white/60">
-          <p>© {year} تربوي. جميع الحقوق محفوظة.</p>
+          <p>© {year} تربوي (<bdi>Tarbawye</bdi>). جميع الحقوق محفوظة.</p>
           <p className="flex gap-4">
             <Link href="/privacy" className="hover:text-white">الخصوصية</Link>
             <Link href="/terms" className="hover:text-white">شروط الاستخدام</Link>
