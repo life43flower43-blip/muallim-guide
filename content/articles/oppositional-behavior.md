@@ -26,7 +26,7 @@ tags: العناد، التحدي، إدارة السلوك، صراع القو�
 
 ## العناد واضطراب التحدي
 
-معظم العناد طبيعي ومؤقت. لكن هناك اضطراب يسمى «اضطراب التحدي المعارض»، يُشخص حين يكون نمط الغضب والجدال والتحدي متكررًا وشديدًا ومستمرًا لأشهر، ويؤثر في حياة الطالب في أكثر من مكان. وهذا يحتاج تقييمًا من مختص، ولا يُشخص من المعلم.
+معظم العناد طبيعي ومؤقت. لكن هناك اضطراب يسمى «اضطراب التحدي المعارض»، يُشخص حين يكون نمط الغضب والجدال والتحدي متكررًا وشديدًا ومستمرًا ستة أشهر على الأقل، ويؤثر في حياة الطالب اليومية (American Psychiatric Association, 2022؛ American Academy of Child and Adolescent Psychiatry, 2019). وهذا يحتاج تقييمًا من مختص، ولا يُشخص من المعلم.
 
 ## لا تدخل صراع القوة
 
@@ -111,3 +111,8 @@ tags: العناد، التحدي، إدارة السلوك، صراع القو�
 
 ![رسم توضيحي: قطبان يُدار بالتجاذب](/article-images/oppositional-behavior-2.jpg)
 الطالب العنيد لا يحتاج معلمًا أقوى منه، بل معلمًا لا يدخل معه المعركة. الهدوء والخيارات والمحادثة الخاصة لا تعني التساهل، بل تعني أنك تختار الطريق الذي يحقق هدفك: أن يتعلم الطالب، لا أن ينهزم.
+
+## المراجع
+
+- American Academy of Child and Adolescent Psychiatry. (2019). [Oppositional defiant disorder](https://www.aacap.org/aacap/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-With-Oppositional-Defiant-Disorder-72.aspx) (Facts for Families No. 72). AACAP.
+- American Psychiatric Association. (2022). [Diagnostic and statistical manual of mental disorders](https://www.appi.org/products/dsm) (5th ed., text rev.). American Psychiatric Association Publishing.

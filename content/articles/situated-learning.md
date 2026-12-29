@@ -24,7 +24,7 @@ tags: التعلم الموقفي، التلمذة المعرفية، مجتمع
 
 ## لماذا يهم للمدرسة؟
 
-في المدرسة، نعلّم المعرفة غالبًا منفصلة عن سياقها. يتعلم الطالب الكسور في صفحة كتاب، لا في مطبخ أو متجر. والنظرية تقول إن هذا قد يجعل المعرفة «خاملة»: موجودة، لكنها لا تُستخدم حين يحتاجها.
+في المدرسة، نعلّم المعرفة غالبًا منفصلة عن سياقها. يتعلم الطالب الكسور في صفحة كتاب، لا في مطبخ أو متجر. ويحذّر براون وكولينز ودوغيد من أن هذا قد يجعل المعرفة «خاملة»: موجودة، لكنها لا تُستخدم حين يحتاجها.
 
 ## التلمذة المعرفية
 
@@ -102,3 +102,9 @@ tags: التعلم الموقفي، التلمذة المعرفية، مجتمع
 
 ![رسم توضيحي: تلمذة داخل عمل حقيقي](/article-images/situated-learning-2.jpg)
 نتعلم أعمق حين نتعلم في السياق الذي سنستخدم فيه ما نتعلمه، ومع أشخاص يمارسونه فعلًا. ولا تستطيع المدرسة دائمًا أن تأخذ الطلاب إلى المخبز، لكنها تستطيع أن تجعل التفكير مرئيًا، وأن تقرب المهام من الواقع، وأن تنقل الطالب تدريجيًا من المراقب إلى الممارس.
+
+## المراجع
+
+- Lave, J., & Wenger, E. (1991). [Situated learning: Legitimate peripheral participation](https://www.cambridge.org/us/universitypress/subjects/psychology/developmental-psychology/situated-learning-legitimate-peripheral-participation?format=PB&isbn=9780521423748). Cambridge University Press.
+- Brown, J. S., Collins, A., & Duguid, P. (1989). [Situated cognition and the culture of learning](https://johnseelybrown.com/situatedcognitionculturelearning.pdf). Educational Researcher, 18(1), 32–42.
+- Collins, A., Brown, J. S., & Newman, S. E. (1989). [Cognitive apprenticeship: Teaching the crafts of reading, writing, and mathematics](https://psycnet.apa.org/record/1989-98135-013). In L. B. Resnick (Ed.), Knowing, learning, and instruction: Essays in honor of Robert Glaser (pp. 453–494). Lawrence Erlbaum Associates.

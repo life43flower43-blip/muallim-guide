@@ -104,3 +104,9 @@ tags: فكر زاوج شارك، التعلم النشط، التعلم التع
 
 ![رسم توضيحي: من الفردي إلى المشترك](/article-images/think-pair-share-2.jpg)
 إن أردت أن تبدأ بالتعلم النشط بلا تحضير ولا أدوات، فابدأ بهذه الاستراتيجية. جربها مرة واحدة في كل حصة لمدة أسبوع، وراقب كم يدًا جديدة ترتفع في المرحلة الأخيرة.
+
+## المراجع
+
+- Lyman, F. (1981). [The responsive classroom discussion](https://ablconnect.harvard.edu/pair-and-share-research). In A. S. Anderson (Ed.), Mainstreaming Digest. University of Maryland, College of Education.
+- Rowe, M. B. (1986). [Wait time: Slowing down may be a way of speeding up!](https://www.teachertoolkit.co.uk/wp-content/uploads/2021/09/Budd-Rowe-1.pdf). Journal of Teacher Education, 37(1), 43–50.
+- Vygotsky, L. S. (1978). [Mind in Society: The Development of Higher Psychological Processes](https://newlearningonline.com/new-learning/chapter-8/reflexivity-towards-new-learning/vygotsky-on-the-zone-of-proximal-development). Harvard University Press.
