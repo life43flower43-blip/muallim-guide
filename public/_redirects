@@ -9,3 +9,6 @@
 /articles/inattentive-active-student /articles/adhd-classroom 301
 /articles/blended-learning /articles/flipped-classroom 301
 /editorial-policy /about 301
+# صفحات الفيديو أزيلت من الموقع
+/videos /articles 301
+/videos/* /articles 301

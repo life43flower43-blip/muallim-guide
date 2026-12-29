@@ -3,10 +3,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# فيديوهات يوتيوب المرفوعة تلقائيًا تظهر في مقالاتها (المعرّفات في فرع yt-state)
-git fetch -q origin yt-state 2>/dev/null && git show origin/yt-state:ids > yt/ids.json 2>/dev/null || echo '{}' > yt/ids.json
-node scripts/yt-site-videos.mjs || echo '{}' > src/lib/yt-auto-videos.json
-
 node scripts/lastmod.mjs || true
 node scripts/cover-webp.mjs
 node scripts/split-bank.mjs

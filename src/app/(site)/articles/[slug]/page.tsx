@@ -22,7 +22,6 @@ import HelpfulVote from "@/components/site/HelpfulVote";
 import { publicBank } from "@/lib/public-bank";
 import AdSlot from "@/components/site/AdSlot";
 import { ARTICLE_COVERS } from "@/lib/article-covers";
-import { ARTICLE_VIDEOS, YT_VIDEOS } from "@/lib/article-videos";
 import ReadProgress from "@/components/site/ReadProgress";
 import { withConceptLinks, conceptIdsInText } from "@/lib/concept-links";
 import { articleQuiz, articleBooklet } from "@/lib/article-practice";
@@ -30,8 +29,6 @@ import dynamic from "next/dynamic";
 const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
-// التاريخ مع المنطقة الزمنية (توقيت مكة) كما تشترط جوجل في بيانات الفيديو
-const withZone = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+03:00` : d);
 
 export const revalidate = 3600;
 
@@ -124,8 +121,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const h2At = [...fullMd.matchAll(/\n## /g)].map((m) => m.index!);
   // إعلان بعد كل ثلاثة أقسام من المقال
   const cuts = h2At.filter((_, i) => i > 0 && i % 3 === 0);
-  const video = ARTICLE_VIDEOS[a.slug];
-  const ytVideos = YT_VIDEOS[a.slug] ?? [];
   const parts = [0, ...cuts].map((at, i, arr) => fullMd.slice(at, arr[i + 1] ?? fullMd.length));
   const jsonLd = [
     {
@@ -149,10 +144,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ...(faqOf(a.body).length
       ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqOf(a.body).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
       : []),
-    ...(video
-      ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: video.title, description: video.description, thumbnailUrl: `${SITE_URL}${video.poster}`, contentUrl: `${SITE_URL}${video.src}`, uploadDate: withZone(video.uploadDate), duration: video.duration, inLanguage: "ar" }]
-      : []),
-    ...ytVideos.map((y) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: y.title, description: y.description, thumbnailUrl: `https://i.ytimg.com/vi/${y.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${y.id}`, uploadDate: withZone(y.uploadDate), duration: y.duration, inLanguage: "ar" })),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -208,19 +199,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div key={k}>
                 {k === Math.ceil(parts.length / 2) && k > 0 && <AdSlot inArticle />}
                 <ReactMarkdown remarkPlugins={[remarkGfm, remarkHindiDigits]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={typeof src === "string" && src.startsWith("/article-images/") ? altFor(alt ?? "", topicToks, headTitle) : (alt ?? "")} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
-                {k === 0 && ytVideos.map((y) => (
-                  <figure key={y.id} className="mx-auto my-8 max-w-[340px]">
-                    <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">شاهد الحل في دقيقة</p>
-                    <iframe src={`https://www.youtube-nocookie.com/embed/${y.id}`} title={y.title} allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen className="aspect-[9/16] w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
-                    <a href={`https://www.youtube.com/shorts/${y.id}`} target="_blank" rel="noopener noreferrer" className="mt-2 block text-center text-[13.5px] font-bold text-[#136F5C]">شاهده على يوتيوب</a>
-                  </figure>
-                ))}
-                {k === 0 && video && (
-                  <figure className="mx-auto my-8 max-w-[340px]">
-                    <p className="mb-3 text-center font-display text-[18px] font-extrabold text-[#14302A]">سؤال محلول بالفيديو</p>
-                    <video src={video.src} poster={video.poster} controls playsInline preload="metadata" width={720} height={1280} className="h-auto w-full rounded-2xl border border-[#C5E5DF] bg-[#fbfbf8]" />
-                  </figure>
-                )}
               </div>
             ))}
           </div>
