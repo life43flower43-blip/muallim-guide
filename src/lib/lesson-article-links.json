@@ -26,7 +26,7 @@
 "C265": "project-based-learning",
 "C267": "flipped-classroom",
 "C475": "child-protection",
-"L105": "transformational-situational-leadership",
+"L105": "school-leadership-styles",
 "L111": "educational-supervision",
 "L114": "educational-supervision",
 "D1001": "differentiated-instruction",
@@ -38,7 +38,7 @@
 "D1127": "test-anxiety",
 "D1891": "resilience-students",
 "C071": "forgetting-curve",
-"C077": "intrinsic-motivation",
+"C077": "self-determination",
 "D1204": "pavlov-classical-conditioning",
 "D1240": "metacognition-students",
 "D1242": "self-directed-learning",
@@ -316,7 +316,7 @@
 "t": "حماية الطفل"
 }
 ],
-"transformational-situational-leadership": [
+"school-leadership-styles": [
 {
 "c": "L1",
 "i": "L105",
@@ -416,7 +416,7 @@
 "t": "منحنى النسيان عند إبنغهاوس"
 }
 ],
-"intrinsic-motivation": [
+"self-determination": [
 {
 "c": "M3",
 "i": "C077",
