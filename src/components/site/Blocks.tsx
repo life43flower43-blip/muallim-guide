@@ -242,7 +242,7 @@ export function GridCard({ href, id, title, courseId, badge }: { href: string; i
   );
 }
 
-/** شبكة بطاقات مقسمة إلى مجموعات من ست بطاقات، بين كل مجموعتين مساحة إعلان */
+/** شبكة بطاقات مقسمة إلى مجموعات من ست بطاقات. بلا إعلانات بينها: صفحات القوائم روابط، وسياسة أدسنس لا تحسب الروابط محتوى */
 export function GridWithAds({ items, every = 6 }: { items: React.ReactNode[]; every?: number }) {
   const groups: React.ReactNode[][] = [];
   for (let i = 0; i < items.length; i += every) groups.push(items.slice(i, i + every));
@@ -250,7 +250,6 @@ export function GridWithAds({ items, every = 6 }: { items: React.ReactNode[]; ev
     <div>
       {groups.map((g, i) => (
         <div key={i}>
-          {i > 0 && <AdSlot feed />}
           <div className={i > 0 ? "mt-3" : ""}><CardGrid>{g}</CardGrid></div>
         </div>
       ))}
