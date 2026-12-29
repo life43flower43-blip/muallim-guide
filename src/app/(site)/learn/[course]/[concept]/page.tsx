@@ -246,7 +246,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           })}
 
           <section>
-            <h2 className="mb-3 font-display text-[21px] font-extrabold">أمثلة من الصف</h2>
+            <h2 className="mb-3 font-display text-[21px] font-extrabold">{/^(متى|كيف|لماذا|ما |هل )/.test(key) ? "أمثلة من الصف" : `أمثلة على ${key}`}</h2>
             <ul className="space-y-3">
               {examples.map((e, i) => (
                 <li key={i} className="rounded-xl bg-[#F4F8F6] p-4 leading-8 text-[#24403A]">{e}</li>
