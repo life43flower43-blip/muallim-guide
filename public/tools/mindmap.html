@@ -229,6 +229,7 @@ path.link.flow { stroke-dasharray: 7 7; animation: flow .9s linear infinite; opa
 .scene .shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .scene .shead b { font-size: 12px; color: var(--h); }
 .scene .sctl { display: flex; gap: 6px; align-items: center; }
+.scene .svid { display: block; width: 100%; border-radius: 10px; background: #000; margin-top: 6px; }
 .scene .stage-svg { position: relative; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--h) 6%, var(--surface)); }
 .scene svg { width: 100%; height: auto; display: block; }
 .scene .sub { min-height: 3.2em; font-size: 14.5px; font-weight: 700; line-height: 1.6; margin: 0; }
@@ -2379,10 +2380,17 @@ const SCENES = {
 };
 
 SCENES.zpd = SCENES.scaffold; SCENES.spacing = SCENES.forgetting;
+// ملفات الفيديو الجاهزة للمشاهد (للحفظ والمشاركة)
+const SCENE_VIDEO = { pavlov: "pavlov", reinforce: "reinforce", waittime: "waittime", scaffold: "scaffold", zpd: "scaffold", forgetting: "forgetting", spacing: "forgetting", shaping: "shaping", bandura: "bandura", piaget: "piaget", chunking: "chunking", maslow: "maslow", testing: "testing", gestalt: "gestalt", jigsaw: "jigsaw", formative: "formative", meta: "meta", differentiate: "differentiate", kohlberg: "kohlberg", normal: "normal", erikson: "erikson", specs: "specs", polya: "polya", bruner: "bruner", spiral: "spiral", attention: "attention", serial: "serial", info: "info", kolb: "kolb", perception: "perception", interference: "interference", levels: "levels", targets: "targets", easiness: "easiness", discrim: "discrim", directions: "directions", lessonflow: "lessonflow", understand: "understand", knowledge: "knowledge", gagne: "gagne" };
 
 let sceneTimers = [];
 function mountScene(fig, spec, key) {
-  fig.innerHTML = `<div class="shead"><b>مشهد قصير</b><span class="sctl"><button class="btn" type="button">▶ أعد المشهد</button></span></div><div class="stage-svg">${spec.svg}</div><p class="sub"></p><div class="sbar"><i></i></div>`;
+  // للمشهد فيديو بصوت: يُعرض المشغل نفسه بالصوت بدل الرسم الصامت
+  if (SCENE_VIDEO[key]) {
+    fig.innerHTML = `<div class="shead"><b>مشهد قصير</b></div><video class="svid" src="videos/${SCENE_VIDEO[key]}.mp4" controls playsinline preload="metadata"></video>`;
+    return spec.dur * 1000;
+  }
+  fig.innerHTML = `<div class="shead"><b>مشهد قصير</b><span class="sctl">${SCENE_VIDEO[key] ? `<a class="btn" href="videos/${SCENE_VIDEO[key]}.mp4" download target="_blank" rel="noopener">⬇ فيديو</a>` : ""}<button class="btn" type="button">▶ أعد المشهد</button></span></div><div class="stage-svg">${spec.svg}</div><p class="sub"></p><div class="sbar"><i></i></div>`;
   const svgEl = fig.querySelector("svg"), sub = fig.querySelector(".sub"), bar = fig.querySelector(".sbar i");
   const play = () => {
     sceneTimers.forEach(clearTimeout); sceneTimers = [];
