@@ -100,7 +100,7 @@ tags: الخرائط الذهنية، التلخيص، المراجعة، الم
 
 ## المراجع
 
-- Buzan, T. (1974). [Use Your Head](http://ia903105.us.archive.org/33/items/9780321769633UnderstandingWeatherAndClimate_20181028_0201/9781406610192_Use_Your_Head.pdf). BBC Books.
+- Buzan, T. (1974). [Use Your Head](https://openlibrary.org/books/OL22194332M/Use_your_head). BBC Books.
 
 - Nesbit, J. C., & Adesope, O. O. (2006). [Learning with concept and knowledge maps: A meta-analysis](http://www.sfu.ca/~jcnesbit/articles/nesbitadesope2006.htm). Review of Educational Research, 76(3), 413–448.
 - Farrand, P., Hussain, F., & Hennessy, E. (2002). [The efficacy of the 'mind map' study technique](https://pubmed.ncbi.nlm.nih.gov/12028392/). Medical Education, 36(5), 426–431.
