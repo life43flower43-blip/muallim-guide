@@ -100,7 +100,8 @@ const COURSE_EMO: Record<string, string> = {
 };
 
 /** الشريط الجانبي: بحث، والتطبيق، والتصنيفات، وأحدث المقالات، ومختارات */
-export function Sidebar() {
+/** lean: صفحات القراءة (المقال والمفهوم) لها روابطها الخاصة، فلا تتكرر فيها قوائم المقالات والمختارات نفسها */
+export function Sidebar({ lean }: { lean?: boolean } = {}) {
   const courses = courseList().filter((c) => c.concepts.length > 0);
   return (
     <aside className="space-y-5">
@@ -108,12 +109,12 @@ export function Sidebar() {
         <SearchBox />
       </Widget>
 
-      <section className="rounded-2xl bg-[#136F5C] p-5 text-white">
+      {!lean && (<section className="rounded-2xl bg-[#136F5C] p-5 text-white">
         <Smartphone className="h-7 w-7 text-[#A7F3D0]" />
         <h2 className="mt-2 font-display text-[19px] font-extrabold">تدرّب في تطبيق تربوي</h2>
         <p className="mt-1 text-[14px] leading-7 text-white/85">آلاف الأسئلة مع تفسير كل خيار، واختبارات محاكية، ومراجعة لأخطائك. مجانًا ومن المتصفح.</p>
         <Link prefetch={false} href="/tatbeeq" className="mt-3 inline-block rounded-xl bg-[#168477] px-5 py-2.5 text-[15px] font-bold text-white ring-2 ring-white/70">أضف تربوي إلى شاشتك</Link>
-      </section>
+      </section>)}
 
       <Widget title="التصنيفات">
         {/* صف أفقي يُسحب: أيقونة واسم وعدد لكل محور */}
@@ -129,7 +130,7 @@ export function Sidebar() {
       </Widget>
 
 
-      <Widget title="أحدث المقالات">
+      {!lean && (<Widget title="أحدث المقالات">
         <div className="space-y-4">
           {allArticles().slice(0, 5).map((a) => (
             <article key={a.slug} className="flex gap-3">
@@ -141,7 +142,7 @@ export function Sidebar() {
             </article>
           ))}
         </div>
-      </Widget>
+      </Widget>)}
 
       <Widget title="أقسام التطبيق">
         <ul className="flex flex-wrap gap-2">
@@ -151,9 +152,9 @@ export function Sidebar() {
         </ul>
       </Widget>
 
-      <Widget title="مختارات للقراءة">
+      {!lean && (<Widget title="مختارات للقراءة">
         <div className="space-y-4">{pickedConcepts(4).map((c) => <PostRow key={c.id} c={c} />)}</div>
-      </Widget>
+      </Widget>)}
 
     </aside>
   );
@@ -161,14 +162,14 @@ export function Sidebar() {
 
 /** صفحة بعمودين: المحتوى ثم الشريط الجانبي (تحته في الهاتف) */
 /** بلا إعلانات في الشريط الجانبي لأنه روابط تنقل. noAds: صفحات القوائم (روابط بلا محتوى) لا إعلان فيها أصلًا، التزامًا بسياسة ناشري جوجل */
-export function WithSidebar({ children, noAds }: { children: React.ReactNode; noAds?: boolean }) {
+export function WithSidebar({ children, noAds, lean }: { children: React.ReactNode; noAds?: boolean; lean?: boolean }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {children}
         {!noAds && <AdSlot />}
       </div>
-      <div data-chrome className="contents"><Sidebar /></div>
+      <div data-chrome className="contents"><Sidebar lean={lean} /></div>
     </div>
   );
 }
