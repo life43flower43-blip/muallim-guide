@@ -13,7 +13,7 @@ export const metadata: Metadata = withOg({
 
 export default function Sections() {
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "أقسام التطبيق" }]} />
       <PageHero kicker="تطبيق تربوي" title="أقسام التطبيق" color="#3A55A4" sub="كل ما في التطبيق مجاني ويفتح من المتصفح. اختر القسم لتعرف ما فيه، ثم افتحه مباشرة." />
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

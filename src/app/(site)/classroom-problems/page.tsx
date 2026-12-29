@@ -18,7 +18,7 @@ export const metadata: Metadata = withOg({
 
 export default function Problems() {
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "مشكلات صفية" }]} />
       <PageHero kicker="من الصف مباشرة" title="مشكلات صفية وكيف يتصرف المعلم فيها" sub={`${ad(PROBLEMS.length)} موقفًا حقيقيًا في إدارة الصف ومهارات التدريس. في كل موقف: ما الذي يفعله كثير من المعلمين وماذا يحدث بعده، وما الذي يفعله المعلم المتمكن ولماذا ينجح.`} />
       {([["class", "مواقف إدارة الصف والتعامل مع الطلاب", "#B4532A"], ["skill", "مهارات التدريس: الأداء الضعيف والأداء المتقن", "#3A55A4"]] as const).map(([kind, title, color]) => (

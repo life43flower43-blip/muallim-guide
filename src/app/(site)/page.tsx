@@ -81,7 +81,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AdSlot />
 
       {/* أحدث المقالات */}
       <section>

@@ -19,7 +19,7 @@ export default function Comparisons() {
   // ترقيم متصل عبر المجموعات، محسوب قبل العرض
   const order = new Map(COMPARISON_GROUPS.flatMap((g) => COMPARISONS.filter((c) => c.group === g)).map((c, i) => [c.slug, i + 1]));
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "مقارنات تربوية" }]} />
       <PageHero kicker="لا تخلط بعد اليوم" title="مقارنات تربوية" sub={`${ad(COMPARISONS.length)} مقارنة بين مفاهيم يكثر الخلط بينها في الصف وفي أسئلة الاختبارات. اختر مقارنة لتقرأها كاملة مع مفتاح التمييز.`} />
 

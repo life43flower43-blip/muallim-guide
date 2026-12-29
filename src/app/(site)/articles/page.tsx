@@ -17,7 +17,7 @@ export const metadata: Metadata = withOg({
 export default function ArticlesIndex() {
   const [first, ...rest] = allArticles().filter((a) => !STANDALONE_CATS.has(a.category));
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "مقالات تربوية" }]} />
       <PageHero kicker="اقرأ وطوّر ممارستك" title="مقالات تربوية" color="#B4532A" sub="قضايا يعيشها المعلم كل يوم: في الصف، ومع الطلاب وأولياء الأمور، وفي الاستعداد لاختبارات المهنة." />
       <div className="mt-4"><CatChips /></div>

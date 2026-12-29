@@ -16,7 +16,7 @@ export const metadata: Metadata = withOg({
 
 export default function Topics() {
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "مواضيع تربوية" }]} />
       <PageHero kicker="مواضيع" title="مواضيع تربوية للمعلمين" sub="لكل موضوع شرح مختصر، ومقالاته، ومفاهيمه المشروحة، وأسئلة تدريب عليه." />
       <div className="mt-6 grid gap-3 sm:grid-cols-2">

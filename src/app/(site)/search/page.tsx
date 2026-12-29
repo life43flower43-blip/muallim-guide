@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "البحث | تربوي", robots: { 
 
 export default function SearchPage() {
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "البحث" }]} />
       <header className="relative z-20 border-b border-[#E2ECE6] pb-6">
         <h1 className="font-display text-[28px] font-extrabold leading-[1.45] text-[#14302A] sm:text-[34px]">ابحث في تربوي</h1>

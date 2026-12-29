@@ -68,7 +68,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     ],
   };
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <script
         type="application/ld+json"

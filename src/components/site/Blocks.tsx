@@ -100,7 +100,7 @@ const COURSE_EMO: Record<string, string> = {
 };
 
 /** الشريط الجانبي: بحث، والتطبيق، والتصنيفات، وأحدث المقالات، ومختارات */
-export function Sidebar({ lessAds }: { lessAds?: boolean } = {}) {
+export function Sidebar() {
   const courses = courseList().filter((c) => c.concepts.length > 0);
   return (
     <aside className="space-y-5">
@@ -128,7 +128,6 @@ export function Sidebar({ lessAds }: { lessAds?: boolean } = {}) {
         </div>
       </Widget>
 
-      {!lessAds && <AdSlot />}
 
       <Widget title="أحدث المقالات">
         <div className="space-y-4">
@@ -156,21 +155,20 @@ export function Sidebar({ lessAds }: { lessAds?: boolean } = {}) {
         <div className="space-y-4">{pickedConcepts(4).map((c) => <PostRow key={c.id} c={c} />)}</div>
       </Widget>
 
-      {!lessAds && <AdSlot />}
     </aside>
   );
 }
 
 /** صفحة بعمودين: المحتوى ثم الشريط الجانبي (تحته في الهاتف) */
-/** lessAds: صفحات الدروس تكتفي بمكانين للإعلان: قبل الأمثلة وفي آخر الصفحة */
-export function WithSidebar({ children, lessAds }: { children: React.ReactNode; lessAds?: boolean }) {
+/** بلا إعلانات في الشريط الجانبي لأنه روابط تنقل. noAds: صفحات القوائم (روابط بلا محتوى) لا إعلان فيها أصلًا، التزامًا بسياسة ناشري جوجل */
+export function WithSidebar({ children, noAds }: { children: React.ReactNode; noAds?: boolean }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {children}
-        <AdSlot />
+        {!noAds && <AdSlot />}
       </div>
-      <div data-chrome className="contents"><Sidebar lessAds={lessAds} /></div>
+      <div data-chrome className="contents"><Sidebar /></div>
     </div>
   );
 }
@@ -270,8 +268,8 @@ export const conceptCard = (c: Concept) => (
 );
 
 /** رأس صفحة موحّد: خلفية متدرجة بلون القسم، وسطر صغير، وعنوان، ووصف */
-export function PageHero({ title, sub, kicker, children, noAd = false }: { title: string; sub?: string; kicker?: string; color?: string; children?: React.ReactNode; noAd?: boolean }) {
-  // رأس موحد لكل صفحات الموقع: عنوان كبير ووصف على خلفية الصفحة، دون مربع ملون يختلف من صفحة لأخرى، وتحته مساحة إعلان
+export function PageHero({ title, sub, kicker, children }: { title: string; sub?: string; kicker?: string; color?: string; children?: React.ReactNode }) {
+  // رأس موحد لكل صفحات الموقع: عنوان كبير ووصف على خلفية الصفحة، دون مربع ملون يختلف من صفحة لأخرى. لا إعلان تحته حتى لا يلتصق بأزرار التنقل
   return (
     <>
     <header className="rounded-2xl border border-[#D6E6DE] bg-gradient-to-l from-[#EEF5F1] to-white p-5 sm:p-7">
@@ -280,7 +278,6 @@ export function PageHero({ title, sub, kicker, children, noAd = false }: { title
       {sub && <p className="mt-2 max-w-3xl text-[15.5px] leading-8 text-[#5B7268]">{sub}</p>}
       {children}
     </header>
-    {!noAd && <AdSlot />}
     </>
   );
 }

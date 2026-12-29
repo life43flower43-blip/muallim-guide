@@ -16,7 +16,7 @@ export const metadata: Metadata = withOg({
 
 export default function Specialized() {
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ href: "/license-guide", label: "دليل الرخصة" }, { label: "الاختبارات التخصصية" }]} />
       <PageHero
         kicker="الرخصة المهنية في السعودية"

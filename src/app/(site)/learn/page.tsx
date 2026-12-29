@@ -15,7 +15,7 @@ export const metadata: Metadata = withOg({
 export default function LearnIndex() {
   const courses = courseList().filter((c) => c.concepts.length > 0);
   return (
-    <WithSidebar>
+    <WithSidebar noAds>
       <Crumbs items={[{ label: "المحاور" }]} />
       <PageHero kicker="المكتبة التربوية" title="محاور إعداد المعلم" color="#1F6FA8" sub="شرح مبسط لكل مفهوم تربوي مع أمثلة من الصف، مرتب في محاور وفصول كما في مقررات كليات التربية واختبارات التوظيف." />
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
