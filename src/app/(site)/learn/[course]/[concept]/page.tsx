@@ -21,9 +21,7 @@ import { relatedArticles, articleBySlug } from "@/lib/articles";
 import LINKS from "@/lib/lesson-article-links.json";
 import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
-import depthData from "../../../../../../content/concept-depth.json";
-
-const DEPTH = depthData as Record<string, { h: string; p: string }[]>;
+import { lessonDepth } from "@/lib/lesson-depth";
 import { SITE_URL, SITE_NAME, chapterLabel, conceptQuestions, courseChapters, publicBank, summary } from "@/lib/public-bank";
 
 export const dynamicParams = false;
@@ -115,7 +113,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   const m = courseMeta(course);
   const path = `/learn/${course}/${c.id}`;
   // الصورة الثانية للمفهوم تُدرج في منتصف أقسام الشرح (أو بعد الشرح إن لم توجد أقسام)
-  const depthSections = DEPTH[c.id] ?? [];
+  const depthSections = lessonDepth(c.id);
   const depthMid = Math.floor(depthSections.length / 2);
   const img2 = conceptImage2(c.id);
   const secondImg = img2 ? (
@@ -130,7 +128,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   ) : null;
 
   return (
-    <WithSidebar>
+    <WithSidebar lessAds>
       <ReadProgress color={m.color} />
       <script
         type="application/ld+json"
@@ -169,14 +167,6 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             <h2 className="font-display text-[21px] font-extrabold leading-[1.6] text-[#14302A]">{askTitle}</h2>
             <p className="mt-2 text-[17.5px] font-bold leading-[1.9] text-[#24403A]">{answer}</p>
           </section>
-          {c.rule && (
-            <div className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5">
-              <p className="text-[13px] font-extrabold text-[#136F5C]">الفكرة باختصار</p>
-              <p className="mt-1 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
-            </div>
-          )}
-          <AdSlot />
-
           <section className="space-y-4">
             {paragraphs(c.explanation).map((p, i) => (i === 0 ? p.replace(answer, "").trim() : p)).filter(Boolean).map((p, i) => (
               <p key={i} className="text-[17px] leading-[1.95] text-[#24403A]">{p}</p>
@@ -205,6 +195,12 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             );
           })}
           {!depthSections.length && secondImg}
+          {c.rule && (
+            <div className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5">
+              <p className="text-[13px] font-extrabold text-[#136F5C]">الفكرة باختصار</p>
+              <p className="mt-1 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
+            </div>
+          )}
           </div>
 
           {(() => {
