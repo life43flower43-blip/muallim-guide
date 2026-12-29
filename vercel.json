@@ -11,9 +11,17 @@
   "redirects": [
     {
       "source": "/:path((?!google82109dcf82d9945c\\.html).*)",
-      "has": [{ "type": "host", "value": "muallim-guide.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "muallim-guide.vercel.app"
+        }
+      ],
       "destination": "https://tarbawye.com/:path",
       "permanent": true
     }
-  ]
+  ],
+  "github": {
+    "silent": true
+  }
 }
