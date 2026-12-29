@@ -31,6 +31,6 @@ tags: ["الحافلة المدرسية", "التنمر", "الصداقة", "س�
 
 ## المراجع
 
-- Raskauskas, J. (2005). [Bullying among elementary school children in the United States: A review of the literature and a study of bullying on the school bus](https://doi.org/10.1300/J202v04n03_08). Journal of School Violence, 4(3), 37–55.
+- Raskauskas, J. (2005). [Bullying on the school bus: A video analysis](https://doi.org/10.1300/J202v04n03_08). Journal of School Violence, 4(3), 93–107.
 - deLara, E. W. (2008). [Bullying and aggression on the school bus: School bus drivers' observations and suggestions](https://doi.org/10.1080/15388220801955554). Journal of School Violence, 7(3), 48–70.
 - Sampasa-Kanyinga, H., Chaput, J.-P., Hamilton, H. A., & Larouche, R. (2016). [School bus travel is associated with bullying victimization among Canadian male, but not female, middle and high school students](https://doi.org/10.1016/j.chiabu.2016.06.021). Child Abuse & Neglect, 58, 141–148.
