@@ -100,7 +100,7 @@ const COURSE_EMO: Record<string, string> = {
 };
 
 /** الشريط الجانبي: بحث، والتطبيق، والتصنيفات، وأحدث المقالات، ومختارات */
-export function Sidebar() {
+export function Sidebar({ lessAds }: { lessAds?: boolean } = {}) {
   const courses = courseList().filter((c) => c.concepts.length > 0);
   return (
     <aside className="space-y-5">
@@ -128,7 +128,7 @@ export function Sidebar() {
         </div>
       </Widget>
 
-      <AdSlot />
+      {!lessAds && <AdSlot />}
 
       <Widget title="أحدث المقالات">
         <div className="space-y-4">
@@ -156,20 +156,21 @@ export function Sidebar() {
         <div className="space-y-4">{pickedConcepts(4).map((c) => <PostRow key={c.id} c={c} />)}</div>
       </Widget>
 
-      <AdSlot />
+      {!lessAds && <AdSlot />}
     </aside>
   );
 }
 
 /** صفحة بعمودين: المحتوى ثم الشريط الجانبي (تحته في الهاتف) */
-export function WithSidebar({ children }: { children: React.ReactNode }) {
+/** lessAds: صفحات الدروس تكتفي بمكانين للإعلان: قبل الأمثلة وفي آخر الصفحة */
+export function WithSidebar({ children, lessAds }: { children: React.ReactNode; lessAds?: boolean }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {children}
         <AdSlot />
       </div>
-      <div data-chrome className="contents"><Sidebar /></div>
+      <div data-chrome className="contents"><Sidebar lessAds={lessAds} /></div>
     </div>
   );
 }

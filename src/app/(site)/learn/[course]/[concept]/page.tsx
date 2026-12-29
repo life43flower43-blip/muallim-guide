@@ -130,7 +130,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   ) : null;
 
   return (
-    <WithSidebar>
+    <WithSidebar lessAds>
       <ReadProgress color={m.color} />
       <script
         type="application/ld+json"
@@ -169,14 +169,6 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             <h2 className="font-display text-[21px] font-extrabold leading-[1.6] text-[#14302A]">{askTitle}</h2>
             <p className="mt-2 text-[17.5px] font-bold leading-[1.9] text-[#24403A]">{answer}</p>
           </section>
-          {c.rule && (
-            <div className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5">
-              <p className="text-[13px] font-extrabold text-[#136F5C]">الفكرة باختصار</p>
-              <p className="mt-1 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
-            </div>
-          )}
-          <AdSlot />
-
           <section className="space-y-4">
             {paragraphs(c.explanation).map((p, i) => (i === 0 ? p.replace(answer, "").trim() : p)).filter(Boolean).map((p, i) => (
               <p key={i} className="text-[17px] leading-[1.95] text-[#24403A]">{p}</p>
@@ -205,6 +197,12 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             );
           })}
           {!depthSections.length && secondImg}
+          {c.rule && (
+            <div className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5">
+              <p className="text-[13px] font-extrabold text-[#136F5C]">الفكرة باختصار</p>
+              <p className="mt-1 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
+            </div>
+          )}
           </div>
 
           {(() => {
