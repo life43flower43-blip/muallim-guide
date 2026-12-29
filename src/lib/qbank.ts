@@ -45,7 +45,7 @@ export function applyQbank(raw: QbankRaw) {
 }
 
 /** إصدار البنك: يتغيّر فقط حين يتغيّر محتواه، فيُحمَّل مرة واحدة ويبقى محفوظًا عبر تحديثات الواجهة */
-export const QBANK_VERSION = "41ff83fd";
+export const QBANK_VERSION = "641217b4";
 
 /** جلب ملف JSON مع مؤشر تقدم */
 async function fetchJson<T>(url: string, onProgress?: (p: number) => void): Promise<T> {
