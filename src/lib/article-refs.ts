@@ -74,7 +74,7 @@ export const ARTICLE_REFS: Record<string, string[]> = {
   "effective-feedback": ["Hattie, J., & Timperley, H. (2007). The Power of Feedback. Review of Educational Research, 77(1).", BLACK_WILIAM],
   "emotional-intelligence-students": ["Salovey, P., & Mayer, J. D. (1990). Emotional Intelligence. Imagination, Cognition and Personality, 9(3).", "Goleman, D. (1995). Emotional Intelligence. Bantam Books.", DURLAK],
   "erikson-stages": ["Erikson, E. H. (1950). Childhood and Society. Norton.", "Erikson, E. H. (1968). Identity: Youth and Crisis. Norton."],
-  "essay-questions": [GRONLUND, "Reiner, C. M., et al. (2002). Preparing Effective Essay Questions. New Forums Press."],
+  "essay-questions": [GRONLUND, "Reiner, C. M., Bothell, T. W., Sudweeks, R. R., & Wood, B. (2002). Preparing Effective Essay Questions: A Self-directed Workbook for Educators. New Forums Press.", "Purdue Online Writing Lab. Writing Essays for Exams. owl.purdue.edu", "The Writing Center, University of North Carolina at Chapel Hill. Essay Exams. writingcenter.unc.edu"],
   "first-year-classroom": [WONG, MARZANO],
   "flipped-classroom": ["Horn, M. B., & Staker, H. (2014). Blended: Using Disruptive Innovation to Improve Schools. Jossey-Bass.", "Bergmann, J., & Sams, A. (2012). Flip Your Classroom. ISTE.", "van Alten, D. C. D., Phielix, C., Janssen, J., & Kester, L. (2019). Effects of Flipping the Classroom on Learning Outcomes and Satisfaction: A Meta-Analysis. Educational Research Review, 28.", "Guo, P. J., Kim, J., & Rubin, R. (2014). How Video Production Affects Student Engagement. Proceedings of the ACM Conference on Learning at Scale."],
   "formative-assessment-tools": [BLACK_WILIAM, "Wiliam, D. (2011). Embedded Formative Assessment. Solution Tree."],
