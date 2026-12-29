@@ -11,7 +11,7 @@ tags: ["التعلم المدمج", "تصميم التعليم", "التعليم
 
 ## أشكال تختلط في الأذهان
 
-التعلم عن بعد الكامل يحدث كله عبر الشاشة، كما في [التدريس عن بعد: كيف تجعل الحصة الافتراضية تفاعلية لا محاضرة أمام شاشات مطفأة](/articles/online-teaching). والصف المقلوب شكل خاص يطّلع فيه الطالب على الدرس في البيت ثم يتدرب في الصف، وهو موضوع [الصف المقلوب: متى ينجح ومتى يتحول إلى واجب منزلي إضافي](/articles/flipped-classroom). أما المدمج فهو الأوسع: أي مزج مقصود بين الحضور والشاشة، كالتناوب بين محطات داخل الصف نفسه كما في [محطات التعلم: كيف تدير صفًا تعمل فيه أربع مجموعات على أربعة أنشطة مختلفة](/articles/learning-stations)، أو أيام في المدرسة وأيام في البيت، أو نشاط قصير عبر الشاشة يسبق النقاش ويليه.
+التعلم عن بعد الكامل يحدث كله عبر الشاشة، كما في [التدريس عن بعد](/articles/online-teaching). والصف المقلوب شكل خاص يطّلع فيه الطالب على الدرس في البيت ثم يتدرب في الصف، وهو موضوع [الصف المقلوب](/articles/flipped-classroom). أما المدمج فهو الأوسع: أي مزج مقصود بين الحضور والشاشة، كالتناوب بين محطات داخل الصف نفسه كما في [محطات التعلم](/articles/learning-stations)، أو أيام في المدرسة وأيام في البيت، أو نشاط قصير عبر الشاشة يسبق النقاش ويليه.
 
 عرّف مايكل هورن وهيذر ستاكر التعلم المدمج بأنه برنامج يتعلم فيه الطالب جزئيًا عبر الإنترنت مع قدر من التحكم في الوقت والمكان والسرعة، وجزئيًا في مكان فعلي بإشراف، على أن تتصل الأجزاء لتقدم تجربة واحدة. كلمة الاتصال هي قلب التعريف، وبدونها عندك تعليمان متوازيان.
 
@@ -46,5 +46,4 @@ tags: ["التعلم المدمج", "تصميم التعليم", "التعليم
 
 - Horn, M. B., & Staker, H. (2014). [Blended: Using disruptive innovation to improve schools](https://www.wiley.com/en-us/Blended%3A+Using+Disruptive+Innovation+to+Improve+Schools-p-9781118955154). Jossey-Bass.
 - Means, B., Toyama, Y., Murphy, R., Bakia, M., & Jones, K. (2010). [Evaluation of evidence-based practices in online learning: A meta-analysis and review of online learning studies](https://www.sri.com/publication/education-learning-pubs/digital-learning-pubs/evaluation-of-evidence-based-practices-in-online-learning-a-meta-analysis-and-review-of-online-learning-studies/). U.S. Department of Education.
-- Bernard, R. M., Borokhovski, E., Schmid, R. F., Tamim, R. M., & Abrami, P. C. (2014). [A meta-analysis of blended learning and technology use in higher education: From the general to the applied](https://doi.org/10.1007/s12528-013-9077-3). Journal of Computing in Higher Education, 26(1), 87–122.
 - Li, S., & Wang, W. (2022). [Effect of blended learning on student performance in K-12 settings: A meta-analysis](https://doi.org/10.1111/jcal.12696). Journal of Computer Assisted Learning, 38(5), 1254–1272.
