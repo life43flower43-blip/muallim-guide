@@ -80,6 +80,8 @@ const R = {
   pashler: 'باشلر وماكدانيال ورورر وبيورك، «أنماط التعلم: المفاهيم والأدلة» (٢٠٠٨)',
   thorndike32: 'ثورندايك، «أسس التعلم» (١٩٣٢)',
   blackWiliam: 'بلاك وويليام، «التقويم والتعلم الصفي» (١٩٩٨)',
+  freeman: 'فريمان وزملاؤه، «التعلم النشط يرفع أداء الطلاب في العلوم والهندسة والرياضيات» (٢٠١٤)',
+  alfieri: 'ألفييري وزملاؤه، «هل يعزز التدريس القائم على الاكتشاف التعلم؟» (٢٠١١)',
 } as const
 
 type Key = keyof typeof R
@@ -98,6 +100,7 @@ const BY_ID: Record<string, Key[]> = {
   C065: ['bandura'], D1211: ['bandura', 'bobo'],
   C061: ['skinner'], D1209: ['schedules'],
   C059: ['pavlov'], D1204: ['pavlov'],
+  C180: ['freeman'], C182: ['bruner', 'alfieri'], C183: ['polya'], C188: ['rogers'], C296: ['dewey'], C297: ['freire'],
   C032: ['pashler'], C035: ['mcdougall', 'dunlap'], C100: ['blackWiliam'],
   C060: ['thorndike', 'thorndike32'], D1206: ['thorndike'], D1470: ['transfer'],
   D1214: ['kohler'], D1215: ['gestalt'], D1218: ['ausubel'],
