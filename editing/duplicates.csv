@@ -12,8 +12,8 @@ ability-grouping-development,tracking-ability-grouping,قريب؛ هذا الج�
 learning-from-errors,trial-error-learning,قريب؛ هذا الجزء عن التصحيح بعد المحاولة والتخمين الخاطئ. ميّزه أو تخطاه.
 mistakes-learning-children,trial-error-learning,قريب؛ ميّزه بأخطاء الأطفال في الصف أو تخطاه.
 writing-blocks,academic-writing-block-results-chapter,لم يُتخطَّ أي منهما: الأول عام عن عوائق الكتابة عند الكاتب والطالب، والثاني خاص بطالب دراسات عليا لديه بيانات جاهزة ويعجز عن كتابة فصل النتائج؛ الفرق في السؤال والقارئ
-academic-self-efficacy,self-efficacy,لم يُتخطَّ: الموجود عن نظرية الكفاءة الذاتية عند باندورا عمومًا، وهذا عن الاعتقاد الخاص بمهمة أو مادة دراسية ومصادره في المدرسة وبنائه بنجاح متدرج
-attention-students,attention-perception,لم يُتخطَّ: الموجود عن الانتباه والإدراك نظريًا، وهذا عن انتباه الطلاب داخل الصف والهواتف والضوضاء وتصميم الحصة
+academic-self-efficacy,self-efficacy,لم يُتخطَّ، فرق حقيقي: الموجود نظرية باندورا عمومًا، وهذا الاعتقاد الخاص بمهمة دراسية بعينها؛ مُيّز وربط بالموجود برابط قصير
+attention-students,attention-perception,لم يُتخطَّ، فرق حقيقي: الموجود نظري، وهذا انتباه الصف والهواتف والضوضاء وتصميم الحصة؛ مُيّز وربط بالموجود برابط قصير
 adolescent-cold-calling-freeze-class,equitable-cold-calling,لم يُتخطَّ: هذا عن تجمد المراهق وخوفه من الحكم السلبي وبدائل آمنة للمشاركة، والمقال اللاحق في الطابور عن توزيع الكلام بعدالة؛ تنبيه للمراجع عند تحرير اللاحق
 availability-heuristic,availability-lantern,لم يُتخطَّ هذا: المقال اللاحق في الطابور يبدو مكررًا لهذا في سؤال الاستدلال بالتوافر نفسه؛ تنبيه للمراجع لتخطي اللاحق أو تمييزه
 dyslexia-development,dyslexia-classroom,لا فرق تربوي كاف يبرر مقالا مستقلا دون الدخول في اضطراب حساس؛ الموجود يغطي العلامات المبكرة والتعديلات الصفية
@@ -37,13 +37,487 @@ tutoring-siblings-children,peer-tutoring,هذا عن شرح الإخوة داخ�
 adolescent-text-to-speech-homework-teen,dyslexia-classroom,هذا عن أداة نطق النصوص لواجبات مراهق عسير القراءة وضبط السرعة والمتابعة البصرية والكرامة وحدود الاختبارات؛ الآخر عن عسر القراءة في الصف عمومًا
 school-child-underline-keywords-question,test-paper-strategy,تُخطي: وضع الخط تحت كلمات السؤال جزء ضيق من استراتيجية قراءة ورقة الاختبار الأوسع في الموجود، ولا فرق يبرر مقالًا مستقلًا
 self-testing-habits,school-child-study-flashcards-self-testing,لم يُتخط: الموجود عن بطاقات أطفال الابتدائية، وهذا عادة مذاكرة عملية للطالب الأكبر: إغلاق الكتاب وصياغة الأسئلة والمحاولة والتصحيح وإعادة الأخطاء ومحفز ثابت
-self-testing-habits,retrieval-practice,لم يُتخط: الموجود يشرح نظرية الاسترجاع، وهذا تطبيقها عادة يومية بخطوات ثابتة دون إعادة شرح النظرية
+self-testing-habits,retrieval-practice,تُخطي بقرار المراجع: مكرر مع الموجود ومع study-methods-research المنشور؛ التطبيق العملي للأطفال في school-child-study-flashcards-self-testing
 self-testing-habits,desirable-difficulties,لم يُتخط: الموجود مفهوم جامع للصعوبات النافعة، وهذا عادة واحدة محددة هي الاختبار الذاتي اليومي
-letter-sounds-phonics-children,phonics-reading,لم يُتخط: الموجود عن تعليم الصوتيات عامة، وهذا عن طفل يعرف الحروف ويتعثر في دمج الأصوات، مع خصوصية العربية والتشكيل واختلاف الفصحى عن كلام البيت
+letter-sounds-phonics-children,phonics-reading,لم يُتخطَّ، فرق حقيقي: الموجود عن تعليم الصوتيات عامة، وهذا عن دمج الأصوات وخصوصية العربية (أشكال الحرف والحروف غير المتصلة والشدة واللام الشمسية وتخفيف التشكيل)؛ لا رابط لأن الموجود ليس في links.csv بعد
 student-teacher-practicum-first-classroom,student-teaching,لم يُتخط: الموجود دليل إجراءات التربية العملية من أول يوم إلى آخر حصة، وهذا عن التدريب الميداني الأول وصدمة الصف الحقيقي ودور المعلم المتعاون ومدرسة التدريب
 gifted-program-nomination,gifted-identification,لم يُتخط: الموجود عن علامات الموهبة، وهذا عن بوابة الترشيح نفسها والفحص الشامل ومراجعة القوائم بحسب الفئات
 handwriting-struggle,dysgraphia,لم يُتخط: الموجود عن عسر الكتابة اضطرابًا، وهذا عن صعوبة الخط والعار أمام الدفتر وفصل المهارة عن قيمة الطفل مع تعليم صريح لتشكيل الحروف
 teen-ai-homework-use-parents,adolescent-ai-homework-use,لا فرق جوهري: المخاطب الأسرة هنا وهناك في جوهره، والحد بين المساعدة والغش واحد؛ ادمج فكرة اتفاق الأسرة والتصريح بالمساعدة في مقال الجزء 3
 dyslexia-psychology,dyslexia-classroom,المنشور عن العلامات والتعديلات في الصف، وهذا عن الاضطراب نفسه؛ الفرق في الزاوية لا يبرر مقالين ويدخل في الحساس
-adolescent-flashcard-spaced-review-language,leitner-flashcards,لم يُتخط: الموجود عن تنظيم البطاقات في صناديق، وهذا عن تطبيق التباعد والاسترجاع على مفردات لغة ثانية عند المراهق واتجاهي الاسترجاع والاستعمال في جمل
+adolescent-flashcard-spaced-review-language,leitner-flashcards,لم يُتخطَّ، فرق حقيقي: الموجود نظام الصناديق، وهذا مفردات لغة ثانية للمراهق (حرف الجر والجنس والتصريف والمتلازمات)؛ اخُتصر شرح لايتنر إلى إحالة برابط قصير
 desirable-difficulties,study-methods-research,لم يُتخط: الموجود عن طرق المذاكرة، وهذا مفهوم جامع يفسر لماذا يخدع الأداء السريع ومتى تصبح الصعوبة ضارة، مع خلط الأنواع مثالاً مفصلاً
+left-handed-school-children,left-handed-teasing,هذا عن التكيف مع الكتابة العربية والأدوات والمقعد؛ الموجود/القادم عن السخرية من الأعسر
+scissor-skills-preschool,preschool-scissors-cutting-line,تنبيه قادم (الدفعة 06): الحالي سلّم مهارة القص عمومًا، والقادم القص على خط تحديدًا؛ يُضيَّق أو يُدمج لاحقًا
+asking-teacher-help-preschool,preschool-asking-clarifying-question,الحالي طلب مساعدة لحاجة عملية؛ الآخر سؤال توضيحي عند عدم فهم تعليمة
+asking-teacher-help-preschool,help-seeking-classroom-students,الحالي عبارات طلب مساعدة لطفل الروضة؛ الموجود صمت طالب المدرسة عن طلب المساعدة في الصف
+teacher-praise-school-children,praise-vs-rewards,الحالي مدح المعلم تحديدًا؛ الموجود المدح والمكافآت عمومًا، وربط به داخليًا
+science-vocabulary-children,vocabulary-instruction,الحالي مفردات العلوم والظاهرة قبل المصطلح؛ الموجود تعليم المفردات عمومًا
+science-vocabulary-children,academic-vocabulary-students,الحالي مفردات علوم ابتدائية؛ الموجود مفردات أكاديمية لطالب أكبر
+student-question-frequency-impression,curiosity-information-gap-learning,الحالي قراءة كثرة أسئلة الطالب بعدل؛ الموجود فجوة الفضول والتذكر
+student-question-frequency-impression,help-seeking-classroom-students,الحالي انطباع المعلم عن كثرة الأسئلة؛ الموجود صمت الطالب عن طلب المساعدة
+motivation-children,intrinsic-motivation-children,لا فرق جوهري: كلاهما عن الدافعية الداخلية عند الأطفال وحمايتها من المكافآت والضغط؛ حُرر الثاني بزاوية التراجع النمائي وتُخطي هذا
+motivation-children,intrinsic-motivation,لا فرق جوهري: المنشور يغطي متى تنفع المكافأة ومتى تضر، ولا يضيف هذا سؤالًا جديدًا؛ تُخطي
+intrinsic-motivation-children,intrinsic-motivation,لم يُتخط: المنشور عن المكافأة تنفع وتضر عمومًا، وهذا عن تراجع الدافعية الداخلية مع سنوات المدرسة واختلافه بين المواد وأثر الاختيار عند الأطفال
+intrinsic-motivation-children,student-motivation,لم يُتخط: الموجود في existing.csv عن فقدان الطالب حماسه وإعادته دون مكافآت دائمة، وهذا عن مسار التراجع النمائي الموثق وأدلته
+emotion-recognition-development,emotion-regulation-children,لم يُتخط: المنشور عن تنظيم المشاعر وإدارتها، وهذا عن تطور قراءتها وفهمها من الوجوه إلى المشاعر المختلطة والمخفية
+emotion-recognition-development,emotional-intelligence-students,لم يُتخط: المنشور عن الذكاء العاطفي مهارات صفية عامة، وهذا عن تسلسل نمو فهم الانفعالات عند الأطفال
+handwriting-development,handwriting-struggle,لم يُتخط: مقال الدفعة 03 عن صعوبة الخط والعار أمام الدفتر، وهذا عن المسار النمائي من الخربشة إلى التلقائية
+handwriting-development,cursive-handwriting-children,لم يُتخط: مقال الدفعة 01 عن اختيار المتصل والمنفصل ولوحة المفاتيح، وهذا عن تطور مهارة الخط نفسها وعبئها على التأليف
+handwriting-development,handwriting-typing-notes,لم يُتخط: الموجود في existing.csv عن تدوين الملاحظات بالقلم مقابل لوحة المفاتيح، وهذا عن نمو الخط عند الأطفال
+motor-development,motor-milestones-variation,تنبيه قادم للدفعة 16: هذا عن النمو الحركي العام ونوافذ المعالم والكفاءة، والقادم عن تفاوت توقيت المشي والزحف بين الأطفال تحديدًا فلا يكرر النوافذ نفسها
+motor-development,fine-motor-development,تنبيه قادم للدفعة 18: هذا عن الحركة الكبرى والوضعية والكفاءة، والقادم عن المهارات الحركية الدقيقة وحدها
+openness-curiosity-trait,exploration-children,لم يُتخط: المنشور عن حب الاستطلاع عند الأطفال الصغار، وهذا عن سمة الانفتاح على الخبرة ووجهيها وعلاقتها بالتحصيل عند الطلاب الأكبر
+openness-curiosity-trait,curiosity-information-gap-learning,لم يُتخط: الموجود في existing.csv عن فجوة الفضول وتذكر ما أثار السؤال، وهذا عن السمة نفسها لا عن آلية ذاكرة
+openness-curiosity-trait,curiosity-development,تنبيه قادم للدفعة 08: هذا عن سمة الانفتاح والفضول الفكري، والقادم عن تطور الفضول عبر العمر فليبن على التمييز ولا يكرر وجهي السمة
+phonological-awareness-development,preschool-rhyming-awareness,لم يُتخط: مقال الدفعة 03 عن القافية مدخلًا سمعيًا، وهذا عن تطور الوعي الصوتي كله إلى الصوت المفرد وخصوصية العربية
+phonological-awareness-development,phonics-reading,لم يُتخط: الموجود في existing.csv عن تعليم القراءة بالصوتيات وفك الشفرة، وهذا عن نمو الوعي الصوتي قبل القراءة ومعها
+phonological-awareness-development,rhyming-songs-preschool,لم يُتخط: الموجود في existing.csv عن أغاني القافية للصغار، وهذا أوسع: التسلسل الكامل وعلاقته السببية بالقراءة
+preschool-asking-clarifying-question,asking-teacher-help-preschool,لم يُتخط: مقال الدفعة 04 نفسه عن طلب المساعدة من المعلمة بالكلام عمومًا، وهذا عن ملاحظة غموض التعليمة وصياغة سؤال توضيحي محدد
+preschool-asking-clarifying-question,help-seeking-classroom-students,لم يُتخط: الموجود في existing.csv عن تردد الطالب في طلب المساعدة، وهذا عن مراقبة الفهم عند طفل الروضة قبل الخجل
+preschool-estimating-jar-marbles,number-sense-development,لم يُتخط: الموجود في existing.csv عن تمييز الطفل الكمية قبل العد، وهذا عن نشاط التقدير قبل العد ومقارنته بالنتيجة وتقدم التقدير على خط الأعداد
+preschool-estimating-jar-marbles,one-to-one-counting-preschool,لم يُتخط: مقال الدفعة 01 عن العد واحدًا واحدًا، وهذا عن التخمين المدروس قبل العد الدقيق
+preschool-estimating-jar-marbles,counting-principles,تنبيه قادم للدفعة 05: هذا عن التقدير التقريبي، والقادم عن مبادئ العد وفهم الكمية فلا يكرر حس العدد التقريبي
+preschool-estimating-jar-marbles,counting-strategies-kid,تنبيه قادم للدفعة 05: هذا عن تقدير برطمان قبل عده، والقادم عن استراتيجيات العد بالمجموعات
+preschool-plural-forms-play,grammar-development-children,تنبيه قادم للدفعة 18: هذا عن صيغ الجمع العربية تحديدًا، والقادم عن نمو النحو عمومًا فلا يعيد تفصيل الجمع
+preschool-plural-forms-play,overregularization-language,تنبيه قادم للدفعة 19: هذا يستعمل تعميم جمع المؤنث مثالًا، والقادم عن التعميم الزائد لقواعد اللغة عمومًا فليوسع الأمثلة ولا يكرر الجمع وحده
+zone-of-proximal-development,zpd-scaffolding,المنشور يجيب السؤال نفسه عمليًا، فتُخطي هذا ولم يُحرر
+preschool-substitute-teacher-day,substitute-teacher-days,هذا خاص بطفل الروضة والعلاقة والروتين والأمان؛ الموجود عن أطفال المدرسة واختبار الصف للمعلم الجديد
+reading-development-stages,phonics-reading,هذا أين يقف الطفل في خطي فك الرموز وفهم اللغة وما الدعم؛ الموجود تعليم الصوتيات تحديدًا
+report-card-conversation,report-card-comments,هذا حديث الأسرة مع الطفل عن البطاقة؛ المنشور كتابة المعلم ملاحظات الشهادة
+social-development,friendship-skills-children,هذا الانتقال من اللعب بجانب الأقران إلى اللعب معهم في الطفولة المبكرة؛ المنشور مهارات الصداقة واكتسابها
+social-development,erikson-stages,هذا لعب الأقران والمشاعر في الروضة؛ المنشور مراحل إريكسون عبر العمر
+spelling-development,spelling-instruction-children,هذا قراءة أخطاء طفل المدرسة لمعرفة مرحلته في العربية؛ الموجود التعليم الصريح للإملاء
+spelling-development,invented-spelling-preschool-children,هذا إملاء أطفال المدرسة: صوت وبنية وشكل حرف عربي؛ الموجود في الجولة 4 عن الكتابة المخترعة في الروضة وما تخبره عن القراءة
+writing-development-children,writing-process,هذا تطور التأليف من الخربشة إلى النص المنظم وعبء النسخ؛ المنشور تعليم الكتابة بوصفها عملية
+writing-development-children,handwriting-development,هذا تأليف النص والأفكار؛ الموجود تطور الخط اليدوي
+writing-development-children,spelling-development,هذا التأليف كله؛ مقال الإملاء عن الإملاء تحديدًا
+time-concept-middle-childhood,analog-clock-reading-children,هذا ترتيب كلمات الزمن قبل تقدير مددها وشعور الانتظار؛ الموجود قراءة الساعة ذات العقارب
+accused-of-cheating,adolescent-false-cheating-accusation,لا فرق جوهري يبرر مقالين؛ ادمج عدالة الإجراء وسماع الطالب والدليل قبل القرار في مقال الدفعة 07
+adolescent-forgotten-instrument-lesson,adolescent-completed-homework-left-home,الآلية واحدة وهي تذكر النية المستقبلية عند الخروج؛ دُمج مثال الآلة في مقال الواجب المنسي
+academic-integrity-norms,teen-exam-cheating-temptation,لم يُتخطَّ: الموجود رد الأسرة على تبرير المراهق، وهذا معايير المؤسسة والمدرسة وتصور سلوك الأقران وعدالة التطبيق
+adolescent-welcoming-new-student-buddy,welcoming-new-student-children,لم يُتخطَّ: الموجود أطفال وصف يقوده المعلم، وهذا مرافقة أقران للمراهق في الاستراحة والمقصف ومجموعات العمل
+adolescent-skipping-class,student-absenteeism,لم يُتخطَّ: الموجود الغياب المتكرر عمومًا، وهذا ترك حصة واحدة والاختباء داخل المدرسة ووظيفة الهروب منها؛ قورن أيضًا بـschool-refusal وchronic-absenteeism-students في existing.csv
+adolescent-copying-homework,ai-homework-design,لم يُتخطَّ: الموجود تصميم مهمة لا يكفي فيها النسخ، وهذا سلوك نسخ واجب الزميل وبدئه المتأخر وحد المساعدة المشروعة؛ قورن بـhomework-research وparental-homework-help في existing.csv
+availability-lantern,availability-heuristic,لا فرق جوهري: الفانوس استعارة للانحياز نفسه الذي يشرحه المقال المحرر في الدفعة 03؛ تُخطي
+child-teacher-relationship,teacher-student-relationship,لا فرق جوهري: المنشور يغطي لماذا تسبق العلاقة التعلم وكيف تبنى، ونسخة المراحل تغطي تغيرها عبر العمر؛ تُخطي
+ai-use-disclosure-university-assignment,adolescent-ai-homework-use,لم يُتخط: الموجود عن استعمال المراهق للأداة في الواجب وحفظ التعلم، وهذا عن إفصاح الطالب الجامعي وخوف العقاب وسياسة الجامعة
+attribution-retraining,attribution-theory,لم يُتخط: المنشور يشرح نظرية العزو عند واينر، وهذا عن تدخل إعادة التدريب وأدلته وإعادته غير المتفوقة على الضابطة
+belonging-uncertainty-college,teacher-student-relationship,لم يُتخط: المنشور عن بناء العلاقة عمومًا، وهذا عن شك انتماء طلاب الأقليات وتدخل الانتماء وإعادته الواسعة المشروطة بفرص الانتماء
+teacher-expectancy,teacher-expectations-students,تُخطي: السؤال نفسه، ويبقى الموجود مقالًا واحدًا للتوقعات. قابل للنقل إليه: قنوات وصول التوقع (سؤال غني/مهمة أصعب/وقت انتظار/تعليق يدل على خطوة)، جنتراب وزملاؤها 1026 طالب صف أول، تيمرمانس وروبي-ديفيز 42 معلمًا، هولنشتاين وزملاؤه، وسجل توزيع الفرص في حصة واحدة
+historical-thinking,historical-thinking-students,تُخطي: السؤال نفسه. قابل للنقل: القراءة الجانبية الرقمية عند واينبرغ وماكغرو، «مفهوم في زمنه» لا يعني صوابًا، تطبيق الأسئلة على صورة عائلية وخبر متداول، نتيجة رايزمان
+tracking-ability-grouping,ability-grouping-classroom,لم يُتخطَّ، فرق حقيقي: الموجود عن التجميع حسب المستوى داخل الصف ووصمه، وهذا عن الفرز المبكر إلى مسارات ثابتة بمنهج أفقر وتوقعات أدنى وإلغاء المسار الأدنى؛ مُيّز بالعنوان والمقدمة، ولا رابط لأن الموجود ليس في links.csv بعد
+adolescent-cold-calling-freeze-class,cold-calling-classroom,لم يُتخطَّ، فرق حقيقي: الموجود عن إدارة المناداة عمومًا، وهذا عن تجمد المراهق وخوفه وبدائل آمنة للمشاركة؛ مُيّز نصيًا، ولا رابط لأن الموجود ليس في links.csv بعد
+preschool-rhyming-awareness,rhyming-songs-preschool,تُخطي: السؤال نفسه. قابل للنقل: خصوصية العربية (عامية البيت وفصحى الكتاب)، تفوق الترديد على الاستماع عند إغباريا-غاناما وزملائها وبقاء الأثر إلى الصف الأول، والتدرج من نهاية الكلمة إلى الصوت المفرد الأقوى ارتباطًا بقراءة الكلمات
+one-to-one-counting-preschool,cardinality-principle-counting-preschool,لم يُتخطَّ، فرق حقيقي: الموجود سؤاله مبدأ العددية (آخر رقم هو الجواب)، وهذا سؤاله المطابقة واحدًا لواحد (اللمس والقفز والتكرار والتحريك جانبًا)؛ مُيّز في المقدمة، ولا رابط لأن الموجود ليس في links.csv بعد
+divided-attention,attention-perception,لم يُتخطَّ، فرق حقيقي: سؤاله تعدد المهام وكلفة التبديل، لا اختيار الدماغ ما يتعلمه ولا انتباه الصف؛ رُبط بالموجود برابط قصير
+homework-development,homework-battles-children,تُخطي ودمج: تغير الفائدة مع العمر وعلامات العبء نُقلا إلى homework-battles-children، وهو الباقي لروتين البيت
+parental-involvement-achievement,homework-battles-children,تُخطي ودمج: ترتيب أشكال مشاركة الأهل (تطلعات فان وتشين، تنشئة هيل وتايسون الأكاديمية) نُقل بمرجعيه إلى homework-battles-children
+teacher-influence,teacher-expectations-students,لا تكرار بعد التحرير: حُذف قسم التوقعات وبجماليون من teacher-influence فصار عن العلاقة والكلمة وحدهما، ويبقى الموجود مقالًا واحدًا للتوقعات
+complex-instructions-following,listening-instructions-classroom-children,السؤال نفسه تقريبًا: لماذا ينسى الطفل خطوات التعليمة وكيف تُعطى؛ الموجود يغطي الذاكرة العاملة والتقسيم والعرض العملي، فلا زاوية جديدة
+counting-principles,one-to-one-counting-preschool,الموجود يغطي المطابقة واحدًا لواحد؛ ومقال مبادئ العد العام سيعيدها مع مبدأ العددية المغطى في cardinality-principle-counting-preschool
+counting-principles,cardinality-principle-counting-preschool,الموجود يغطي فهم أن آخر كلمة عدد هي العدد الكلي، وهو أحد مبادئ العد الأساسية في المقال المتخطى
+classroom-climate-development,teacher-student-relationship,قريب غير متخطى: الموجود عن علاقة المعلم بطالبه، والمحرر عن مناخ الصف كله (أمان وعدالة وعلاقات زملاء وتنظيم) وعلاقة المعلم بُعد واحد فيه
+classroom-climate-development,classroom-routines,قريب غير متخطى: الموجود عن إجراءات الروتين الصفي، والمحرر عن الشعور العام بالأمان والعدالة والانتماء الذي يصنعه الروتين وغيره
+collecting-hobby-middle-childhood,autonomy-children,قريب غير متخطى: الموجود عن الاستقلالية عامة، والمحرر عن هواية الجمع وحدود المال والمكان والسلامة والمقايضة
+content-choices-children,digital-citizenship,قريب غير متخطى: الموجود عن المواطنة الرقمية العامة، والمحرر عن تدريب الطفل عمليًا على اختيار المحتوى ووساطة الأهل وقاعدة الإبلاغ
+content-choices-children,cyber-safety,قريب غير متخطى: الموجود عن الأمان الرقمي وكلمات المرور والاحتيال، والمحرر عن ذوق الاختيار والحوار حول المحتوى مع حد التواصل مع الغرباء
+cough-etiquette-preschool,habit-building-children,قريب غير متخطى: الموجود عن بناء العادات عامة، والمحرر عن تسلسل محدد للسعال والعطس وغسل اليدين وأدلة حملات نظافة اليدين في المدارس
+counting-strategies-kid,mental-arithmetic-development,قريب غير متخطى: الموجود المحرر في الدفعة 04 عن الحساب الذهني والجمع والتفكيك، والمحرر هنا عن عد مجموعة كبيرة بالتجميع بالخمسات والعشرات والتحقق
+counting-strategies-kid,one-to-one-counting-preschool,قريب غير متخطى: الموجود عن المطابقة واحدًا لواحد عند الروضة، والمحرر عن الخطوة التالية بعد إتقانها وهي التجميع
+disability-identity-pride,inclusive-classroom,قريب غير متخطى: الموجود عن دعم المعلم للطالب ذي الإعاقة في الصف الدامج، والمحرر عن هوية الطالب وفخره أو تفضيله أن يُعرَف كطفل عادي ولغة الوصف
+eid-gift-money-plan,gift-money-children,لا فرق جوهري: كلاهما عن تحويل عيدية العيد إلى درس إدارة مال بخطة ثلاثية للادخار والإنفاق والمشاركة؛ تُخطي هذا ويُحرر الأوسع عنوانًا في الجزء 3
+divorced-parents-parent-teacher-meeting-seating,divorce-children,لم يُتخط: المنشور عن أثر الانفصال في الطفل وحمايته، وهذا عن إدارة اجتماع المعلمة عمليًا بمعلومات عادلة واجتماع مشترك أو منفصل
+divorced-parents-parent-teacher-meeting-seating,parent-teacher-meeting,لم يُتخط: المنشور عن تحضير اجتماع أولياء الأمور عمومًا، وهذا عن حالة الوالدين المطلقين وعدم إقحام الطفل رسولًا
+end-year-teacher-thanks,adolescent-thanking-teacher-note,لم يُتخط: الموجود في الطابور عن رسالة مراهق لمعلمه، وهذا عن طفل أصغر وشكر محدد بلا هدية مكلفة أو إلزام وبإشراف الأسرة
+emergency-instructions-obedience,school-safety,لم يُتخط: المنشور عن الأمن والسلامة المدرسية عمومًا، وهذا عن تدريب الطفل على تنفيذ تعليمات تختلف باختلاف الخطر
+dropout-development,student-absenteeism,لم يُتخط: المنشور عن الغياب المتكرر وأسبابه، وهذا عن مسار فك الارتباط الكامل حتى ترك التعليم وخطة البقاء والعودة
+explain-to-teddy,peer-tutoring,لم يُتخط: المنشور عن تعليم الأقران في الصف، وهذا عن شرح طفل لدمية في البيت واستدعاء من الذاكرة مع تحقق لاحق
+false-gurus,guru-psychology,لا فرق جوهري: كلاهما عن معلم روحي أو مدرب زائف يبني تبعية أتباعه، وقد تُخطي الموجود خارج الموضوع بقرار المراجع؛ تُخطي هذا أيضًا
+first-generation-college-students,belonging-uncertainty-college,قريب لكنه ليس مكررًا حرفيًا: الموجود عن تفسير طالب جامعي لعثرته وانتمائه، وهذا أوسع عن الجيل الأول في الأسرة؛ تُخطي لأن طلاب الجامعة ليسوا جمهور الموقع
+free-rider-children,group-project-fairness-students,لا فرق جوهري: الموجود عن عمل واحد وتوقيع الجميع في المشروع الجماعي وعدالة المسؤولية الفردية، وهذا عن رفيق لا يشارك ويأخذ نصيبه؛ تُخطي
+free-rider-children,group-project-roles-children,القادم في الدفعة 09 عن أدوار مشروع أطفال الابتدائية وتقاسم العمل، وهو موضع حلول الأدوار المعلنة؛ تُخطي هذا حتى لا يتكرر الحل
+gift-money-children,eid-gift-money-plan,لا فرق جوهري: كلاهما عن تحويل عيدية العيد إلى درس ادخار وإنفاق وعطاء بمراجعة أسرية؛ حُرر هذا وبقي eid-gift-money-plan متخطى مكررًا معه
+feelings-through-stories,emotion-recognition-development,لم يُتخط: المحرر في الدفعة 04 عن تطور قراءة المشاعر من الوجوه إلى المشاعر المختلطة، وهذا عن استعمال قصة أو فيلم وحوار بعده لتدريب تفسير سبب الشعور
+feelings-through-stories,storytelling-teaching,لم يُتخط: المنشور عن القصة في التدريس وتذكر الدرس، وهذا عن حوار المشاعر بعد مشهد في قصة أو فيلم
+first-bank-account,gift-money-children,لم يُتخط: المحرر الباقي في الدفعة نفسها عن مبلغ عيدية يصل دفعة واحدة ويقسم، وهذا عن حساب ادخار وسجله ورسومه وحدود السحب ومراجعة الكشف
+first-bank-account,allowance-money-children,لم يُتخط: القادم في الدفعة 14 عن المصروف الدوري، وهذا عن أداة الحساب نفسها ومتى تنفع ومتى تبقى ورقة
+folding-paper-preschool,school-origami-diagram-steps,لم يُتخط: القادم في الدفعة 12 عن طفل ابتدائية يتبع مخطط خطوات، وهذا عن طفل روضة يطابق الزوايا ويضغط الطية في تسلسل قصير
+folding-paper-preschool,paper-plane-testing,لم يُتخط: القادم في الدفعة 11 عن اختبار الطائرات الورقية بعدالة وقواعد القياس، وهذا عن مهارة الطي نفسها قبل الطيران
+fractions-understanding-development,fraction-misconceptions-children,لم يُتخط: الموجود من الجولة 4 عن انحياز العدد الصحيح ولماذا يظن الطفل الربع أكبر من النصف، وهذا عن مسار فهم الكسر مقدارًا وموضعًا وتكافؤًا وعمليات
+fractions-understanding-development,school-fraction-number-line-placement,لم يُتخط: القادم في الدفعة 06 عن مهارة وضع كسور على خط أعداد تحديدًا، وهذا أوسع في معاني الكسر وتطور فهمه
+fractions-understanding-development,school-fraction-equivalent-halves-quarters,لم يُتخط: القادم في الدفعة 06 عن تكافؤ النصف والربعين تحديدًا، وهذا يضع التكافؤ داخل فهم المقدار والعمليات
+grandparent-video-ritual,intergenerational-learning,لم يُتخط: المحرر في الدفعة 02 عن تعلم متبادل عام بين جد وحفيد، وهذا عن روتين مكالمة فيديو منتظمة بموعد ونشاط ووداع وخصوصية
+grandparent-video-ritual,family-stories-children,لم يُتخط: القادم في الدفعة 15 عن حكايات الجدة وتاريخ الأسرة، وهذا عن إدارة مكالمة فيديو قصيرة تحفظ الصلة عن بعد
+gift-money-children,allowance-money-children,لم يُتخط: القادم في الدفعة 14 عن المصروف الدوري وتصحيح الخطأ في الدفعة التالية، وهذا عن مبلغ موسمي يصل دفعة واحدة ويحتاج اتفاقًا قبل أول شراء
+gift-money-children,first-bank-account,لم يُتخط: المحرر في الدفعة نفسها عن أداة الحساب وسجله ورسومه، وهذا عن تقسيم عيدية محسوسة بين هدف وإنفاق حر وعطاء
+gratitude-hard-days,entitlement-child,المنشور عن الطفل المتطلب والامتنان عامة؛ هذا عن اليوم الصعب وعدم فرض الإيجابية أو إنكار الحزن
+gratitude-hard-days,gratitude-children (queue batch 15),القادم عن الامتنان عامة؛ هذا عن الأيام الصعبة تحديدًا وحدود تمرين الامتنان
+gratitude-hard-days,gratitude-development-children (queue batch 18),القادم عن نمو الامتنان؛ هذا عن ممارسته يومًا صعبًا بلا إنكار
+homeschooling,homeschooling-structure,هذا قرار الأسرة العام وأدلته وكلفته وقانونه؛ الثاني بنية اليوم الدراسي وجدوله فقط
+homeschooling-structure,homeschooling,هذا بداية اليوم والخطة والمهام والختام؛ الأول قرار التعليم المنزلي نفسه
+honesty-values-teach,lying-children,المنشور عن كذب الأطفال وأسبابه؛ هذا بناء الصدق استباقيًا بالقدوة وأمان الاعتراف
+honesty-values-teach,values-education,المنشور عن تعليم القيم عامة؛ هذا الصدق تحديدًا وفصل نتيجة الفعل عن عقاب الاعتراف
+limited-time-offer,gaming-addiction,المنشور عن إدمان الألعاب؛ هذا ضغط العد التنازلي والندرة والخوف من الفوات وقاعدة الانتظار
+losing-psychology,losing-gracefully-children (queue batch 15),تأطيره لخسارة طفل يكرر القادم؛ أصله البالغ خارج الجمهور فتُخطي
+losing-psychology,resilience-students,المنشور عن صمود الطالب؛ الأصل نفور خسارة عام للبالغين فتُخطي
+mistake-recovery-ritual,mistake-autopsy-gentle,مكرر ضيق: طقس التوقف والعودة خطوة داخل تحليل الخطأ، دُمج فيه وتُخطي هذا
+mistake-autopsy-gentle,learning-from-errors,قريب: الموجود عن مناخ الخطأ الصفي وتصحيح المعلم العلني، وهذا تحليل شخصي هادئ بعد الخطأ وفصل الذات عنه
+multiple-teachers-adjust,middle-school-transition,قريب: الموجود عن الانتقال العام وتراجع طالب كان ناجحًا، وهذا تنظيم توقعات عدة معلمين ومواعيدهم
+name-writing-preschool,preschool-name-writing-first-letters,مكرر شبه تام لاحق في الدفعة 06: هذا أسبق فيُحرر هنا ويُتخطى اللاحق عند وصوله
+note-taking-first-doodles,mind-maps-lesson,قريب: الموجود عن الخريطة الذهنية لتلخيص الدرس، وهذا رسم معنى الفكرة الواحدة وحدود الخربشة الحرة
+note-taking-first-doodles,note-taking-primary-children,قريب في الدفعة نفسها: هذا رسم المعنى، والآخر اختيار الكلمات المفتاحية بهيكل موجه
+note-taking-primary-children,handwriting-typing-notes,قريب: الموجود يسأل عن القلم مقابل لوحة المفاتيح، وهذا تعليم اختيار الكلمة المفتاحية ومراجعة الملاحظات
+note-taking-primary-children,note-taking-children,قريب جدًا لاحق في الدفعة 10: هذا أسبق ومخصص لطفل الابتدائية، فيُتخطى اللاحق أو يُميَّز بصرامة عند وصوله
+neet-young-people-development,dropout-development,متداخل في الدفعة نفسها من حيث ترك التعليم والوقاية والعودة، وهو خارج الجمهور فتُخطي
+parent-child-negotiation,autonomy-children,قريب: الموجود عن بناء الاستقلالية عمومًا، وهذا التفاوض داخل حدود وموضوعه وأسلوبه
+parent-travel-missing,separation-anxiety-children,قريب سطحيًا: الموجود عن قلق الانفصال، وهذا سفر عمل متكرر وتواصل متوقع وروتين وداع وعودة
+peer-assessment,peer-assessment-classroom,السؤال نفسه: تصحيح الطلاب أعمال بعضهم بمعايير وتغذية راجعة؛ لا زاوية جديدة
+peer-assessment,student-self-assessment,الموجود يجمع التقويم الذاتي وتقويم الأقران شريكًا في تقويم التعلم؛ المقال المتخطى يعيد شق الأقران
+preschool-apology-making,apologizing-child,الموجود يغطي ترتيب الهدوء ورؤية الأثر والإصلاح والقول عند عمر الروضة وما بعده؛ المتخطى تضييق عمري بلا سؤال جديد
+preschool-name-writing-first-letters,name-writing-preschool,الموجود يغطي الحرف الأول وكتابة الاسم كاملًا والحروف المتصلة في العربية؛ لا فرق جوهري
+peer-pressure-students,peer-pressure-teenagers,قريب غير متخطى: الموجود عن المراهقين وموضوعاتهم، والمحرر عن مجاراة طلاب المدرسة قبل المراهقة ورفيق الاختلاف والرفض القصير
+peer-tutoring-middle-childhood,peer-tutoring,قريب غير متخطى: الموجود عام عن تعلم الأقران، والمحرر محدد بالطفولة المتوسطة وأدوار الشارح والمستمع والفحص الفردي
+pluralistic-ignorance,pluralistic-ignorance-ambiguous-emergency,فُصل فصلًا حقيقيًا: الأول عن صمت الصف ومعايير الجماعة وكشف الآراء، والثاني عن تأخر الشهود في طارئ غامض وخطوة السلامة
+preschool-clock-hour-hand-routine,analog-clock-reading-children,قريب غير متخطى: الموجود عن قراءة الساعة ذات العقارب وصعوبتها، والمحرر عن ربط موضع عقرب الساعات بأنشطة الروتين قبل الدقائق
+recess-psychology,recess-learning,لا فرق جوهري: المنشور في الجولة 4 عن استراحة المدرسة والتعلم واللعب، وهذا عن نفسية الفسحة والصداقة والإقصاء في الساحة؛ تُخطي
+preschool-walking-line-holding-rope,classroom-transitions-children,تُخطي: الموجود عن الانتقالات بين الأنشطة عمومًا، وهذا روتين واحد ضيق هو حبل النزهة لا يستحق مقالًا مستقلًا
+quiet-student-competence-impression,shy-students,لم يُتخط: المنشور عن تشجيع الطالب الخجول على المشاركة، وهذا عن انحياز انطباع المعلم لكفاءة الصامت وفجوة تقديره عن الاختبارات المقننة
+programmed-instruction,skinner-operant-conditioning,لم يُتخط: المنشور عن نظرية الإشراط الإجرائي عمومًا، وهذا عن تطبيقها تصميمًا لمادة متسلسلة بخطوات وإجابة فورية وحجم أثرها
+programmed-instruction,mastery-learning,لم يُتخط: التعلم للإتقان ينظم وحدات واختبارات إتقان وعلاجًا، والتعليم المبرمج مسار خطوات صغيرة مرسوم سلفًا بسرعة ذاتية
+preschool-number-symbols-reversal,dyscalculia,لم يُتخط: عسر الحساب عن فهم العدد والكمية، وهذا عن قلب اتجاه رمز الرقم عند الكتابة مع سلامة العد
+preschool-story-picture-prediction,reading-comprehension-strategies,لم يُتخط: المنشور عن فهم النصوص المقروءة، وهذا عن توقع طفل الروضة من الصور قبل القراءة واستنتاج هدف الشخصية
+scaffolding-learning,zpd-scaffolding,لا فرق جوهري: المنشور عن منطقة النمو القريبة والسقالة في حصة واحدة، وهذا عن السقالات التعليمية دعمًا مؤقتًا يصنع الاستقلال؛ تُخطي
+school-attendance-register-answering-present,classroom-routines,المنشور عن الروتين الصفي عمومًا، وهذا عن لحظة الرد على مناداة الحضور وحدها؛ تُخطي لضيقه لا لتكرار حرفي
+school-email-teacher-absence-note,parents-communication,المنشور عن تواصل أولياء الأمور مع المدرسة في المواقف الصعبة، وهذا عن بريد غياب واحد يكتبه طفل؛ تُخطي لضيقه الإجرائي
+school-fraction-equivalent-halves-quarters,school-fraction-number-line-placement,لم يُتخط: هذا عن ثبات الكمية عند تقسيم الأجزاء وتجميعها، والآخر عن موضع الكسر ومسافته من الصفر على خط الأعداد
+school-fraction-equivalent-halves-quarters,fractions-understanding-development,لم يُتخط: المحرر في الدفعة 05 أوسع في مسار فهم الكسر، وهذا مركز على تكافؤ النصف والربعين ونماذجه
+school-fraction-number-line-placement,fractions-understanding-development,لم يُتخط: المحرر في الدفعة 05 أوسع في معاني الكسر، وهذا مركز على بناء التقسيم ووضع الكسر على الخط
+school-child-forgotten-homework-telling-teacher,homework-research,لم يُتخط: المنشور عن مقدار الواجب وفائدته، وهذا عن اعتراف الطفل بنسيانه وتعويضه دون خوف
+school-child-new-teacher-midyear,first-week-class,لم يُتخط: المنشور عن أسبوع المعلم الأول مع صف جديد في بداية العام، وهذا عن انتقال طفل إلى معلم جديد وسط العام
+school-discipline-disparities,positive-discipline,لم يُتخط: المنشور عن إدارة السلوك دون صراخ وتهديد، وهذا عن تفاوت الإحالة والعقوبة على سلوك متشابه ومراجعة البيانات
+rural-dialect-bias,non-arabic-speakers,لم يُتخط: المنشور عن دعم طالب لا يتقن لغة التدريس، وهذا عن حكم السامع على لهجة يعرفها الطالب ويتواصل بها
+school-child-decimal-money-prices,fractions-understanding-development,لم يُتخط: المحرر في الدفعة 05 عن الكسور، وهذا عن القيمة المنزلية بعد الفاصلة في الأسعار
+self-concept-development,self-esteem,المنشور عن تقدير الذات التقييمي ورضا الطالب عن قيمته؛ هذا عن الصورة الوصفية لمفهوم الذات في مجالات منفصلة وتطورها
+self-concept-development,self-efficacy,المنشور عن حكم الطالب على قدرته في مهمة قادمة عند باندورا؛ هذا عن صورته الأعم والأثبت عن نفسه مجالًا بعد مجال
+seat-separation-children,classroom-seating,المنشور عن تنظيم مقاعد الصف وأثر ترتيب المكان عمومًا؛ هذا عن لحظة فصل صديقين تحديدًا ومعناها عند الطفل وحفظ الصداقة خارج المقعد
+small-numbers-law,halo-effect-grading,المنشور عن تلوين انطباع واحد لبقية الأحكام في التصحيح؛ هذا عن حجم العينة الصغيرة وتقلبها والمعدل الأساسي في حكم المعلم
+school-year-countdown,year-end-reflection,المنشور عن وداع المعلم لطلابه وتأمله عامه؛ هذا عن عدّاد الأيام الأخيرة عند الطفل وفرح العطلة وحزن الوداع في الأسرة
+screw-vs-nail-kids,لا مقال أوسع موجودًا بعد,تُخطي لضيقه؛ مكانه مقال مستقبلي أوسع عن اختيار الأدوات المناسبة وسلامتها لا مقال عن برغي ومسمار وحدهما
+souq-haggling-watch,لا مقال أوسع موجودًا بعد,تُخطي لضيقه؛ مكانه مقال مستقبلي أوسع عن فهم الطفل للمال والسعر والتفاوض المهذب لا مشاهدة مساومة واحدة
+self-forgiveness,resilience-students,المنشور عن نهوض الطلاب بعد الفشل في المدرسة؛ هذا أصله بالغ حساس عن الذنب والعار فتُخطي ولم يُؤطر للطلاب
+student-psychology,child-anxiety-school,عام مكرر: الموجود يعالج قلق الطلاب بعلامات وخطوات، والمتخطى عنوان شامل لنفسية الطالب بلا سؤال مستقل
+student-psychology,student-motivation,عام مكرر: الموجود يعالج فقدان الحماس وإعادته، والمتخطى يجمع الدافعية مع موضوعات نفسية أخرى موجودة
+teacher-burnout-classroom-noise-midlife,teacher-burnout,قريب جدًا: المنشور يعالج علامات الاحتراق وما يساعد، والمتخطى يضيف الضجيج ومنتصف العمر فقط فتُرك دون لمس
+teacher-psychology,teacher-burnout,عام مكرر: الموجود يعالج إنهاك المعلم وعلاماته، والمتخطى عنوان شامل لنفسية المعلم بلا سؤال مستقل
+teacher-psychology,teacher-student-relationship,عام مكرر: الموجود يعالج العلاقة بالطالب، والمتخطى يجمعها مع الضغط والوقت والكفاءة في مقال واحد
+stair-climbing-toddler-teaching-safety,school-safety,قريب: الموجود سلامة عامة، وهذا بوابة درج وتدريب صغير في البيت
+student-handwriting-impression,halo-effect-grading,قريب: الموجود أثر انطباع عام في التصحيح، وهذا وضوح الخط تحديدًا وانفصال درجته عن المحتوى
+sunburn-afternoon-lesson,school-safety,قريب: الموجود سلامة عامة، وهذا وقاية من الشمس بعد حمرة وخطة ظل لليوم التالي
+swinging-independent-preschool,autonomy-children,قريب: الموجود استقلالية عامة، وهذا دفع الأرجوحة وإيقافها وسلامة ممرها
+talk-teacher-privately,teacher-student-relationship,قريب: الموجود بناء العلاقة عمومًا، وهذا تعليم جملة طلب مساعدة محددة على انفراد آمن وظاهر
+teacher-human-children,teacher-student-relationship,قريب: الموجود العلاقة والهيبة عمومًا، وهذا صورة المعلم إنسانًا يخطئ ويعتذر ويصلح
+teacher-social-status,teacher-burnout,قريب: الموجود إنهاك المعلم، وهذا تقدير المجتمع للمهنة وعلاقته بالبقاء والرضا
+teacher-wait-time,wait-time-questioning,السؤال نفسه: إطالة صمت المعلم بعد السؤال ليشارك طلاب أكثر بعدل؛ لا زاوية جديدة
+teen-teacher-conflict,adolescent-teacher-conflict,السؤال نفسه: خلاف المراهق مع معلمه وحماية المادة والدرجات ومتى يتدخل الأهل؛ المحرر سابقًا يغطيه
+thesis-supervisor-relationship,mentor-teacher,قريب في الإرشاد لكنه لمعلم جديد مع مرشده في المدرسة؛ المتخطى عن إشراف جامعي على رسالة وهو خارج الجمهور
+tipping-waiter-lesson,rude-child-respect,الأقرب عن احترام الطفل وبناء الأدب؛ الإكرامية موقف واحد أضيق من أن يحمل مقالًا مستقلًا
+teachers-pet-accusation,teacher-student-relationship,قريب غير متخطى: الموجود عن بناء علاقة المعلم بطالبه عمومًا، والمحرر عن وسم الأقران وتوزيع الأدوار ومكانة الطفل بينهم
+teen-mentor-teacher,mentor-teacher,قريب غير متخطى: الموجود عن معلم جديد ومرشده المهني، والمحرر عن مراهق يطلب إرشاد معلم لهدف محدد بحدود آمنة
+teen-mentor-teacher,guidance-teacher-role,قريب غير متخطى: الموجود عن حدود دور المعلم والمرشد المدرسي، والمحرر عن مهارة الطالب في طلب الإرشاد ومتابعته
+top-students-media-honoring,praise-vs-rewards,قريب غير متخطى: الموجود عن المدح والمكافآت عند الأطفال، والمحرر عن نشر تكريم الأوائل علنًا وأثره في المتفوق وبقية الطلاب
+ability-grouping-development,ability-grouping-classroom,لا فرق جوهري: الموجود في الجولة 4 عن تجميع الطلاب حسب المستوى وآثاره، وهذا عن التجميع حسب القدرة في الصفوف المدرسية؛ تُخطي
+academic-confidence,self-efficacy,تُخطي: المنشور عن الكفاءة الذاتية عند باندورا، وهذا يطبقها على المهمة الدراسية باسم الثقة الأكاديمية دون سؤال جديد
+academic-confidence,academic-self-efficacy,تُخطي: في الطابور مقال بالاسم نفسه تقريبًا عن الكفاءة الذاتية الأكاديمية، فلا حاجة لمقالين عن الحكم على القدرة في مهمة دراسية
+tutor-or-parent,parental-homework-help,لم يُتخط: المنشور عن مساعدة الأهل في الواجب متى تنفع ومتى تضر، وهذا عن قرار إسناد الشرح لمدرس خصوصي مقابل بقائه عند الوالدين
+adaptive-learning,differentiated-instruction,لم يُتخط: التعليم المتمايز تخطيط معلم لمسارات جماعات، وهذا قرار خطوة تالية يتغير بعد إجابة الطالب نفسه
+admit-not-knowing-children,exploration-children,لم يُتخط: حب الاستطلاع عن دافع السؤال عمومًا، وهذا عن الاعتراف بحدود المعرفة والجملة التي تليه
+adolescent-career-aptitude-test-result,career-guidance,لم يُتخط: التوجيه المهني عن عمل المعلم في مستقبل طالبه عمومًا، وهذا عن قراءة نتيجة اختبار ميول بعينها وتحويلها إلى تجارب
+adolescent-free-reading-decline,reading-culture,المنشور عن تشجيع القراءة الحرة عند الطلاب عمومًا، وهذا عن تراجعها في المراهقة؛ القرب مع مقال الدفعة 02 يجعل التخطي أولى
+adolescent-fishing-trip-patience,children-waiting-patience,في الطابور (دفعة 01) مقال عن انتظار الأطفال عمومًا، وهذا عن رحلة صيد واحدة لمراهق؛ تُخطي لضيقه لا لتكرار حرفي
+adolescent-college-application-essay-teen,writing-process,لم يُتخط: المنشور عن تعليم الكتابة عمليةً، وهذا عن مقال تقديم جامعي وخبرة المراهق وصوته وعدالة الدعم
+adolescent-entrance-exam-retake-teen,exam-review-week,لم يُتخط: المنشور عن أسبوع المراجعة، وهذا عن قرار إعادة امتحان قبول وكلفته وبديله
+adolescent-diary-journaling,parent-teen-dialogue,لم يُتخط: المنشور عن فتح الحوار مع المراهق، وهذا عن كتابة خاصة لا يقرأها الأهل وحدود الخصوصية
+adolescent-exam-room-noise-distraction,classroom-noise,لم يُتخط: مقال الجولة 4 عن ضجيج الصف أثناء الدرس، وهذا عن ضوضاء قاعة الامتحان وعدالة القياس
+adolescent-false-cheating-accusation,dealing-with-cheating,لم يُتخط: المنشور عن تقليل الغش، وهذا عن اتهام باطل وإجراء سماع الطالب والدليل قبل القرار؛ وهو الناجي الذي دُمج فيه accused-of-cheating من الدفعة 04
+adolescent-family-business-weekend-work,career-guidance,لم يُتخط: المنشور عن التوجيه المهني عمومًا، وهذا عن عمل المراهق في مشروع أسرته وشروطه وعلاقته بوالديه
+adolescent-foreign-film-subtitles-learning,non-arabic-speakers,لم يُتخط: المنشور عن دعم طالب لا يتقن لغة التدريس، وهذا عن نوع الترجمة المصاحبة لفيلم بلغة يتعلمها المراهق
+adolescent-foreign-language-pronunciation-shyness,shy-students,لم يُتخط: المنشور عن الطالب الخجول عمومًا، وهذا عن خجل النطق بلغة أجنبية واللكنة والفهم
+adolescent-graph-interpretation-news,graph-interpretation-students,مكرر قريب جدًا: الموجود يعالج قراءات الرسم البياني قبل تصديق المنحنى، والمتخطى يطبقها على أخبار مراهق في الرابعة عشرة فتُرك دون لمس
+adolescent-lisp-speech-teen,speech-language-delay,قريب وحساس: المنشور يعالج علامات اضطرابات النطق واللغة، والمتخطى لثغة مراهق تحديدًا وهي لمختص نطق فتُرك دون لمس
+adolescent-martial-arts-belt-test-failure,resilience-students,ضيق قريب: الموجود يعالج النهوض بعد الفشل، والمتخطى رسوب اختبار حزام واحد فتُرك دون لمس
+adolescent-reading-aloud-class,reading-aloud-assessment,مكرر قريب: المنشور يعالج ما يسمعه المعلم في القراءة الجهرية، والمتخطى قراءة مراهق أمام زملائه فتُرك دون لمس
+adolescent-reading-aloud-class,reading-aloud-older-children,مكرر قريب: الموجود في الجولتين 1 و2 يعالج القراءة بصوت عال بعد تعلم القراءة، والمتخطى زاوية صفية أضيق فتُرك دون لمس
+adolescent-graffiti-vandalism-teen,peer-pressure-teenagers,قريب: الموجود ضغط الأقران عمومًا، وهذا إصلاح ضرر الكتابة على الجدران ومساحة رسم مشروعة
+adolescent-homework-planner-abandoned,homework-research,قريب: الموجود كمية الواجب وفائدته، وهذا هجر أداة التنظيم وتحويلها إلى عادة بمراجعة
+adolescent-menstrual-product-choice-learning,parent-teen-dialogue,قريب: الموجود حوار المراهق في البيت عمومًا، وهذا اختيار منتجات الدورة وقواعد سلامتها وخصوصيتها
+adolescent-school-sports-tryouts,resilience-students,قريب: الموجود المرونة بعد الفشل عمومًا، وهذا الاستعداد لاختبار فريق واحتمال عدم القبول وسلامة التدريب
+adolescent-school-suspension-discipline,teen-expelled-school-parents-advocacy,قريب: الموجود فصل نهائي ودفاع الوالدين، وهذا إيقاف مؤقت وأثره وخطة العودة
+adolescent-school-suspension-discipline,school-discipline-disparities,قريب: الموجود تفاوت العقوبات بين الطلاب، وهذا أثر الإيقاف وبدائله وعودة الطالب
+adolescent-spelling-errors-teen-shame,spelling-instruction-children,قريب: الموجود تعليم الإملاء للأطفال، وهذا خجل المراهق وتجنبه ونمط خطئه
+adolescent-spelling-errors-teen-shame,spelling-development,قريب: الموجود تطور الإملاء عمومًا، وهذا أخطاء مراهق متكررة وخجله منها
+adolescent-sign-language-club-learning,sign-language-hearing-adults,قريب: الموجود سامع بالغ يتعلم لغة الإشارة، وهذا ناد مدرسي لمراهق وثقافة الصم والتواصل مع أقران
+aggression-psychology,aggressive-behavior,قريب: المنشور تصرف المعلم لحظة السلوك العدواني وبعدها، وهذا تفسير العدوان وأنواعه التفاعلي والاستباقي
+algorithm-psychology,ai-homework-design,متخطى قريب: المنشور تصميم واجب مع الذكاء الاصطناعي، والمتخطى نفسية خوارزميات عامة خارج سؤال المعلم والأسرة
+alexithymia,emotion-regulation-children,متخطى قريب: المنشور تنظيم مشاعر الأطفال عمليًا، والمتخطى سمة نفسية عامة حساسة بلا سؤال محدد
+alternative-assessment,authentic-assessment,السؤال نفسه: قياس التعلم بأداء ومهمات ذات معنى هو التقويم الواقعي الأصيل المنشور؛ لا زاوية جديدة
+attitude-stability-test-retest,validity-reliability,قريب مكرر في جوهره: ثبات القياس بإعادة الاختبار يغطيه مقال الصدق والثبات المنشور، والباقي قياس اتجاهات عام خارج عمل المعلم اليومي
+belonging-sense-building,school-belonging,السؤال نفسه: شعور الطالب بأن المدرسة مكانه وبناء انتمائه في الصف غطاه مقال الانتماء المدرسي في الجولة 4
+arabic-letters-beauty,calligraphy-practice-kid,قريب غير متخطى: المحرر في الدفعة 03 عن تدريب الخط وملاحظة شكل الحرف واتصاله، والمحرر هنا عن النظر الجمالي إلى الحرف واختيار كلمة للوحة وربطها بالقراءة
+audience-checking-phones,phones-in-class,قريب غير متخطى: الموجود عن هاتف الطالب في الصف، والمحرر عن جمهور الكبار في اجتماع أو عرض يقدمه المعلم
+boasting-children,pride-development-children,قريب غير متخطى: القادم في الدفعة 19 عن تطور الفخر، والمحرر هنا عن صيغة التباهي أمام الأقران ومدح الوالدين
+boundary-blindness,teen-friend-boundaries-demands,قريب غير متخطى للمتخطى: القادم في الدفعة 17 عن حد المراهق مع صديقه، والمتخطى عن حدود البالغ العامة خارج الجمهور
+bridge-build-test,,قريب: الموجود المحاولة قبل شرح المعلم عمومًا، وهذا اختبار تصميم جسر وتعديل عنصر واحد وقياس الحمل
+bus-route-learning,,قريب: الموجود الاستقلالية عمومًا، وهذا تعلم خط باص بمعالم مسماة وخطة صعود ونزول
+bus-stop-waiting-rules,,متخطى مدمج: قاعدة الانتظار والصعود أُدخلت في مقال خط الباص المحرر في هذا الجزء
+calibration-social-judgment,,قريب: الموجود أثر صفة بارزة في الدرجة، وهذا مقارنة ثقة المعلم بحكمه مع نتيجة الطالب الفعلية
+change-mind-no-shame,,قريب: الموجود إدارة المناظرة، وهذا تراجع الطفل عن رأيه بالدليل دون خجل
+change-mind-no-shame,,قريب: الموجود إدارة النقاش الصفي، وهذا صيغة التراجع وسبب تغيير الرأي
+bureaucratic-rule-obedience,,متخطى قريب: في الطابور سلطة المعلم وطاعة الطلاب، والمتخطى قواعد إدارية عامة خارج الصف والأسرة
+child-laughter-humor,,مكرر متخطى: المحرر سابقًا تطور الفكاهة عند الأطفال، والمتخطى الفكاهة وحدودها بالسؤال نفسه تقريبًا
+class-clown-label,,مكرر متخطى: المحرر سابقًا لقب المضحك وهوية المراهق، والمتخطى وسم مضحك الصف
+class-memory-board,,متخطى قريب: في الطابور دفتر ذكريات نهاية العام، والمتخطى لوحة ذكريات أضيق من مقال
+classical-conditioning-basics,,مكرر متخطى: الموجود في الموقع الاشتراط الكلاسيكي عند بافلوف وقلق الطلاب، والمتخطى أساسيات الاشتراط نفسه
+comic-books-middle-childhood,,لا فرق جوهري: المحرر في الجولة 4 عن القصص المصورة قراءة حقيقية وفوائدها في الاستيعاب، وهذا عن القصص المصورة في الطفولة المتوسطة جسرًا إلى القراءة والخيال؛ تُخطي
+curiosity-development,,الموجود عن رعاية حب الاستطلاع عمومًا، وهذا عن تغير صورة الفضول عبر العمر من الانتباه إلى السؤال المتخصص
+curiosity-development,,القريب في الطابور عن فجوة المعلومات، وهذا أوسع نمائيًا ولا يقتصر على آلية الفجوة
+different-pace-respect,,الموجود عن مستويات التعلم عمومًا، وهذا عن السرعة والمقارنة والوقت والإتقان تحديدًا
+digital-contract-reading,,الموجود أمان رقمي عام، وهذا عن قراءة الشروط والموافقة والأذونات والأنماط المظلمة
+digital-contract-reading,,الموجود مواطنة رقمية عامة، وهذا لحظة الموافقة على اتفاق محدد قبل إنشاء الحساب
+early-finisher-class,,الموجود تمايز عام، وهذا نظام الصف بعد الإنهاء المبكر تحديدًا
+early-finisher-class,,الموجود عن الطالب الموهوب، وهذا عن أي منتهٍ مبكرًا ولو لم يكن موهوبًا
+electronic-brainstorming-parallel,,الموجود قواعد العصف في الصف، وهذا آلية الكتابة المتوازية إلكترونيًا وحجب الإنتاج وشروطها
+diary-privacy-breach,,الموجود أمان رقمي، وهذا كسر خصوصية دفتر ورقي بين إخوة وإصلاح الثقة في البيت
+emoji-meaning-learning,,الموجود مواطنة رقمية عامة، وهذا تفسير الرمز وسياقه ومنصته في رسائل الأطفال
+emotion-family-culture,,لا فرق جوهري: المحرر في الدفعة 01 عن المناخ العاطفي للأسرة ونمذجة الكبار والإصلاح بعد التوتر، وهي مادة ثقافة الانفعال في الأسرة نفسها تقريبًا؛ تُخطي
+emotion-family-culture,,قريب أيضًا من تنظيم انفعالات الأطفال، فلا زاوية مستقلة متبقية لهذا العنوان؛ تُخطي
+emotion-regulation-steps,,قريب: الموجود تنظيم مشاعر الأطفال في البيت والصف، وهذا تنظيم المعلم انفعاله هو أمام الصف
+ending-friendship-children,,قريب: الموجود مهارات بناء الصداقة، وهذا إنهاؤها بلطف ودعم حزن النهاية
+equitable-cold-calling,,متخطى مكرر: الموجود النداء العشوائي في الصف وتوزيع المشاركة دون إحراج، وهو السؤال نفسه
+exam-cheating-accusation-peer-anger,,متخطى قريب وأضيق: الموجود الغش في الاختبارات وتقليله، والمتخطى موقف اتهام واحد وغضب الدفاع عن السمعة
+exam-preparation-study-children,,قريب: الموجود أسبوع مراجعة المعلم قبل الاختبارات، وهذا استعداد طفل الابتدائية في البيت بمراجعة موزعة واسترجاع
+exam-week-rituals,,قريب: الموجود مراجعة صفية قبل الاختبارات، وهذا طقس البيت ونومه وكلامه في أسبوع الضغط
+exam-week-rituals,,قريب: الموجود قلق الاختبار عند الطالب، وهذا إدارة الأسرة أسبوع الاختبارات كله
+expat-child-friendship-turnover,friendship-skills-children,المنشور عن اكتساب مهارات الصداقة عموما، وهذا عن تردد سببه وداع متكرر مع تنقل الأسرة
+eye-contact-avoided-talk,nonverbal-communication-teacher,المنشور عن تواصل المعلم غير اللفظي، وهذا عن تفسير إشاحة الطفل بنظره وخرافة الكذب
+facial-expression-reading-limits,emotion-recognition-development,ذلك عن تطور التعرف على الانفعالات، وهذا عن حدود دقة استنتاج الشعور من الوجه والسياق والثقافة
+fair-game-rules,kohlberg-moral,ذلك عن مراحل الحكم الأخلاقي، وهذا عن عدالة طريقة اللعب وقبول تغيير القواعد باتفاق
+family-photo-posing-older,لا يوجد مقال مطابق,متخطى لضيقه وخروجه عن جمهور المعلم والأسرة، لا لتكراره
+feedback-loops-learning,effective-feedback,المنشور يجيب كيف تكتب ملاحظة تحسن التعلم، فلا فرق جوهري يبرر مقالا ثانيا
+feelings-audit-weekly,emotion-regulation-children,المنشور عن تنظيم المشاعر في البيت والصف، والجرد الأسبوعي تقنية واحدة داخله
+feelings-vocabulary-expansion,feelings-vocabulary-children,المحرر سابقا يجيب سؤال مفردات المشاعر عند الأطفال نفسه
+first-fasting-day,sleep-memory,ذلك عن النوم والذاكرة، وهذا عن سلامة أول صيام للطفل وتدرجه وحماية نومه
+first-online-homework,homework-research,المنشور عن مقدار الواجب ونفعه، وهذا عن خطوات أول تسليم عبر منصة وأمانه
+fix-it-first-mindset,environment-care-children (الطابور),الأقرب عن العناية بالبيئة عمومًا؛ هذا عن لحظة تلف غرض الطفل وقرار الإصلاح قبل الاستبدال وبناء الكفاءة
+flow-psychology,intrinsic-motivation (الموقع),المنشور عن الدافعية والمكافأة؛ هذا عن شروط اندماج الطالب في مهمة صفية بتوازن التحدي والمهارة وحدود قياس التدفق
+formative-feedback,effective-feedback (الموقع),لا فرق جوهريًا يكفي لمقال مستقل؛ المنشور يغطي الملاحظة التي تحسّن التعلم وfeedback-loops-learning في الدفعة يغطي التصحيح أثناء التعلم
+fortune-telling,لا مقابل مباشر في الموقع,لا فرق يبرر التحرير؛ الموضوع بصيغته الأصلية للبالغين خارج جمهور المعلم والأسرة
+friend-in-need,friendship-skills-children (الموقع),المنشور يغطي اكتساب مهارات الصداقة ودعم الكبار؛ صيغة صديق الشدة العامة للبالغين لا تضيف سؤالًا مستقلًا للأسرة أو المعلم
+friend-mood-reading,facial-expression-reading-limits (الدفعة 09),لا فرق جوهريًا؛ قراءة الوجه والصوت جزء من التعرف على الانفعالات وحدود دقته المغطاة في الطابور والدفعة
+games-rules-development,fair-game-rules (الدفعة 09),الأقرب عن رفض تغيير قاعدة بعينها لعدم عدلها؛ هذا عن نمو فهم القاعدة من التقليد إلى الاتفاق القابل للتعديل ودور إدارة الأطفال للعبتهم
+giving-time-gift,responsibility-children (الموقع),المنشور عن تقلد المهام بلا تذكير؛ هذا عن عطاء الوقت والحضور اختيارًا للآخرين وأثره في المعطي
+goal-setting-children,intrinsic-motivation (الموقع),المنشور عن الدافعية والمكافأة؛ هذا عن صياغة هدف قريب وخطة إذا-فعلت للعائق ومراجعة التقدم
+goodness-fit-classroom,child-sensitivity (الموقع),المنشور عن الطفل شديد الحساسية تحديدًا؛ هذا عن ملاءمة مزاج الطفل عمومًا لبيئة الصف وتعديل الدعم والمطالب
+granddaughter-teaching-grandmother-online-banking,cyber-safety,القائم عن أمان رقمي للمعلم والطالب؛ المتخطى تعليم جدة مصرفية للبالغين خارج تعلم الطفل
+grandmother-teaching-traditional-craft-grandchild,intergenerational-learning,القائم برامج تعلم متبادل عامة بين الأجيال؛ المحرر تعليم حرفة تقليدية داخل الأسرة بخطوات يد الطفل
+grandparent-sign-language-deaf-grandchild,sensory-impairments,القائم تعديلات صفية لطالب ذي إعاقة سمعية؛ المحرر تعلم الجد لغة إشارة للتواصل المباشر في البيت
+group-project-roles-children,group-project-fairness-students,القائم عدالة المشروع حين يعمل واحد ويوقع الجميع؛ المحرر تصميم أدوار وقائية وتبديلها عند أطفال الابتدائية
+habituation-infancy,attention-perception,القائم انتباه وإدراك عام في التعلم؛ المحرر اعتياد الرضع بزمن النظر وزوال الاعتياد كمؤشر تعرف وتمييز
+hand-raising-etiquette,raising-hand-classroom-children,لا فرق جوهري: كلاهما رفع اليد وانتظار الدور عند أطفال الابتدائية
+homework-after-activities,homework-research,المنشور مقدار الواجب ونوعه؛ المحرر توقيت الواجب حول النشاط المسائي وحماية النوم
+homework-battles,homework-battles-children,لا فرق جوهري: كلاهما إنهاء معارك الواجب اليومية وبناء روتين
+homework-excuse-habits,homework-battles-children,القائم صراع الواجب وروتينه عامة؛ المحرر تشخيص نمط العذر المتكرر بين تنظيم وفهم وخوف
+homework-psychology,homework-research,لا فرق جوهري كاف: فوائد الواجب وحدوده ومقداره ونوعه المفيد
+homework-self-check,school-child-proofreading-own-writing,القريب في الطابور عن مراجعة نص مكتوب قبل تسليمه، وهذا عن فحص الواجب عمومًا بقائمة معايير قصيرة وإصلاح ما يُكتشف
+homework-self-check,homework-research,الموجود عن مقدار الواجب وفائدته، وهذا عن خطوة الفحص الذاتي قبل إغلاق الدفتر
+homework-stress,homework-battles,لا فرق جوهري: معارك الواجبات في الدفعة نفسها تعالج الصراع اليومي وأسبابه وحلوله، وهي مادة ضغط الواجبات؛ تُخطي
+homework-stress,homework-psychology,قريب أيضًا في الدفعة نفسها عن عبء الواجب ودافعيته وتصميمه، فلا زاوية مستقلة متبقية؛ تُخطي
+homework-time-estimation,adolescent-homework-planner-abandoned,المحرر عن مخطط واجبات يهجره المراهق وتحويل الأداة إلى عادة، وهذا عن مهارة تقدير مدة المهمة نفسها وتفكيكها ومقارنة التقدير بالفعلي
+homework-time-estimation,homework-research,الموجود عن كم يكفي من الواجب، وهذا عن كم يظن الطفل أنه سيستغرق وكيف يصحح تخمينه
+horoscope-psychology,fortune-telling,لا فرق جوهري: قراءة الطالع في الدفعة نفسها تشمل الأبراج وتصديق العبارات العامة واليقين وحماية القرارات؛ تُخطي
+hostile-attribution-bias,attribution-theory,الموجود عن عزو الطالب نجاحه وفشله عند واينر، وهذا عن عزو نية عدائية لزميل في موقف غامض وعلاقته بالعدوان
+hostile-attribution-bias,aggressive-behavior,الموجود عن التصرف وقت السلوك العدواني وبعده، وهذا عن خطوة تفسير النية التي تسبق الرد وكيف تُدرّب
+hot-pot-stove-safety,school-safety,الموجود سلامة مدرسية عامة للمعلم، وهذا وقاية أسرية محددة من سوائل المطبخ الساخنة عند الصغار
+hot-pot-stove-safety,child-fire-curiosity-safety,المحلي عن فضول النار والثقاب عند طفل أكبر، وهذا عن جذب وعاء ساخن وسكب سائل على طفل صغير في المطبخ
+housing-rental-audit,relocation-adjust-children,القريب في الطابور عن الانتقال السكني وتأقلم الأطفال، ولا علاقة له بتدقيق التمييز في التأجير؛ الموضوع خارج جمهور المعلم والأسرة، تُخطي
+hypothesis-test-simple,inquiry-based-learning,الموجود عن الاستقصاء عمومًا في الصف، وهذا عن مهارة محددة: توقع مكتوب وتغيير عامل واحد وتثبيت الباقي
+hypothesis-test-simple,empathy-altruism-hypothesis-test,المحلي عن فرضية علمية محددة في التعاطف والإيثار، وهذا عن تعليم الطفل اختبار فرضيته المصغرة
+implicit-association-test,teacher-implicit-bias-classroom,المحرر عن التحيز الضمني للمعلم وأثره في التقييم، وهذا عن أداة القياس نفسها وحدود تفسير نتيجتها وثباتها وتنبؤها
+implicit-association-test,single-category-implicit-association,القريب في الطابور عن صورة أحادية الفئة من الاختبار، وهذا عن الاختبار القياسي المقارن بين اقترانين
+incidental-learning,implicit-learning,المحرر عن اكتساب قواعد دون وعي بها، وهذا عن التقاط كلمات وأنماط أثناء نشاط هدفه المعنى دون قصد تعلم
+incidental-learning,latent-learning,القريب في الطابور عن تعلم كامن يظهر عند الحاجة، وهذا أوسع: مكاسب عرضية من قراءة واستماع وأغانٍ وحدودها
+including-others-practice,friendship-skills-children,قريب: المنشور مهارات بناء الصداقة عامة، وهذا تدريب الصف على دعوة الوحيد وتغيير معايير الجماعة
+including-others-practice,inviting-shy-classmate-children,تنبيه قادم للدفعة 19: هذا دعوة الوحيد عمومًا، والقادم دعوة زميل خجول تحديدًا فلا يكرر التدريب الصفي نفسه
+inclusive-friendships-children,inclusive-classroom,قريب: المنشور دعم المعلم طالبًا من ذوي الإعاقة في الصف العادي، وهذا صداقة متكافئة بين طفلين في البيت والمدرسة
+infant-constipation-starting-solids,infant-starting-solids-gagging,متخطى صحي ومتداخل: المحرر سلامة التهوع والاختناق عند بدء الأطعمة، والمتخطى إمساك قد يحتاج تشخيصًا وعلاجًا
+infant-silicone-spoon-first-solids,infant-starting-solids-gagging,متخطى أضيق ومتداخل: المحرر تعلم الأكل وسلامته عند بدء الأطعمة، والمتخطى ملعقة سيليكون واحدة
+infant-sitting-falling-sideways-cushions,motor-development,قريب: الموجود النمو الحركي العام ونوافذ المعالم، وهذا تعلم توازن الجلوس والميل جانبيًا وبيئة المحاولة الآمنة
+infant-starting-solids-gagging,infant-silicone-spoon-first-solids,قريب متخطى: هذا سلامة التهوع والفرق عن الاختناق، والمتخطى أداة إطعام واحدة أضيق من مقال
+infant-wave-bye-bye-learning,baby-signing,متخطى أضيق: الموجود إشارات الرضيع وعلاقتها بالكلام، والمتخطى إيماءة وداع واحدة تندرج فيه
+inquiry-learning,inquiry-based-learning,متخطى مكرر: المنشور التعلم بالاستقصاء وسؤال الطالب وبحثه، وهو السؤال نفسه
+insight-learning,gestalt-insight-learning,قريب: المنشور الجشطالت والاستبصار نظريًا، وهذا تهيئة لحظة الفهم في حل المشكلات والتحقق من شعور اليقين
+intelligence-testing-basics,iq-tests-history,قريب: المحرر سابقًا نشأة اختبارات الذكاء وتوسعها التاريخي، وهذا قراءة الدرجة وبنية المقياس وحداثة المعايير
+intelligence-testing-basics,intelligence-theories,تنبيه قادم للدفعة 10: هذا أساسيات القياس وقراءة الدرجة، والقادم نظريات الذكاء فلا يكرر بنية وكسلر وأثر فلين
+jigsaw-classroom-technique,jigsaw-strategy,المنشور يشرح استراتيجية جيجسو خطوة خطوة في الصف، وهذا يعيد السؤال نفسه بعنوان تقنية الأحجية فلا فرق جوهري يبرر مقالا ثانيا
+kind-neighbor-kids,friendship-skills-children,المنشور عن اكتساب مهارات الصداقة والعلاقات عموما، وهذا ينقلها إلى الجيران دون سؤال أو أدلة مستقلة تكفي مقالا
+label-everything-day,لا يوجد مقال مطابق,متخطى لضيقه وغياب مراجع مباشرة، لا لتكراره
+lateral-reading-verification,lateral-reading-factchecking,لا فرق جوهري: التحقق من المصادر بالخروج من الصفحة في المقالين
+learned-helplessness-signs,learned-helplessness,المتخطى للبالغ والموجود للطلاب وlearned-helplessness-children للأطفال في الطابور
+learned-optimism,learned-optimism-children,المتخطى عام للبالغ والمحرر مخصص للطفل والأسرة
+learning-languages,language-learning,المتخطى يركز على الخجل والوعود السريعة والآخر على تعلم اللغات عمومًا في الدفعة نفسها
+learning-mindset,growth-mindset,لا فرق جوهري: عقلية النمو والتعلم من الخطأ في المقالين
+learning-psychology,theories-compared,المتخطى مدخل عام لتغير الدماغ والموجود يقارن نظريات التعلم الكبرى وneuroplasticity في الطابور يعالج تغير الدماغ
+learning-styles,learning-styles-myth,لا فرق جوهري: كلاهما يفحص خرافة الأنماط البصرية والسمعية والحركية والبديل عنها
+learning-transfer-basics,transfer-of-learning,لا فرق جوهري: كلاهما يشرح لماذا يعجز الطالب عن تطبيق ما تعلمه في موقف جديد وكيف يعزز المعلم الانتقال
+lifelong-thinking-growth,lifelong-learning,المقال الموجود للمعلم بعد التخرج، وهذا عن نمو التفكير مع العمر عمومًا، لكن السؤال العملي واحد: استمرار التعلم مدى الحياة
+metacognition-basics,metacognition-students,متخطى مكرر: المنشور ما وراء المعرفة عند الطلاب في الصف، وهو السؤال نفسه
+metacognition-children,metacognition-students,قريب: المنشور للمعلم مع طلابه، وهذا للأسرة بأسئلة بيتية قبل الواجب وأثناءه وبعده
+long-reading-chapters,silent-reading-stamina-children,تنبيه قادم للدفعة 13: هذا إكمال فصول كتاب طويل على دفعات، والقادم مدة القراءة الصامتة وتركيزها فلا يكرر تقسيم الفصل
+map-reading-geography-children,school-child-map-reading-spatial,تنبيه قادم للدفعة 12: هذا رموز الخريطة واتجاهها في درس الجغرافيا، والقادم خريطة الحي والطريق الحقيقي فلا يكرر تمرين مخطط الصف
+mental-imagery,dual-coding,قريب: المنشور تذكر الصورة مع الكلمة، وهذا صورة يبنيها الطالب بنفسه لمراقبة فهم النص واستدعائها عند التذكر
+mistake-notebook-habit,mistake-autopsy-gentle,قريب محرر سابقًا: السابق تحليل الخطأ بهدوء بعد حدوثه، وهذا سجل مكتوب وإعادة محاولة لاحقة
+note-taking-children,note-taking-primary-children,متخطى مكرر: المحرر سابقًا تعليم طفل الابتدائية اختيار الكلمات المفتاحية بهيكل يُخفف تدريجيًا، وهو سؤال هذا المقال نفسه
+new-identity-adoption,identity-teens,متخطى متداخل: القادم في الدفعة 15 هوية المراهق وسؤال من أنا، والمتخطى تبني بالغ دورًا وهوية جديدين عمومًا خارج الجمهور
+new-year-family-wishes,goal-setting-children,متخطى أضيق: الموجود تحويل هدف الطفل إلى خطوات قريبة وخطة للعوائق، والمتخطى أمنيات موسمية مكتوبة عائليًا
+music-learning,music-lessons-transfer-children,قريب: الموجود في الجولة 4 خرافة انتقال دروس الموسيقى إلى الرياضيات، وهذا ما يتحسن قريبًا في السمع واللغة واختيار الدروس
+model-building-patience,goal-setting-children,قريب: الموجود تخطيط الطفل بأهداف قريبة عامة، وهذا مشروع تجميع طويل واحد ومراحله والتعليق عند انكسار قطعة
+observational-learning,bandura-social-learning,المنشور عن نظرية التعلم الاجتماعي عند باندورا وما يتعلمه الطلاب من مشاهدة المعلم، وهذا يعيد التعلم بالملاحظة ومراحله وتجربة الدمية فلا فرق جوهري يبرر مقالًا ثانيًا
+observational-learning-rewarded-aggression,aggressive-behavior,المنشور عن تصرف المعلم لحظة السلوك العدواني وبعدها، وهذا عن مكسب العدوان أمام المشاهدين من ضحك ومكانة وكيف يوقف الكبار هذا المكسب
+offline-balance-kid,gaming-addiction,المنشور عن الإفراط في الألعاب والشاشات وعلاماته وتعاون المعلم والأسرة، وهذا عن تخطيط يوم متوازن يحمي النوم والحركة واللعب قبل تحديد وقت الشاشة
+older-macula-reading-magnifier,لا يوجد مقال مطابق,متخطى لخروجه عن جمهور المعلم والأسرة في تعلم الطفل ولحساسيته الصحية وضيقه، لا لتكراره
+older-technology-learning-pacing,لا يوجد مقال مطابق,متخطى لخروجه عن جمهور المعلم والأسرة في تعلم الطفل لأنه تعليم تقنية للبالغين، لا لتكراره
+online-learning,remote-learning,المحرر سابقًا عن نجاح الطالب في التعلم عن بعد بالحضور والمهام القصيرة والتفاعل والرد السريع، وهذا يعيد السؤال العام نفسه عن التعلم عبر الإنترنت
+online-learning-social-interaction,remote-learning,المحرر سابقًا عن تجربة الطالب عن بعد عمومًا، وهذا أضيق في تصميم تفاعل الزملاء الاجتماعي بمهمة تحتاج إلى أفكارهم وأدوار وردود بناءة
+open-cup-drinking-learning-infants,straw-cup-learning-toddlers,في الطابور لاحقًا عن الشرب بالمصاصة عند الصغير، وهذا عن الكوب المفتوح بلا غطاء ورشفاته وانسكابه وسلامة البلع
+oral-presentation-primary-children,teen-class-presentation,في الطابور لاحقًا عن عرض المراهق أمام الصف، وهذا عن طفل الابتدائية وبنية عرضه وتدرج جمهوره وملاحظات أقرانه
+paper-plane-testing,folding-paper-preschool,في الطابور سابقًا عن طي الورق عند طفل الروضة وتسلسله ودقته، وهذا عن اختبار تصميمات الطائرات بعدالة بضبط المتغيرات وتكرار المحاولات والتسجيل
+parenting-school-age-support,parental-homework-help,لا فرق جوهري: الأصل جلوس الوالد مع ابنه وإكمال واجباته وهو سؤال المقال الموجود نفسه
+pavlov-development,pavlov-classical-conditioning,لا فرق جوهري: شرح الإشراط الكلاسيكي عند بافلوف نفسه المنشور في الموقع
+peeling-potato-first,child-cooking-with-parents,أضيق: موقف تقشير واحد داخل موضوع طبخ الطفل مع والديه الأوسع القادم في الدفعة الرابعة عشرة
+peer-review-writing,peer-feedback-writing-students,لا فرق جوهري: تغذية الأقران الراجعة على مسودة الكتابة نفسها
+parental-phones-modeling,parental-phubbing-children,تنبيه قرب: حُرر هذا لأنه أسبق والقادم في الدفعة السادسة عشرة مرشح للتخطي كمكرر
+past-papers-practice,retrieval-practice,تنبيه قرب: مُيز هذا بمحاكاة ظروف الامتحان والتصحيح وتصنيف الأخطاء لا بمجرد الاسترجاع
+perceptual-learning,perceptual-learning-expertise,تنبيه قرب: هذا العام أسبق والقادم في الدفعة نفسها أضيق ومكرر في جوهره
+perceptual-learning-expertise,perceptual-learning,متخطى مكرر: القادم في الدفعة نفسها التعلم الإدراكي وتحسن الحواس بالتدريب عمومًا، والمتخطى زاوية الخبير وحدها
+preschool-phoneme-deletion-game,phonological-awareness-development,متخطى أضيق: المحرر في الدفعة 04 تطور الوعي الصوتي من القافية إلى حذف الأصوات وتفكيكها، والمتخطى لعبة حذف صوت أول فقط
+project-learning,project-based-learning,متخطى مكرر: المنشور في الموقع خطوات تطبيق التعلم القائم على المشروعات، وهو سؤال المتخطى نفسه
+projective-tests,rorschach,متخطى حساس ومتداخل: القادم في الدفعة نفسها اختبار بقع الحبر وحدود تفسيره، والمتخطى عرض عام للاختبارات الإسقاطية
+plant-growing-classroom-children,school-gardens,قريب: الموجود في الجولة 4 حديقة المدرسة عمومًا، وهذا نبتة صفية واحدة ورعايتها وسجل ملاحظتها
+phone-alerts,phones-in-class,قريب: الموجود سياسة الهاتف في الصف منعًا أو تنظيمًا، وهذا أثر التنبيه الواصل في الانتباه وتجميعه
+phishing-games-kids,cyber-safety,قريب: الموجود الأمان الرقمي العام، وهذا لعبة تدريب على فرز رسائل التصيد وتكرارها
+read-receipts-silence,teen-read-receipt-anxiety (الطابور),هذا عن صمت الكبار الرقمي عمومًا، وذلك عن قلق المراهق من علامة شوهد؛ الثاني داخل الجمهور فلا حاجة للأول
+reading-children,reading-culture,المنشور عن تشجيع القراءة الحرة عند الطلاب، وهذا عرض واسع لفوائد قراءة الأطفال ومراحلها؛ لا سؤال جديد يفصله
+reading-emotions,facial-expression-reading-limits,المحرر في الدفعة 09 عن حدود دقة استنتاج الشعور من الوجه والسياق، وهذا قراءة المشاعر عمومًا؛ لا فرق جوهريًا يبرر مقالًا ثانيًا
+reading-habits,reading-culture,المنشور عن صنع قارئ يقرأ دون طلب، وهذا عن عادات الكبار أمام الشاشات؛ إعادة توجيهه للطفل تكرر المنشور
+reading-psychology,reading-culture,المنشور عن تشجيع القراءة الحرة، وهذا فوائد القراءة النفسية العامة عند الكبار؛ يتداخل أيضًا مع مقالي القراءة الواسعين في الجزء نفسه
+rorschach,projective-tests (الطابور، الجزء 3 من الدفعة 11),الأقرب يغطي الاختبارات الإسقاطية ورورشاخ وتصحيحه وجدل صدقه وحدود استعماله؛ لا سؤال مستقل يفيد المعلم أو الأسرة يبرر مقالًا منفصلًا
+school-child-graph-bar-reading,class-favorites-graph,مكرر: الأقرب يغطي التصويت والعد والترتيب في أعمدة والقراءة والمقارنة؛ لا سؤال جديد يبرر مقالًا مستقلًا.
+school-child-handwriting-lined-paper-guide,school-handwriting-baseline-control,مكرر: الأقرب يعالج الكتابة على السطر دون صعود وهبوط واستعمال الورقة المسطرة؛ الفرق أداة واحدة ضيقة.
+school-child-map-reading-spatial,map-reading-geography-children,مكرر: الأقرب يغطي قراءة خريطة الابتدائية والرموز والمفتاح والاتجاه والبدء بمكان مألوف؛ كونها خريطة حي لا يكفي.
+school-compass-directions-map,compass-direction-game,المقال السابق غطى الموقع قبل الاتجاه والدوران وثبات الشمال وخريطة الساحة والكنز وأخطاء تدوير الخريطة؛ لا فرق جوهري كاف يبرر مقالا ثانيا
+school-cough-elbow-etiquette,cough-etiquette-preschool,المحرر سابقًا عن طفل الروضة وتسلسل المنديل أو باطن المرفق ورمي المنديل وغسل اليدين، وهذا ينقل التسلسل نفسه إلى طفل الابتدائية فلا فرق جوهري يبرر مقالًا ثانيًا
+school-letter-blending-timed-reading,letter-sounds-phonics-children,المحرر سابقًا عن ربط الحرف بصوته ودمج الأصوات في كلمة عربية كاملة ومواضع التعثر والتدرب، وهذا يعيد سؤال الدمج نفسه لطفل في السادسة
+school-raising-hand-waiting-turn,raising-hand-classroom-children,المحرر سابقًا عن رفع اليد إشارة لطلب الدور وتوزيع الأدوار بعدل وبدائل المشاركة، وهذا يعيد السؤال نفسه عن الانتظار دون مقاطعة
+school-sugar-label-drink-choice,label-reading-with-kids,الموجود يغطي قراءة الملصقات الغذائية مع الطفل بما فيها السكر والمقارنة بين منتجين؛ الجديد يضيق السؤال إلى سكر مشروب في مقصف المدرسة فقط دون سؤال مستقل كافٍ
+self-assessment,student-self-assessment (الموقع),الموجود يغطي التقويم الذاتي وتقويم الأقران بمعايير وخطوة تحسين؛ لا سؤال جديد يفصل هذا عنه
+self-compassion-kids,kind-inner-voice-training (الطابور، الدفعة 10),الأقرب يغطي الصوت الداخلي اللطيف والشفقة بالذات بعد الخطأ وعلامة طلب مختص؛ التعاطف مع الذات عند الطفل هو السؤال نفسه
+sideways-glance-suspicion-reading,facial-expression-reading-limits (الطابور) وeye-contact-avoided-talk (الطابور، الدفعة 9),الأقربان يغطيان حدود قراءة تعبير الوجه وقراءة الرفض في تجنب النظر؛ النظرة الجانبية وحدها لا تحمل مقالًا مستقلًا
+school-whiteboard-marker-squeak-writing,handwriting-development (الطابور، الدفعة 4) وhandwriting-struggle (الطابور، الدفعة 3),الأقربان يغطيان تطور الخط وصعوبته والخجل أمام الدفتر؛ صرير القلم وضغطه تفصيل أداة لا سؤال مستقل
+silent-reading-stamina-children,long-reading-chapters,مكرر: الأقرب يعالج إكمال الطفل الفصول الطويلة بدفعات قصيرة منتظمة واختيار كتاب يهمه وتقسيم الجلسات؛ القراءة الصامتة الممتدة السؤال نفسه بلا فرق جوهري، ويغطي independent-reading-time وقت القراءة الحرة في الصف.
+single-category-implicit-association,implicit-association-test,مكرر وضيق: الأقرب يشرح اختبار الارتباط الضمني وماذا تقيس نتيجته وحدود تفسيرها وما يفعله المعلم؛ النسخة أحادية الفئة تفصيل قياس تقني لا سؤال جديد للمعلم أو الأسرة.
+social-learning,bandura-social-learning,مكرر: مقال الموقع عن نظرية التعلم الاجتماعي عند باندورا يجيب السؤال نفسه عما يتعلمه الطلاب بالمشاهدة، وتغطي مقالات الطابور التعلم بالملاحظة.
+spaced-learning,spacing-effect,مكرر: مقال أثر التباعد يجيب السؤال نفسه عن توزيع المراجعة على فترات لتثبيت التعلم.
+spaced-review-week,spacing-effect,مكرر: أثر التباعد يغطي المبدأ، وexam-preparation-study-children وschool-study-schedule-before-test يغطيان المراجعة الموزعة قبل الاختبار وجدولها؛ أسبوع واحد وخمس دقائق صياغة لا سؤال جديد.
+synesthesia-rare-basics,synesthesia,المقال المحرر يغطي تعريف الحس المرافق وألوان الحروف والأرقام وثباتها عبر الطفولة والذاكرة وكيف يتصرف المعلم والأسرة، فلا يبقى سؤال مستقل يبرر مقالاً ثانياً عن الأساسيات نفسها.
+teen-emotional-vocabulary,feelings-vocabulary-expansion (queue 09) / feelings-vocabulary-children (queue 01),المقالان السابقان يعالجان توسيع مفردات المشاعر وتسميتها؛ النسخة المراهقة لا تضيف سؤالًا مختلفًا بما يكفي.
+teen-learning-style,learning-styles-myth (site) / learning-styles (queue 10),مقال الموقع يصحح خرافة أنماط التعلم ويقدم البديل، ومقال الطابور يعالج الحقيقة والخرافة؛ إعادة ثالثة للمراهقين مكررة.
+teen-reading-habit-teen,teen-reading-pleasure-decline (queue 02) / reading-culture (site),مقال الطابور يعالج هجر المراهقين للكتب وبناء عودة القراءة، ومقال الموقع تشجيع القراءة الحرة؛ السؤال نفسه.
+test-stress,test-anxiety (site),مقال الموقع يعالج قلق الاختبار ومساعدة الطالب الذي يعرف ثم ينسى؛ ضغط الاختبارات العام يجيب السؤال نفسه، وفصلت التهيئة العملية والنسيان بعد العطلة في مقالين آخرين.
+thematic-apperception,projective-tests (الدفعة 11، متخطى) وtests-psychology (الدفعة 13),المتخطى اختبار إسقاطي واحد ضمن موضوع الاختبارات الإسقاطية والنفسية الأوسع، وتفسيره عمل مختص قياس لا سؤال مستقل للمعلم أو الأسرة
+toddler-book-page-turning-attention,shared-reading-infants-development,الموجود يغطي قيادة الصغير للجلسة بالنظر والإشارة وتقليب الصفحة والانتباه للصور؛ المتخطى تضييق على سلوك واحد بلا سؤال جديد
+writer-block,writing-blocks,writer-block عام للبالغ والكاتب، والمقال المحرر writing-blocks يجيب السؤال نفسه؛ أما writing-block-child فمفصول لأنه خاص بالطفل وبدء الكتابة المدرسية
+children-why-questions,question-asking-children,لا فرق جوهري؛ المقالان يعالجان أسئلة لماذا عند الطفل وفكرة أن التفسير الحقيقي يولد سؤال متابعة وأن الرد المغلق يجعله يعيد السؤال، وبدراسة فرايزر وجيلمان وويلمان نفسها، والمحرر في الدفعة 11 هو الأفضل
+defiant-child,stubborn-children,defiant-child يعالج رفض الطفل المتكرر وقول لا والحدود وصراع القوة في الأسرة، وهو سؤال stubborn-children المنشور على الموقع نفسه؛ ويقترب أيضًا من oppositional-behavior عن الطالب العنيد كثير التحدي وتجنب صراع القوة
+gratitude-children,entitlement-child,لم يتخط: المنشور عن الطفل المتطلب وتوقعاته، وهذا عن نمو فهم الامتنان وتعليم تقدير النية والكلفة؛ أحيل إليه داخليا
+gratitude-children,gratitude-hard-days,لم يتخط: المحرر سابقا عن الامتنان في الأيام الصعبة وحدود فرض الإيجابية، وهذا عن الامتنان عامة ونموه
+habit-formation,habit-building-children,لم يتخط: المنشور عن بناء عادات الأطفال وروتينهم، وهذا عن مدة تكوين العادة عند الكبار والمعلم وقياس التلقائية؛ أحيل إليه داخليا
+identity-teens,adolescent-bilingual-identity,لم يتخط: المحرر سابقا عن الهوية بين لغتين، وهذا عن عمليات الاستكشاف والالتزام وإعادة النظر عامة
+grief-grandparent-children,child-attending-funeral,تخطي: المحرر في الدفعة 14 عن حضور الطفل الجنازة والوداع، والمنشور grief-student عن دعم الطالب الفاقد؛ موضوع فقد حساس لمختص فلا مقال مستقل هنا
+healing-inner-child,kind-inner-voice-training,تخطي: علاج صدمات واضطرابات عند الكبار موضوع حساس لمختص، ولا يفيد معلما في صفه ولا أسرة في تعلم طفلها بصورته العلاجية
+late-talker-children-parents,late-speech-toddler,السؤال نفسه: الانتظار أم التقييم، وبدراسة فيشر نفسها عن متنبئات اللغة؛ يضيف جدول فرز ومثال انتظار مراقب دون سؤال قارئ مختلف
+likes-count-feelings,teen-likes-obsession,دراسة شيرمان نفسها عن عدد الإعجاب والنصائح نفسها تقريبًا؛ تركيز أكبر على تجربة الدماغ دون سؤال قارئ مختلف بما يكفي
+mine-possession-toddler,toddler-mine-possessiveness-toys,لا فرق جوهري: المقالان يعالجان قول الصغير «هذا لي» وبناء فهم الملكية قبل المشاركة واحترام حق الطفل وتعليم التناوب، فلا يبرر فرقٌ مقالين
+parental-phubbing-children,parental-phones-modeling,المحرر سابقًا عن انشغال الوالدين بالهاتف أمام الطفل الصغير وأثره في الانتباه ووقت الشاشة مع أوقات محمية، وهذا عن التداخل التقني واستعمال الأطفال الإشكالي للوسائط مع اللحظات المحمية نفسها؛ الفرق في العمر والنتيجة المقاسة لا في سؤال القارئ ولا في الفعل المطلوب
+private-speech,self-talk-children,لم يتخط: المحرر سابقًا عن حديث النفس العام، وهذا عن مرحلة الكلام المسموع الموجه للنفس في الطفولة المبكرة
+quality-time-children,play-unstructured-children,لم يتخط: المحرر سابقًا عن اللعب الحر عامة، وهذا عن كمية وقت الوالدين ونوعه وعلاقته بنتائج الطفل والمراهق
+relocation-adjust-children,adolescent-family-relocation,لم يتخط: المحرر سابقًا عن المراهق تحديدًا، وهذا عن تأقلم الأطفال عمومًا والانتقالات المبكرة والمتكررة
+risky-play-children,play-unstructured-children,لم يتخط: المحرر سابقًا عن اللعب الحر عامة، وهذا عن المخاطرة الظاهرة مقابل الخطر الخفي وحدود السلامة
+screen-media-development,parental-mediation-screens,لم يتخط: المحرر سابقًا عن الوساطة الوالدية، وهذا عن نمو الطفل الصغير والمحتوى والمشاركة والإزاحة
+second-child-decision-parents,only-child-children,لم يتخط: المحرر سابقًا عن الطفل الوحيد، وهذا عن قرار إنجاب طفل ثان وتجربة الأول
+second-child-decision-parents,new-sibling-preparation,لم يتخط: المحرر سابقًا عن تحضير الطفل الأول لمولود، وهذا عن قرار الإنجاب نفسه قبل الحمل
+secrets-and-safety-children,child-protection,لم يتخط: المنشور عن حماية الطفل في المدرسة ومسؤولية المعلم، وهذا عن تعليم الأسرة الفرق بين المفاجأة والخصوصية والسر الخطر والإفصاح؛ أحيل إليه داخليًا
+teen-bench-playing-time,bench-sitting-children,الفرق عمر الجمهور فقط: مراهق هنا وطفل هناك، لكن المقال السابق يستخدم مراجعة ترك الرياضة نفسها ويعالج التفسير ووقت اللعب والانتقال لفريق آخر
+teen-gossip-rumor-school,bullying-teacher-plan,لم يتخط: المنشور خطة معلم ضد التنمر المدرسي عامة، وهذا عن إشاعة عن مراهق بعينه ودور الأهل في التوثيق والمدرسة
+teen-group-chat-exclusion,teen-loneliness,لم يتخط: المنشور عن وحدة المراهق عامة، وهذا عن حذف محدد من محادثة جماعية ومتى يصبح تنمرًا
+teen-haircut-style-autonomy,autonomy-children,لم يتخط: المنشور عن بناء الاستقلالية عند الأطفال عامة، وهذا عن قرار المظهر والاختصاص الشخصي عند المراهق
+teen-influencer-fame-aspiration,career-guidance,لم يتخط: المنشور عن التوجيه المهني للطلاب، وهذا عن حلم المؤثر وكلفة عمل الطموح والعلامة الذاتية
+teen-joining-new-school-midyear,adolescent-family-relocation,لم يتخط: المحرر سابقًا عن انتقال الأسرة كلها، وهذا عن دخول مدرسة جديدة في منتصف العام وخطة الأسابيع الأولى
+teen-joining-new-school-midyear,middle-school-transition,لم يتخط: المنشور عن الانتقال الجماعي إلى المرحلة المتوسطة، وهذا عن وافد وحيد إلى صف مستقر
+teen-lending-money-friends,teen-gift-money-pressure-friends,لم يتخط: مقال الدفعة نفسها عن ضغط الهدايا الغالية، وهذا عن قرض بين صديقين وموعد السداد
+teen-lending-money-friends,teen-friend-boundaries-demands,لم يتخط: مقال الدفعة نفسها عن صديق يطلب دائمًا، وهذا عن المال تحديدًا وقواعد الإقراض والمطالبة
+teen-muscle-supplements,body-image-teens,لم يتخط: مقال الدفعة السابقة عن صورة الجسد عامة، وهذا عن المساحيق والمنتجات المجهولة وقاعدة البيت والمدرب
+teen-music-identity,teen-quitting-music-lessons,لم يتخط: مقال الدفعة نفسها عن ترك دروس الموسيقى، وهذا عن ذوق الاستماع والانتماء وتنظيم المزاج
+teen-music-identity,teen-fandom-belonging,لم يتخط: مقال الدفعة نفسها عن مجتمعات المعجبين، وهذا عن الذوق الموسيقي اليومي وصداقات المدرسة
+teen-older-sibling-shadow-school,sibling-jealousy,لم يتخط: المنشور عن الغيرة بين الإخوة في البيت، وهذا عن سمعة الأخ الأكبر أمام معلمي المدرسة وبناء اسم الأصغر
+teen-older-sibling-shadow-school,teen-sibling-grade-comparison,لم يتخط: مقال الدفعة نفسها عن مقارنة الدرجات بين الأخوين، وهذا عن الظل الاجتماعي والهوية في المدرسة
+teen-parent-grade-pressure,teen-stress,لم يتخط: المنشور عن ضغط المراهق عامة، وهذا عن ضغط الدرجات من الأهل مقابل التوقعات الداعمة
+teen-parent-grade-pressure,teen-sibling-grade-comparison,لم يتخط: مقال الدفعة نفسها عن مقارنة الأخ بأخيه، وهذا عن لغة الأهل بعد النتيجة وربط القيمة بالعلامة
+bilingual-development,bilingual-children,لا فرق جوهري: المقال المحرر في الدفعة 14 يجيب أسئلة الأهل نفسها عن تأخر اللغة والخلط بين اللغتين وتوزع المفردات؛ فتُرك الملف بلا لمس وبلا حذف
+conservation-development,conservation-quantity-children,لا فرق جوهري: مقال الجولة 4 يعالج مفهوم الاحتفاظ وخداع الشكل في الكمية نفسه؛ فتُرك الملف بلا لمس وبلا حذف
+cooking-skills-middle-childhood,child-cooking-with-parents,لا فرق جوهري: المقال المحرر في الدفعة 14 يعالج طبخ طفل المدرسة مع الأهل ومهامه بحسب العمر وقواعد السلامة نفسها؛ فتُرك الملف بلا لمس وبلا حذف
+empathy-development-children,empathy-children,تخطي مكرر: المحرر في الدفعة 08 يجيب سؤال بناء التعاطف وخطواته، وهذا يعيد مسار نمو التعاطف نفسه بلا سؤال جديد
+fairness-distribution-children,fairness-sharing-children,تخطي مكرر: المحرر في الدفعة 15 يجيب سؤال رفض القسمة غير المتساوية وتدرجه، وهذا يعيد عدالة التوزيع نفسها؛ أبقيت fairness-justice-sensitivity لأنه عن حق الغير وعدالة الإجراء
+feeling-growth-ladder,feelings-vocabulary-children,تخطي مكرر: المحرر في الدفعة 01 عن مفردات المشاعر بحسب العمر، ويغطيه أيضًا emotion-recognition-development المحرر في الدفعة 04، فلا سؤال جديد لسلم المشاعر
+forgiveness-development-children,forgiveness-children,مكرر متخطى: المحرر في الدفعة 02 يجيب سؤال كيف يتعلم الطفل التسامح وحدوده مع الأذى المتكرر نفسه؛ ترك الملف بلا لمس
+gratitude-development-children,gratitude-children,مكرر متخطى: المحرر في الدفعة 15 يغطي نمو فهم الامتنان مع العمر وتعليمه دون تلقين، ويقاربه entitlement-child المنشور؛ ترك الملف بلا لمس
+growth-mindset-children,growth-mindset,مكرر متخطى: المنشور عقلية النمو في الصف يجيب سؤال عقلية النمو والثناء والجهد نفسه وما بولغ فيه؛ ترك الملف بلا لمس
+hopscotch-play-children,play-based-learning,قريب متخطى لضيقه: المنشور عن التعلم باللعب في الصفوف الأولى عمومًا، والحجلة لعبة واحدة لا تبني مقالًا مستقلًا؛ ترك الملف بلا لمس
+imaginary-companion,imaginary-friend-children,مكرر متخطى: المحرر في الدفعة 15 يجيب سؤال الصديق الخيالي وطبيعته وعلامات القلق نفسه؛ ترك الملف بلا لمس
+teen-sports-injury-return,rehabilitation-psychology,لم يتخط؛ ذاك عن إعادة التأهيل بعد إصابة ومرض وإعاقة عند البالغ وتُخطي لحساسيته، وهذا عن خوف مراهق رياضي واندفاعه عند العودة إلى فريقه بدعم الأسرة
+teen-sports-quitting,bench-sitting-children,لم يتخط؛ ذاك عن طفل يجلس على الدكة ووقت لعبه وتفسير المدرب، وهذا عن قرار مراهق ترك رياضته كلها وأسئلة الأسرة قبل الحكم والاتفاق المؤقت
+teen-sports-quitting,teen-quitting-music-lessons,لم يتخط؛ ذاك عن ترك دروس آلة موسيقية وصيغتها، وهذا عن ترك رياضة منظمة وأسباب المتعة والضغط والكفاءة المدركة
+teen-subject-choice-identity,teen-future-direction,لم يتخط؛ ذاك عن حيرة المراهق في مهنته ومستقبله عمومًا، وهذا عن اختيار فرع دراسي بعينه وهويته الاجتماعية ومعيار القدرة والاهتمام والكلفة
+teen-subject-choice-identity,teen-career-parent-disapproval,لم يتخط؛ ذاك عن رفض الأهل مهنة أحلام المراهق، وهذا عن فرع علمي أو أدبي وضغط لقبه قبل أي مهنة محددة
+teen-subject-choice-identity,teen-subject-career-link,لم يتخط؛ ذاك عن ربط مادة يدرسها المراهق بمهنة، وهذا عن اختيار الفرع نفسه وورقة قرار بأربعة أسئلة
+teen-sun-tanning-appearance,teen-skincare-social-media-pressure,لم يتخط؛ ذاك عن روتينات منتجات بشرة تروجها المنصات، وهذا عن تسمير متعمد بالشمس أو الأجهزة ودافعه الاجتماعي
+teen-voice-change-embarrassment,adolescent-reading-aloud-class,لم يتخط؛ ذاك في الطابور عن قراءة مراهق جهرية وصوت يرتجف أمام الزملاء، وهذا عن انكسار الصوت في البلوغ وتوقيته وخجل صاحبه في البيت والصف
+teen-volunteering-purpose,school-service-learning-reflection,لم يتخط؛ ذاك عن ربط خدمة المدرسة بالمنهج والشريك المجتمعي والتأمل الموجه، وهذا عن تطوع المراهق عمومًا واختياره وحجمه وأثر فرضه
+teen-young-carer-siblings,sibling-jealousy,لم يتخط؛ ذاك في links.csv عن غيرة الإخوة وتفضيل الوالدين، وهذا عن عبء رعاية يومية يتحمله مراهق لإخوته أو لوالد مريض
+thinking-under-pressure,test-anxiety,لم يتخط؛ ذاك في links.csv عن قلق الاختبار عند الطالب الذي يعرف ثم ينسى، وهذا عن طريقين عامين لتعثر الأداء تحت الضغط في التفكير والمهارة التلقائية
+thinking-under-pressure,teen-test-prep-calm,لم يتخط؛ ذاك عن خطة الأسبوع الأخير قبل اختبار المراهق ونومه، وهذا عن آلية الضغط نفسها في مهام التفكير والحركة
+toddler-comforting-empathy,comforting-development-children,لم يتخط؛ ذاك في الدفعة نفسها مسح لتطور المواساة من الرضاعة إلى المراهقة، وهذا سؤال أسرة ضيق عن مواساة طفل السنة الثانية ودرجاتها وكيف تغذى دون ضغط
+toddler-comforting-empathy,empathy-development-children,لم يتخط؛ ذاك في الدفعة نفسها عن نمو التعاطف بمكوناته عبر الأعمار، وهذا عن فعل المواساة المبكر عند الصغير تحديدًا
+toddler-comforting-empathy,kindness-children,لم يتخط؛ ذاك عن مساعدة مبكرة ولطف وأثر المكافأة المادية، وهذا عن الاستجابة لضيق الآخر بالتربيت وإحضار لعبة
+door-answer-safety,child-protection,لم يتخط: المنشور عن حماية الطفل في المدرسة ومسؤولية المعلم، وهذا عن تدريب الرد على طارق الباب في البيت
+drawing-development-children,art-education,لم يتخط: المحرر سابقًا عن ما يتعلمه الطالب في حصة الفن، وهذا عن مسار رسم الطفل من الخربشة إلى التمثيل
+dream-development-children,sleep-children,لم يتخط: المنشور عن مشاكل النوم وحلولها، وهذا عن تغير تقارير الأحلام مع العمر وطريقة الاستماع إليها
+emotion-display-rules-children,emotion-regulation-children,لم يتخط: المنشور عن تنظيم المشاعر خطوات عامة، وهذا عن قواعد إظهار الشعور وإخفائه بحسب الجمهور
+expressive-language-development,speech-language-delay,لم يتخط: المنشور عن علامات اضطرابات النطق واللغة، وهذا عن نمو اللغة التعبيرية بالكلام الموجه والحوار
+fairness-justice-sensitivity,fairness-sharing-children,لم يتخط: المحرر في الدفعة 15 عن رفض القسمة غير المتساوية، وهذا عن الدفاع عن حق الغير وعدالة الإجراء والنية مقابل النتيجة
+fine-motor-development,motor-development,لم يتخط: المحرر في الدفعة 04 عن النمو الحركي العام والتوازن، وهذا عن حركات اليد الدقيقة والنسخ وضبط القلم
+friendship-development-children,friendship-skills-children,لم يتخط: المنشور عن اكتساب مهارات الصداقة ودعم الكبار لها، وهذا عن تغير معنى الصديق وتوقعاته مع العمر وجودة العلاقة مقابل عددها
+grammar-development-children,expressive-language-development,لم يتخط: القادم في الدفعة 18 عن اللغة التعبيرية كلها من الكلمة إلى الحوار، وهذا عن نمو تركيب الجملة والصرف وإعادة الصياغة تحديدًا
+grammar-development-children,preschool-plural-forms-play,لم يتخط: مقال سابق عن صيغ الجمع العربية تحديدًا، وهذا عن نمو النحو عمومًا دون إعادة تفصيل الجمع
+helping-development-children,toddler-helping-household-tasks,لم يتخط: مقال سابق عن مساعدة الصغير في مهام البيت تحديدًا، وهذا عن مسار المساعدة من السنة الثانية وأثر المكافأة والتشجيع
+hope-development-children,learned-optimism-children,لم يتخط: مقال سابق عن تفسير الطفل للأحداث في التفاؤل المتعلم، وهذا عن الأمل بمعنى الهدف والمسارات والفاعلية عند سنايدر
+inhibition-development-children,self-control-children,لم يتخط: المنشور عن ضبط النفس وتأجيل الإشباع، وهذا عن كبح الاستجابة المندفعة ومهام التعارض ومساره النمائي تحديدًا
+inhibition-development-children,executive-function-children,لم يتخط: المحرر في الدفعة 15 عن الوظائف التنفيذية الثلاث معًا، وهذا عن الكبح وحده وحرارته الانفعالية وحدود تدريبه المنعزل
+jealousy-development-children,sibling-jealousy,لم يتخط: المنشور عن التعامل اليومي مع غيرة الإخوة، وهذا عن تغير شكل الغيرة من الرضاعة إلى الصداقة في المدرسة
+lying-development-children,lying-children,لم يتخط: المنشور عن أسباب الكذب وتعامل المعلم معه، وهذا عن توقيت ظهوره وعلاقته بفهم عقول الآخرين
+inviting-shy-classmate-children,shy-students,لم يتخط: المنشور عن تشجيع المعلم الطالب الخجول على المشاركة، وهذا عن دعوة الزملاء له إلى اللعب
+parallel-play,parallel-play-toddlers,لا فرق جوهري: المحرر في الدفعة 16 يجيب سؤال اللعب بجانب الآخرين دون تنسيق وطبيعيته في عمر السنتين نفسه؛ تُرك الملف بلا لمس وبلا حذف
+overregularization-language,preschool-plural-forms-play,لم يتخط: السابق عن صيغ الجمع العربية تحديدًا، وهذا عن آلية التعميم عمومًا وتراجع الصيغة الصحيحة ظاهريًا والرد التصحيحي داخل الحوار
+onlooker-play,parallel-play-toddlers,لم يتخط: ذاك عن اللعب بجانب الآخرين بمواد مشابهة، وهذا عن الوقوف مراقبًا قبل أي مشاركة وكيف يفرق عن التراجع المؤلم
+resilience-children,resilience-students,لا فرق جوهري؛ الموجود يجيب عن تعليم الطلاب النهوض بعد الفشل وهو سؤال المرونة نفسه
+sharing-development-children,toys-sharing-children,لا فرق جوهري؛ الموجود في الطابور يشرح نمو المشاركة وتدريبها دون إجبار وهو السؤال نفسه
+preschool-readiness,kindergarten-readiness-skills,لا فرق جوهري: مقال الجولة 4 عن جاهزية الروضة والمدرسة أكثر من حروف وأرقام يجيب سؤال الاستعداد قبل الصف الأول نفسه؛ أعيد الملف الأصلي وترك بلا حذف
