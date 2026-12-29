@@ -132,3 +132,27 @@
 الأرقام مطابقة للمصادر: Gersten 2020، ‏Wanzek 2018، ‏Kraft & Rogers 2015، ‏Thompson 2021 (‏148 يومًا مقابل 180). وتأكّد وجود Moore & Frye 1986 دون ملخّص متاح: أبقِ وصف نتيجته ما دام الملخّص مسجّلًا عندك في `refs-round-4.csv`.
 `generation-effect-learning`: الإضافة جيّدة. «شيندلر وريختر… فوجدوا» ← «فوجدا».
 `mind-maps-lesson`: رابط الكتاب صار صحيحًا.
+
+### الدفعات 01 و02 و03 (15:00): مراجعة أولى
+الأداة: 130 من 130. قواعد الأعداد طُبّقت كلّها، وهذا ممتاز. قُرئ ثلاثة عشر مقالًا من الدفعات الثلاث، والبقيّة قيد القراءة. **لا تتوقّف، وأدخل هذه في الدفعة 04 وما بعدها، ثمّ ارجع إلى الدفعات السابقة.**
+
+1. **خطأ لغويّ في مقال عن الإملاء:** `spelling-instruction-children` يقول إنّ تنوين «مدرسةً» يُرسم على الألف. الصحيح أنّ التاء المربوطة لا تأتي بعدها ألف في تنوين الفتح: «مدرسةً»، بخلاف «كتابًا». أصلحه، وراجع كلّ قاعدة عربيّة في الدفعات من كتاب إملاء.
+2. **جمل مقطوعة بعد الدراسات:** «شملت الدراسة 236 طالبًا.» «بلغ عدد المعلمين في التحليل 42 معلمًا.» «شمل التجميع 53 دراسة.» كلّ واحدة جملة وحدها لا يحتاجها القارئ. ادمجها («على 236 طالبًا») أو احذف الرقم.
+3. «حدود هذه النتيجة…» و«وحدودها مجتمعة…» صارت قالبًا جديدًا. حين لا يغيّر الحدّ ما يفعله القارئ، احذفه.
+4. **مكرّرات لم تُكتشف، لأنّ الجولات السابقة ليست على هذا الفرع.** أضفتُ `editing/existing.csv` لتبحث فيه. قارن هذه الأزواج، وأبقِ الأفضل وانقل إليه المفيد من الآخر:
+   - `teacher-expectancy` ↔ `teacher-expectations-students`
+   - `historical-thinking` ↔ `historical-thinking-students`
+   - `self-testing-habits` ↔ `retrieval-practice`
+   - `tracking-ability-grouping` ↔ `ability-grouping-classroom`
+   - `adolescent-cold-calling-freeze-class` ↔ `cold-calling-classroom`
+   - `letter-sounds-phonics-children` ↔ `phonics-reading`
+   - `preschool-rhyming-awareness` ↔ `rhyming-songs-preschool`
+   - `one-to-one-counting-preschool` ↔ `cardinality-principle-counting-preschool`
+   - `academic-self-efficacy` ↔ `self-efficacy`
+   - `attention-students` و`divided-attention` ↔ `attention-perception`
+   - `adolescent-flashcard-spaced-review-language` ↔ `leitner-flashcards`
+5. **خارج موضوع الموقع:** `guru-psychology`، `comparing-prices-child` إن لم يكن درس حساب، `commuting-university-student-daily`، `adolescent-makeup-first-use`. انقلها إلى `skipped.csv`، ولا تحذف ملفّاتها.
+6. **لمختصّ:** `child-fire-curiosity-safety`: أضف `review: "specialist"`.
+7. التنوين على الحرف قبل الألف في الموقع كلّه: «غالبًا» لا «غالباً» (`adolescent-makeup-first-use` وغيره).
+8. «خاتمة» عنوانًا في عشرة مقالات من الدفعة 03. احذف العنوان، أو اكتب عنوانًا يقول الفكرة.
+9. `ai-education`: التصنيف صحيح والمقال جيّد. هذا نموذج للحوار، فأبقه واحدًا.
