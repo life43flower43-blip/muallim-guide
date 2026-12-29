@@ -174,3 +174,22 @@
 7. `baby-signing`: علامات الكلام المبكّر تحتاج مختصًّا. أضف `review: "specialist"`.
 8. `teacher-influence` و`teacher-expectancy` و`teacher-expectations-students` ثلاثة مقالات عن توقّعات المعلّم. أبقِ واحدًا للتوقّعات، واجعل `teacher-influence` عن العلاقة والكلمة وحدهما.
 9. `school-child-study-flashcards-self-testing`: «التصحيح المتأخر يثبّت الخطأ» أقوى من الدليل. خفّفها.
+
+### الدفعتان 02 و03: قُرئتا كلّهما (15:50)
+الدفعات الثلاث قُرئت كاملة: 130 مقالًا. صحّحتُ الأخطاء اللغويّة بنفسي ودفعتها على `review/edit-003`، ومعها ثلاثة تصحيحات آليّة: «اً» إلى «ًا»، و«تحليل بعدي/تلوي» إلى «تحليل تجميعي»، وحذف جمل «نشر البحث عام …» الوحيدة، فالسنة في المرجع. **اسحب قبل أن تعمل.**
+
+**أخطاء كانت في العناوين، وهي أسوأ مكان للخطأ:** «يديك تتعلمان» (الصواب: يداك)، و«هدوءك هو أول درس» (الصواب: هدوؤك). اقرأ كلّ عنوان وحده قبل الدفع، واسأل: أهو مرفوع أم منصوب؟
+
+**عليك أنت، قبل الدفعة 04:**
+1. **تسعة مقالات من 02 بصيغة مراجع أخرى** (`virtual-exchange-language-learning`، `writing-blocks`، `academic-self-efficacy`، `academic-writing-block-results-chapter`، `adolescent-cold-calling-freeze-class`، `adolescent-presentation-technology-failure`، `attention-students`، `availability-heuristic`، `child-problem-solving`): احذف «(Yu, 2022)» وأمثالها من النصّ، واكتب المرجع كبقيّة المقالات: عنوان مرتبط، ثمّ المجلّة والمجلّد والصفحات.
+2. **المقال الواحد للسؤال الواحد. هذه مجموعات تعيد الدراسات نفسها:**
+   - الواجب: `homework-battles-children`، `homework-development`، `parental-involvement-achievement` مع `homework-research` المنشور. أبقِ `homework-battles-children` لروتين البيت، وادمج الباقي فيه أو تخطَّه.
+   - الخطّ: `handwriting-struggle`، `calligraphy-practice-kid`، `cursive-handwriting-children`. أبقِ الثلاثة، واستعمل سانتانجيلو وغراهام في واحد منها.
+   - كيف نذاكر: `how-we-learn`، `self-testing-habits`، `desirable-difficulties` مع `study-methods-research` المنشور. تخطَّ `self-testing-habits`.
+   - العلم والمعرض: `science-fair-projects-children` و`adolescent-science-fair-project-failure`: مقبولان، فالسؤال مختلف.
+3. **قوالب متكرّرة عبر الدفعات:** «في عام … درست فلانة … شملت الدراسة … طالبًا.» في عشرين مقالًا، و«حدود هذه الأدلة مجمعة:» في ستّة، و«الخلاصة أن» خاتمةً في أحد عشر. اكسر القالب: ابدأ بالنتيجة، ثمّ من وجدها.
+4. **فقرة «متى تطلب مختصًّا» لا تلزم كلّ مقال.** ضعها حيث توجد علامة خطر حقيقيّة، واحذفها من مقالات التدريس والمهارات.
+5. أضف `review: "specialist"` إلى: `toddler-vocabulary-spurt`، `joint-attention-baby`، `language-acquisition`، `theory-of-mind-children`.
+6. `empathy-annoying-person`: احذف فقرة تجربة الصدمات الكهربائيّة، فلا مكان لها في مقال للأسرة.
+7. `commuting-university-student-daily` و`academic-writing-block-results-chapter`: لطلاب الجامعة، وليسوا جمهور الموقع. إلى `skipped.csv`.
+8. من البند 5 في مراجعة الدفعات السابقة: `comparing-prices-child` يبقى، فهو درس حساب.
