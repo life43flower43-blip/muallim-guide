@@ -7,6 +7,9 @@ on:
     branches: [main]
   schedule:
     - cron: "7 21 * * *" # ١٢:٠٧ بعد منتصف الليل بتوقيت مكة
+    # مؤقت حتى ينتهي content/lesson-release.json: خمسة دروس محدّثة كل ساعتين. يُحذف بعدها
+    - cron: "7 1-19/2 * * *"
+    - cron: "7 23 * * *"
   workflow_dispatch:
 
 concurrency:

@@ -10,9 +10,7 @@ import { siteVideos } from "@/lib/videos";
 import { TOPICS } from "@/lib/topics";
 import { PROBLEMS } from "@/lib/site-problems";
 import lastmod from "@/lib/lastmod.json";
-import depthData from "../../content/concept-depth.json";
-
-const DEPTH = depthData as Record<string, { h: string; p: string }[]>;
+import { lessonDepth, lessonReleaseDay } from "@/lib/lesson-depth";
 
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
 export const revalidate = 3600;
@@ -44,12 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const comparisons = COMPARISONS.map((c) => ({ url: `${SITE_URL}/comparisons/${c.slug}`, lastModified: maxDate((LM as unknown as { cmp?: Record<string, string> }).cmp?.[c.slug] ?? LM.files["src/lib/comparisons.ts"]), changeFrequency: "monthly" as const, priority: 0.5 }));
   const courses = Object.keys(b.courses).map((id) => ({ url: `${SITE_URL}/learn/${id}`, lastModified: maxDate(...b.concepts.filter((c) => c.courseId === id).map((c) => LM.concepts[c.id])), changeFrequency: "monthly" as const, priority: 0.8 }));
   // الدروس الأغنى محتوى أولًا بأولوية أعلى، فيزحف إليها جوجل قبل الأقل
-  const richness = (c: { id: string; explanation: string }) => c.explanation.length + (DEPTH[c.id] ?? []).reduce((n, x) => n + x.p.length, 0);
+  const richness = (c: { id: string; explanation: string }) => c.explanation.length + lessonDepth(c.id).reduce((n, x) => n + x.p.length, 0);
   const concepts = b.concepts
     .filter((c) => !CONCEPT_CANONICAL[c.id])
     .map((c) => ({ c, r: richness(c) }))
     .sort((x, y) => y.r - x.r)
-    .map(({ c, r }) => ({ url: `${SITE_URL}/learn/${c.courseId}/${c.id}`, lastModified: LM.concepts[c.id] ?? CONCEPTS_UPDATED, changeFrequency: "monthly" as const, priority: r >= 1000 ? 0.8 : r >= 700 ? 0.7 : 0.5 }));
+    .map(({ c, r }) => ({ url: `${SITE_URL}/learn/${c.courseId}/${c.id}`, lastModified: lessonReleaseDay(c.id) ?? LM.concepts[c.id] ?? CONCEPTS_UPDATED, changeFrequency: "monthly" as const, priority: r >= 1000 ? 0.8 : r >= 700 ? 0.7 : 0.5 }));
   const articles = allArticles().map((a) => ({ url: `${SITE_URL}/articles/${a.slug}`, lastModified: a.reviewed && a.reviewed > a.updated ? a.reviewed : a.updated, changeFrequency: "monthly" as const, priority: 0.8 }));
   const cats = allArticleCats().map((c) => ({ url: `${SITE_URL}/articles/c/${c.slug}`, lastModified: maxDate(...allArticles().filter((a) => a.category === c.name).map((a) => a.updated)), changeFrequency: "weekly" as const, priority: 0.6 }));
   const problems = PROBLEMS.map((x) => ({ url: `${SITE_URL}/classroom-problems/${x.slug}`, lastModified: maxDate(LM.files["src/lib/site-problems.ts"]), changeFrequency: "monthly" as const, priority: 0.7 }));

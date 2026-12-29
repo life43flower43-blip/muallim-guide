@@ -21,9 +21,7 @@ import { relatedArticles, articleBySlug } from "@/lib/articles";
 import LINKS from "@/lib/lesson-article-links.json";
 import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
-import depthData from "../../../../../../content/concept-depth.json";
-
-const DEPTH = depthData as Record<string, { h: string; p: string }[]>;
+import { lessonDepth } from "@/lib/lesson-depth";
 import { SITE_URL, SITE_NAME, chapterLabel, conceptQuestions, courseChapters, publicBank, summary } from "@/lib/public-bank";
 
 export const dynamicParams = false;
@@ -115,7 +113,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   const m = courseMeta(course);
   const path = `/learn/${course}/${c.id}`;
   // الصورة الثانية للمفهوم تُدرج في منتصف أقسام الشرح (أو بعد الشرح إن لم توجد أقسام)
-  const depthSections = DEPTH[c.id] ?? [];
+  const depthSections = lessonDepth(c.id);
   const depthMid = Math.floor(depthSections.length / 2);
   const img2 = conceptImage2(c.id);
   const secondImg = img2 ? (
