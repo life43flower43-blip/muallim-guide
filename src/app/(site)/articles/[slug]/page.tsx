@@ -166,7 +166,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   ];
 
   return (
-    <WithSidebar>
+    <WithSidebar lessAds>
       <ReadProgress color={courseMeta(course).color} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Crumbs items={[...(STANDALONE_CATS.has(a.category) ? [] : [{ href: "/articles", label: "مقالات تربوية" }]), { href: `/articles/c/${CAT_SLUGS[a.category] ?? "issues"}`, label: a.category }]} />
@@ -309,7 +309,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      <AdSlot multi />
 
       {sameCat.length > 0 && (
         <section className="mt-8">
