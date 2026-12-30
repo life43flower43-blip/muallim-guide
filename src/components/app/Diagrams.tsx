@@ -738,10 +738,11 @@ const MAP: Record<string, () => React.ReactElement> = {
   D1483: Motivation,
 };
 
-/** من عدة دروس: الدرس الأول لكل رسم، فلا يظهر الرسم نفسه مرتين */
-export function uniqueDiagrams(ids: string[]): string[] {
+/** رسوم دليل من عدة دروس: الرسم الواحد يظهر مرة، ورسمان على الأكثر */
+export function ConceptDiagrams({ items }: { items: { id: string; title: string }[] }) {
   const seen = new Set<unknown>();
-  return ids.filter((id) => !!MAP[id] && !seen.has(MAP[id]) && !!seen.add(MAP[id]));
+  const unique = items.filter(({ id }) => !!MAP[id] && !seen.has(MAP[id]) && !!seen.add(MAP[id])).slice(0, 2);
+  return <>{unique.map((x) => <ConceptDiagram key={x.id} conceptId={x.id} pageTitle={x.title} />)}</>;
 }
 
 export function ConceptDiagram({ conceptId, pageTitle = "" }: { conceptId: string; pageTitle?: string }) {

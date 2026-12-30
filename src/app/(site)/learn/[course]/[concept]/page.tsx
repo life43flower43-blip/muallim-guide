@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 // مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
 const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 import type { SiteQ } from "@/lib/site-nav";
-import { ConceptDiagram, uniqueDiagrams } from "@/components/app/Diagrams";
+import { ConceptDiagrams } from "@/components/app/Diagrams";
 import { referencesFor } from "@/lib/references";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
@@ -211,7 +211,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           )}
           </div>
 
-          {uniqueDiagrams([c.id, ...(MERGED_INTO.get(c.id) ?? [])]).slice(0, 2).map((id) => <ConceptDiagram key={id} conceptId={id} pageTitle={bank.concepts.find((x) => x.id === id)?.title ?? c.title} />)}
+          <ConceptDiagrams items={[c.id, ...(MERGED_INTO.get(c.id) ?? [])].map((id) => ({ id, title: bank.concepts.find((x) => x.id === id)?.title ?? c.title }))} />
 
           <AdSlot />
 
