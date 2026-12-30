@@ -8,6 +8,8 @@ import { SITE_URL, SITE_NAME, summary } from "@/lib/public-bank";
 import { COMPARISONS, comparisonBySlug } from "@/lib/comparisons";
 import { Crumbs, ShareRow, WithSidebar } from "@/components/site/Blocks";
 import AdSlot from "@/components/site/AdSlot";
+import { comparisonReady } from "@/lib/page-text";
+import { robotsFor } from "@/lib/enough-text";
 import LINKS from "@/lib/comparison-links.json";
 import { articleBySlug } from "@/lib/articles";
 import depthData from "../../../../../content/comparison-depth.json";
@@ -33,6 +35,7 @@ async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<M
     title: `${title} | ${SITE_NAME}`,
     // الجواب المباشر أولًا: الفرق في أول بند من المقارنة
     description: summary(`${c.a}: ${c.rows[0].a}، و${c.b}: ${c.rows[0].b}. مقارنة بأمثلة من الصف ومفتاح للتمييز في الاختبار.`),
+    ...robotsFor(comparisonReady(c)),
     alternates: { canonical: `${SITE_URL}/comparisons/${slug}` },
   };
 }
@@ -80,8 +83,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         </div>
 
         <div className="mt-5 rounded-xl border border-[#CFE3D9] bg-[#EEF5F1] p-4">
-          <h2 className="flex items-center gap-2 text-[14px] font-extrabold text-[#136F5C]"><KeyRound className="h-4 w-4" /> مفتاح التمييز في الاختبار</h2>
-          <p className="mt-1.5 text-[16px] leading-8 text-[#14302A]">{c.tip}</p>
+          <p className="flex gap-2 text-[16px] leading-8 text-[#14302A]"><KeyRound className="mt-2 h-4 w-4 shrink-0 text-[#136F5C]" /><span>{c.tip}</span></p>
         </div>
 
         <AdSlot />
@@ -110,8 +112,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
               );
             })}
             <section className="rounded-xl border border-[#C5E5DF] p-4">
-              <h2 className="font-display text-[19px] font-extrabold text-[#14302A]">سؤال محلول</h2>
-              <p className="mt-2 text-[17px] font-bold leading-[1.9] text-[#14302A]">{DEPTH[c.slug].q.q}</p>
+              <h2 className="text-[17px] font-bold leading-[1.9] text-[#14302A]">{DEPTH[c.slug].q.q}</h2>
               <p className="mt-3 text-[16px] leading-8 text-[#14302A]"><span className="font-extrabold text-[#168477]">الإجابة: </span>{DEPTH[c.slug].q.a}</p>
               <p className="mt-2 text-[16px] leading-8 text-[#24403A]"><span className="font-extrabold">التفسير: </span>{DEPTH[c.slug].q.why}</p>
             </section>
@@ -120,7 +121,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
 
         {full.length > 0 && (
           <section className="mt-7">
-            <h2 className="font-display text-[19px] font-extrabold text-[#14302A]">اقرأ الشرح الكامل</h2>
+            <p className="text-[14px] font-bold text-[#6B8077]">مقالات قريبة</p>
             <ul className="mt-3 space-y-2">
               {full.map((a) => (
                 <li key={a.slug}><Link href={`/articles/${a.slug}`} className="block rounded-xl border border-[#E2ECE6] px-4 py-3 font-bold leading-7 text-[#168477] hover:bg-[#F7FAF8]">{a.title} ←</Link></li>

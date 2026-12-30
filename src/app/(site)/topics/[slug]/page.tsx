@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME, publicBank } from "@/lib/public-bank";
 import { arDate, articleCourse } from "@/lib/articles";
 import { TOPICS, topicArticles, topicBody, topicBySlug, topicConcepts, topicImage } from "@/lib/topics";
+import { topicReady } from "@/lib/page-text";
+import { robotsFor } from "@/lib/enough-text";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Crumbs, PageHero, Tile, WithSidebar } from "@/components/site/Blocks";
@@ -27,6 +29,7 @@ async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<M
     title: t.title.length > 58 ? { absolute: t.title } : `${t.title} | ${SITE_NAME}`,
     description: t.description,
     keywords: [t.name, ...t.kw, `ما هو ${t.name}`, `${t.name} للمعلمين`],
+    ...robotsFor(topicReady(t)),
     alternates: { canonical: `${SITE_URL}/topics/${t.slug}` },
     openGraph: { title: t.title, description: t.description, url: `${SITE_URL}/topics/${t.slug}`, ...(topicImage(t.slug) ? { images: [{ url: `${SITE_URL}${topicImage(t.slug)}` }] } : {}) },
   };
