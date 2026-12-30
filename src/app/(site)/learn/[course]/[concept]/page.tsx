@@ -121,7 +121,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   const secondImg = img2 ? (
     <img
       src={img2}
-      alt={`صورة إضافية: ${c.title}`}
+      alt={`${topicTitle(c)}: رسم توضيحي`}
       width={1200}
       height={675}
       loading="lazy"
@@ -153,7 +153,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
       <Crumbs items={[{ href: "/learn", label: "المحاور" }, { href: `/learn/${course}`, label: m.short }, { label: topicTitle(c) }]} />
 
       <article className="overflow-hidden rounded-2xl border border-[#E2ECE6] bg-white">
-        {photoFor(c.id) && <Thumb c={c} className="h-56 sm:h-72" />}
+        {photoFor(c.id) && <Thumb c={{ ...c, title: topicTitle(c) }} className="h-56 sm:h-72" />}
         <div className="space-y-7 p-4 sm:p-7">
           <header>
             <h1 className="font-display text-[26px] font-extrabold leading-[1.55] sm:text-[32px]">{topicTitle(c)}</h1>
