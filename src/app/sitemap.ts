@@ -10,6 +10,7 @@ import { TOPICS } from "@/lib/topics";
 import { PROBLEMS } from "@/lib/site-problems";
 import lastmod from "@/lib/lastmod.json";
 import { lessonDepth, lessonReleaseDay } from "@/lib/lesson-depth";
+import { tooShortForSearch } from "@/lib/lesson-index";
 
 // المقالات المجدولة تظهر في موعدها دون إعادة بناء
 export const revalidate = 3600;
@@ -43,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // الدروس الأغنى محتوى أولًا بأولوية أعلى، فيزحف إليها جوجل قبل الأقل
   const richness = (c: { id: string; explanation: string }) => c.explanation.length + lessonDepth(c.id).reduce((n, x) => n + x.p.length, 0);
   const concepts = b.concepts
-    .filter((c) => !CONCEPT_CANONICAL[c.id])
+    .filter((c) => !CONCEPT_CANONICAL[c.id] && !tooShortForSearch(c))
     .map((c) => ({ c, r: richness(c) }))
     .sort((x, y) => y.r - x.r)
     .map(({ c, r }) => ({ url: `${SITE_URL}/learn/${c.courseId}/${c.id}`, lastModified: lessonReleaseDay(c.id) ?? LM.concepts[c.id] ?? CONCEPTS_UPDATED, changeFrequency: "monthly" as const, priority: r >= 1000 ? 0.8 : r >= 700 ? 0.7 : 0.5 }));
