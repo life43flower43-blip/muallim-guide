@@ -1,6 +1,6 @@
 // التحويلات الدائمة (٣٠١) للصفحات المدموجة: كل عنوان قديم يذهب مباشرة إلى الدليل الأخير، بلا سلاسل.
-// تُضاف إلى out/_redirects وقت البناء. تشغيله مع --list يطبع القائمة وحدها.
-import { appendFileSync, readFileSync } from "node:fs";
+// تُكتب في out/_redirects وقت البناء. تشغيله مع --list يطبع القائمة وحدها.
+import { readFileSync, writeFileSync } from "node:fs";
 const j = (p) => JSON.parse(readFileSync(p, "utf8"));
 const course = Object.fromEntries(j("public/data/qbank.json").concepts.map((c) => [c.id, c.courseId]));
 const to = Object.fromEntries(Object.entries(j("content/merged-lessons.json")).map(([k, v]) => [k, v[1]]));
@@ -17,6 +17,9 @@ const old = readFileSync("public/_redirects", "utf8").split("\n").filter((l) => 
 if (rules.length + old > 2000) throw new Error(`عدد التحويلات ${rules.length + old} أكبر من حد كلاودفلير`);
 if (process.argv.includes("--list")) console.log(rules.map((r) => r.join(" ")).join("\n"));
 else {
-  appendFileSync("out/_redirects", `\n# صفحات مدموجة في أدلة أشمل\n${rules.map(([a, b]) => `${a} ${b} 301`).join("\n")}\n`);
+  // القواعد التي فيها * في آخر الملف: كلاودفلير يحسب كل ما بعدها متغيرًا، وحده 100
+  const kept = readFileSync("public/_redirects", "utf8").split("\n");
+  const wild = kept.filter((l) => l.startsWith("/") && l.includes("*"));
+  writeFileSync("out/_redirects", [...kept.filter((l) => !wild.includes(l)), "# صفحات مدموجة في أدلة أشمل", ...rules.map(([a, b]) => `${a} ${b} 301`), ...wild, ""].join("\n"));
   console.log(`redirects: ${rules.length}`);
 }
