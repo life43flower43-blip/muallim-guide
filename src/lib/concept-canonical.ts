@@ -1,3 +1,5 @@
+import groups from "../../content/topic-groups.json";
+
 // دروس تتناول الموضوع نفسه: دُمج شرحها الموسّع في الدرس المعتمد، ويُخبَر جوجل بأنه هو الصفحة المعتمدة
 // حتى لا تتنافس صفحتان على البحث نفسه. تبقى الصفحة القديمة تعمل بشرح قصير ورابط، ولا يتغير أي عنوان.
 // المفتاح: الدرس المدموج، والقيمة: [محور الدرس المعتمد، رقمه]
@@ -63,6 +65,19 @@ export const CONCEPT_CANONICAL: Record<string, [string, string]> = {
   D1921: ["C1", "D2002"],
   D2072: ["C1", "D2065"],
 };
+
+/**
+ * الموضوعات الكبيرة: دروس فرعية لموضوع واحد تُجمع في صفحة واحدة غنية (content/topic-groups.json).
+ * course: محور الصفحة الجامعة، members: الدروس المضمومة، same: منها ما يكرر التعريف نفسه فلا يُعاد شرحه، title: عنوان الصفحة الجامعة إن احتاجت أوسع من عنوان درسها.
+ */
+type Group = { course: string; members: string[]; same: string[]; title?: string };
+export const TOPIC_GROUPS = groups as Record<string, Group>;
+for (const [anchor, g] of Object.entries(TOPIC_GROUPS)) for (const id of g.members) CONCEPT_CANONICAL[id] = [g.course, anchor];
+// درس كان مدموجًا في درس انضم هو نفسه إلى صفحة أكبر: يشير مباشرة إلى الصفحة الأخيرة
+for (const [from, [, to]] of Object.entries(CONCEPT_CANONICAL)) if (CONCEPT_CANONICAL[to]) CONCEPT_CANONICAL[from] = CONCEPT_CANONICAL[to];
+
+/** عنوان الصفحة الجامعة */
+export const topicTitle = (c: { id: string; title: string }) => TOPIC_GROUPS[c.id]?.title ?? c.title;
 
 /** الدروس المدموجة في كل درس معتمد */
 export const MERGED_INTO = new Map<string, string[]>();
