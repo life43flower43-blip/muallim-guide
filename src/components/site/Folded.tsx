@@ -28,14 +28,14 @@ export function FoldedComparison({ c }: { c: Comparison & { more: { h: string; p
     <section id={c.slug} className="scroll-mt-20 space-y-4">
       <h2 className={H}>الفرق بين {c.a} و{c.b}</h2>
       <div className="overflow-x-auto rounded-xl border border-[#E2ECE6]">
-        <table className="w-full min-w-[480px] text-start text-[15.5px] leading-7 text-[#24403A]">
+        <table className="w-full table-fixed break-words text-start text-[14px] leading-6 sm:text-[15.5px] sm:leading-7 text-[#24403A]">
           <thead className="bg-[#EEF5F1] text-[#14302A]">
-            <tr><td className="p-3" /><th scope="col" className="p-3 text-start">{c.a}</th><th scope="col" className="p-3 text-start">{c.b}</th></tr>
+            <tr><td className="w-[24%] p-2 sm:p-3" /><th scope="col" className="p-2 text-start sm:p-3">{c.a}</th><th scope="col" className="p-2 text-start sm:p-3">{c.b}</th></tr>
           </thead>
           <tbody>
             {c.rows.map((r) => (
               <tr key={r.k} className="border-t border-[#EEF3F0] align-top">
-                <th scope="row" className="p-3 text-start font-bold">{r.k}</th><td className="p-3">{r.a}</td><td className="p-3">{r.b}</td>
+                <th scope="row" className="p-2 text-start sm:p-3 font-bold">{r.k}</th><td className="p-2 sm:p-3">{r.a}</td><td className="p-2 sm:p-3">{r.b}</td>
               </tr>
             ))}
           </tbody>
