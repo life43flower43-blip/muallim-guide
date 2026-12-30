@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { withOg } from "@/lib/og";
 import { SITE_URL } from "@/lib/public-bank";
 import { BOOKLETS } from "@/lib/booklets";
+import { enoughText, robotsFor } from "@/lib/enough-text";
 import BookletView from "@/components/site/BookletView";
 
 export const dynamicParams = false;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const url = `${SITE_URL}/booklets/${b.id}`;
   const img = `${SITE_URL}/booklets/og/${b.id}.jpg`;
   return withOg({
-    title: `${b.title} | تربوي`, description: b.desc, alternates: { canonical: url },
+    title: `${b.title} | تربوي`, description: b.desc, ...robotsFor(enoughText(b)), alternates: { canonical: url },
     openGraph: { type: "website", siteName: "تربوي", locale: "ar_SA", title: `${b.title} | تربوي`, description: b.desc, url, images: [{ url: img, width: 467, height: 662 }] },
     twitter: { card: "summary_large_image", images: [img] },
   });

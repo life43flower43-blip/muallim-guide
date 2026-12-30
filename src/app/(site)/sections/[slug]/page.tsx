@@ -40,7 +40,7 @@ export default async function SectionPage({ params }: { params: Promise<{ slug: 
           {s.more?.map((m) => <p key={m} className="text-[17px] leading-[1.95] text-[#24403A]">{m}</p>)}
           <AdSlot />
           <section>
-            <h2 className="mb-3 font-display text-[20px] font-extrabold">ماذا تجد في هذا القسم؟</h2>
+            <p className="mb-3 text-[14px] font-bold text-[#6B8077]">ماذا تجد في هذا القسم؟</p>
             <ul className="space-y-3">
               {s.points.map((p) => (
                 <li key={p} className="flex gap-3 leading-8"><CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#136F5C]" />{p}</li>
@@ -57,7 +57,7 @@ export default async function SectionPage({ params }: { params: Promise<{ slug: 
       </article>
 
       <section className="mt-8">
-        <h2 className="mb-4 font-display text-[20px] font-extrabold">أقسام أخرى</h2>
+        <p className="mb-3 text-[14px] font-bold text-[#6B8077]">أقسام أخرى</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {others.map((o) => (
             <Link key={o.slug} href={`/sections/${o.slug}`} className="overflow-hidden rounded-2xl border border-[#E2ECE6] bg-white">

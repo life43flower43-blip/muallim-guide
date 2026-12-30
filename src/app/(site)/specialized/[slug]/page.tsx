@@ -62,13 +62,13 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
 
       <section className="mt-8 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-[#E2ECE6] bg-white p-5">
-          <h2 className="font-display text-[18px] font-extrabold text-[#14302A]">ركّز في مذاكرتك على</h2>
+          <p className="text-[14px] font-bold text-[#6B8077]">ركّز في مذاكرتك على</p>
           <ul className="mt-3 space-y-2.5">
             {s.focus.map((x) => <li key={x} className="flex gap-2 text-[14.5px] leading-7 text-[#3A5249]"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#1E7B4A]" />{x}</li>)}
           </ul>
         </div>
         <div className="rounded-2xl border border-[#E2ECE6] bg-white p-5">
-          <h2 className="font-display text-[18px] font-extrabold text-[#14302A]">أخطاء شائعة</h2>
+          <p className="text-[14px] font-bold text-[#6B8077]">أخطاء شائعة</p>
           <ul className="mt-3 space-y-2.5">
             {s.pitfalls.map((x) => <li key={x} className="flex gap-2 text-[14.5px] leading-7 text-[#3A5249]"><AlertTriangle className="mt-1 h-4 w-4 shrink-0 text-[#B4532A]" />{x}</li>)}
           </ul>
@@ -81,7 +81,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
 
       {s.guides.length > 0 && (
         <section className="mt-8">
-          <h2 className="font-display text-[18px] font-extrabold text-[#14302A]">الأدلة المنشورة</h2>
+          <p className="text-[14px] font-bold text-[#6B8077]">الأدلة المنشورة</p>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {s.guides.map((g) => (
               <li key={g.href}>
@@ -96,7 +96,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
       )}
 
       <section className="mt-8">
-        <h2 className="font-display text-[18px] font-extrabold text-[#14302A]">من الموقع</h2>
+        <p className="text-[14px] font-bold text-[#6B8077]">من الموقع</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {s.courses.map((cid) => (
             <Link key={cid} href={`/learn/${cid}`} className="rounded-lg bg-[#F3F6F4] px-2.5 py-1 text-[13.5px] font-bold text-[#2E4A42] hover:bg-[#E6EFEA]">محور {courseMeta(cid).short}</Link>
