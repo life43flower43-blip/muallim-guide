@@ -4,6 +4,7 @@ import LINKS from "@/lib/lesson-article-links.json";
 import { ARTICLE_REFS } from "@/lib/article-refs";
 import { REVIEWER, AUTHOR } from "@/lib/editorial";
 import { remarkHindiDigits } from "@/lib/hindi-digits";
+import { remarkLineBreaks } from "@/lib/line-breaks";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -198,7 +199,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {parts.map((md, k) => (
               <div key={k}>
                 {k === Math.ceil(parts.length / 2) && k > 0 && <AdSlot inArticle />}
-                <ReactMarkdown remarkPlugins={[remarkGfm, remarkHindiDigits]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={typeof src === "string" && src.startsWith("/article-images/") ? altFor(alt ?? "", topicToks, headTitle) : (alt ?? "")} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm, remarkHindiDigits, remarkLineBreaks]} components={{ table: ({ children }) => <div className="md-table"><table>{children}</table></div>, h2: ({ children }) => <h2 id={`s-${++hi}`} className="scroll-mt-20">{children}</h2>, img: ({ src, alt }) => <img src={typeof src === "string" ? src : ""} alt={typeof src === "string" && src.startsWith("/article-images/") ? altFor(alt ?? "", topicToks, headTitle) : (alt ?? "")} loading="lazy" width={1200} height={typeof src === "string" && src.startsWith("/summaries/") ? 1500 : 675} /> }}>{md}</ReactMarkdown>
               </div>
             ))}
           </div>
