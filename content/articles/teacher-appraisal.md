@@ -82,7 +82,7 @@ tags: تقويم الأداء الوظيفي، الزيارة الصفية، م�
 
 ## هل يحسن التقويم التدريس؟
 
-أحيانًا. درس إريك تايلور وجون تايلر معلمين في منتصف مسارهم في سينسيناتي مروا بتقويم مفصل، بزيارات عدة وملاحظات مكتوبة: تحسنت نتائج طلابهم في السنة نفسها، واستمر التحسن بعدها. وفي المقابل، حين دُرست أنظمة تقويم كبيرة طُبقت في ولايات أمريكية كثيرة عام 2021 لم يظهر لها أثر يذكر في المتوسط على تحصيل الطلاب.
+أحيانًا. درس إريك تايلور وجون تايلر معلمين في منتصف مسارهم في سينسيناتي مروا بتقويم مفصل، بزيارات عدة وملاحظات مكتوبة: تحسنت نتائج طلابهم في السنة نفسها، واستمر التحسن بعدها. وفي المقابل، حين درس باحثون أنظمة التقويم الجديدة التي تبنتها ولايات أمريكية كثيرة منذ 2009 لم يظهر لها أثر يذكر في المتوسط على تحصيل الطلاب.
 
 ما الفرق؟ كلمة «تقويم» واحدة، وما خلفها مختلف: زيارات من شخص يعرف، وكلام محدد، ومتابعة، مقابل استمارة تُملأ في مايو.
 
@@ -96,4 +96,4 @@ tags: تقويم الأداء الوظيفي، الزيارة الصفية، م�
 
 - Taylor, E. S., & Tyler, J. H. (2012). The effect of evaluation on teacher performance. *American Economic Review*, 102(7), 3628–3651.
 - Kane, T. J., & Staiger, D. O. (2012). *Gathering feedback for teaching: Combining high-quality observations with student surveys and achievement gains*. Bill & Melinda Gates Foundation.
-- Bleiberg, J., Brunner, E., Harbatkin, E., Kraft, M. A., & Springer, M. G. (2021). *The effect of teacher evaluation on achievement and attainment: Evidence from statewide reforms* (NBER Working Paper No. 29411). National Bureau of Economic Research.
+- Bleiberg, J., Brunner, E., Harbatkin, E., Kraft, M. A., & Springer, M. G. (2025). Taking teacher evaluation to scale: The effect of state reforms on achievement and attainment. *Journal of Political Economy Microeconomics*, 3(3), 568–610.
