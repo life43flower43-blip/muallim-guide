@@ -1,4 +1,5 @@
 // صفحة ربط منصات النشر الآلي (لصاحب الموقع)، لا تظهر في محركات البحث
+import { lessonPath } from "@/lib/concept-canonical";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { fbConfigured } from "@/lib/facebook";
@@ -130,7 +131,7 @@ export default async function Connect({ searchParams }: { searchParams: Promise<
                 <li key={r.questionId} className="rounded-xl bg-[#F6FAF8] p-3 text-[14px] leading-7">
                   <span className="font-bold text-[#8A1F1F]">{r._count.questionId} بلاغ</span> · <span dir="ltr">{r.questionId}</span>
                   <p className="text-[#14302A]">{q?.question ?? "سؤال محذوف"}</p>
-                  {c && <a href={`/learn/${c.courseId}/${c.id}`} className="text-[13px] font-bold text-[#136F5C]">{c.title}</a>}
+                  {c && <a href={lessonPath(c)} className="text-[13px] font-bold text-[#136F5C]">{c.title}</a>}
                 </li>
               );
             })}

@@ -1,6 +1,7 @@
 // روابط المصطلحات داخل المقالات: أول ذكر لمفهوم من المعجم يصبح رابطًا إلى صفحة شرحه.
 // تُحسب عند العرض. القواعد: أربعة روابط على الأكثر لكل مقال، ورابط واحد لكل مفهوم،
 // ولا روابط في العناوين أو الجداول أو الاقتباسات أو داخل رابط موجود، ويُقبل المصطلح المكوّن من كلمتين فأكثر فقط.
+import { lessonPath } from "@/lib/concept-canonical";
 import { publicBank } from "./public-bank";
 
 const MAX_LINKS = 4;
@@ -15,7 +16,7 @@ function targets() {
   for (const c of b.concepts) {
     const key = c.title.split(/[:؟]/)[0].replace(/\s*\(.*?\)/g, "").trim();
     if (key.length < 8 || key.length > 40 || !key.includes(" ")) continue;
-    by.set(key, [...(by.get(key) ?? []), `/learn/${c.courseId}/${c.id}`]);
+    by.set(key, [...new Set([...(by.get(key) ?? []), lessonPath(c).split("#")[0]])]);
   }
   cache = [...by]
     .filter(([, hrefs]) => hrefs.length === 1)

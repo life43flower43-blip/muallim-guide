@@ -11,17 +11,25 @@ const RELEASE = releaseData as Record<string, string>;
 /** موعد لم يحن بعد */
 const waiting = (id: string, now: number) => id in RELEASE && Date.parse(RELEASE[id]) > now;
 
-export type LessonSection = { h: string; p: string; sub?: boolean };
+export type LessonSection = { h: string; p: string; sub?: boolean; id?: string };
 
 const ready = (id: string, now: number) => (waiting(id, now) ? [] : DEPTH[id] ?? []);
+
+/** أوضح الأمثلة: المحدد (حوار أو رقم) قبل العام، والأطول قبل الأقصر، ولا مثال يبدأ كسابقه */
+export function bestExamples(c: { example?: string; examples?: string[] }, limit: number): string[] {
+  const all = (c.examples?.length ? c.examples : [c.example ?? ""]).filter(Boolean);
+  const score = (e: string) => (/«/.test(e) ? 40 : 0) + (/[0-9٠-٩]|ثلاث|أربع|خمس|عشر|دقيقة|دقائق/.test(e) ? 25 : 0) + Math.min(e.length, 220) / 5;
+  const starts = new Set<string>();
+  return [...all].sort((a, b) => score(b) - score(a)).filter((e) => { const k = e.split(" ")[0]; return !starts.has(k) && !!starts.add(k); }).slice(0, limit);
+}
 
 /** درس مضموم إلى صفحة جامعة: عنوانه وشرحه ومثالان، ثم أقسامه تحته */
 function memberSections(id: string, now: number): LessonSection[] {
   const c = publicBank().concepts.find((x) => x.id === id);
   if (!c) return [];
   const own = ready(id, now);
-  const examples = (c.examples?.length ? c.examples : [c.example]).filter(Boolean).slice(0, 2);
-  return [{ h: c.title, p: [c.explanation, ...examples.map((e) => `• ${e}`)].join("\n") }, ...own.map((x) => ({ ...x, sub: true }))];
+  const examples = bestExamples(c, 1);
+  return [{ id, h: c.title, p: [c.explanation, ...examples.map((e) => `• ${e}`)].join("\n") }, ...own.map((x) => ({ ...x, sub: true }))];
 }
 
 export function lessonDepth(id: string, now = Date.now()): LessonSection[] {

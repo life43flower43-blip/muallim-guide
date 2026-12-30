@@ -24,6 +24,7 @@ trap - EXIT
 # حذفها يُبقي عدد الملفات بعيدًا عن حد كلاودفلير المجاني (٢٠ ألف ملف)
 find out -name '*.txt' ! -path 'out/ads.txt' ! -path 'out/robots.txt' -delete
 find out -type d -empty -delete
+node scripts/redirects.mjs
 
 cat > out/_headers <<'H'
 /*

@@ -1,4 +1,5 @@
 // صفحة مقال تربوي: غلاف، وبيانات، ونص منسق، ووسوم، ومشاركة، ومقالات ذات صلة
+import { lessonPath } from "@/lib/concept-canonical";
 import { topicForTag } from "@/lib/topics";
 import LINKS from "@/lib/lesson-article-links.json";
 import { ARTICLE_REFS } from "@/lib/article-refs";
@@ -270,7 +271,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <SectionTitle title="تدرّب على الموضوع" />
           <ul className="space-y-2">
             {(LINKS.article as Record<string, { c: string; i: string; t: string }[]>)[a.slug].map((l) => (
-              <li key={l.i}><Link href={`/learn/${l.c}/${l.i}`} className="block rounded-xl border border-[#E2ECE6] px-4 py-3 font-bold leading-7 text-[#168477] hover:bg-[#F7FAF8]">{l.t} ←</Link></li>
+              <li key={l.i}><Link href={lessonPath({ courseId: l.c, id: l.i })} className="block rounded-xl border border-[#E2ECE6] px-4 py-3 font-bold leading-7 text-[#168477] hover:bg-[#F7FAF8]">{l.t} ←</Link></li>
             ))}
           </ul>
         </section>
@@ -284,7 +285,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {lessons.length > 0 && (
         <section className="mt-8">
           <SectionTitle title="دروس مرتبطة" more={{ href: "/learn", label: "كل المحاور" }} />
-          <CardGrid>{lessons.map((c) => <GridCard key={c.id} href={`/learn/${c.courseId}/${c.id}`} id={c.id} title={c.title} courseId={c.courseId} badge={courseMeta(c.courseId).short} />)}</CardGrid>
+          <CardGrid>{lessons.map((c) => <GridCard key={c.id} href={lessonPath(c)} id={c.id} title={c.title} courseId={c.courseId} badge={courseMeta(c.courseId).short} />)}</CardGrid>
         </section>
       )}
 

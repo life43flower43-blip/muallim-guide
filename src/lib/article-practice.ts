@@ -1,4 +1,5 @@
 // ما يتدرب عليه القارئ بعد المقال: أسئلة من بنك الموقع عن مفاهيم المقال نفسه، وملزمة صاحب النظرية
+import { lessonPath } from "@/lib/concept-canonical";
 import { publicBank, conceptQuestions } from "./public-bank";
 import { courseMeta, type SiteQ } from "./site-nav";
 import PICKS from "./article-quiz.json";
@@ -20,7 +21,7 @@ export function articleQuiz(slug: string, max = 3): SiteQ[] {
           correct: q.options.findIndex((o) => o.isCorrect),
           reason: q.reason,
           course: courseMeta(c.courseId).short,
-          href: `/learn/${c.courseId}/${c.id}`,
+          href: lessonPath(c),
           concept: c.title,
         })),
     );

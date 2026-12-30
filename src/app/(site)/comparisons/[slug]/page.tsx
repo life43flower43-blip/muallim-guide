@@ -1,4 +1,5 @@
 // صفحة مقارنة واحدة: كل جانب في بطاقة، والمفهومان تحت بعضهما في الهاتف وجنبًا إلى جنب في الشاشة الواسعة
+import { comparisonPath, isFoldedComparison } from "@/lib/folded";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -19,7 +20,7 @@ const DEPTH = depthData as Record<string, Depth>;
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return COMPARISONS.map((c) => ({ slug: c.slug }));
+  return COMPARISONS.filter((c) => !isFoldedComparison(c.slug)).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise<Metadata> {
@@ -133,7 +134,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         <div className="mt-6 border-t border-[#EEF3F0] pt-5"><ShareRow path={path} title={`الفرق بين ${c.a} و${c.b}`} /></div>
       </article>
 
-      <Link href={`/comparisons/${next.slug}`} className="mt-5 block rounded-2xl border-2 border-[#136F5C] bg-white p-5 hover:bg-[#F7FAF8]">
+      <Link href={comparisonPath(next.slug)} className="mt-5 block rounded-2xl border-2 border-[#136F5C] bg-white p-5 hover:bg-[#F7FAF8]">
         <span className="text-[13px] font-extrabold text-[#136F5C]">المقارنة التالية</span>
         <span className="mt-1.5 block font-display text-[19px] font-extrabold leading-8 text-[#14302A]">{next.a} أم {next.b}</span>{" "}
         <span className="mt-3 inline-flex items-center gap-1 rounded-xl bg-[#136F5C] px-4 py-2 text-[15px] font-bold text-white">تابع <ChevronLeft className="h-4 w-4" /></span>
@@ -145,7 +146,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
           <ul className="divide-y divide-[#EEF3F0] overflow-hidden rounded-2xl border border-[#E2ECE6] bg-white">
             {sameGroup.map((x) => (
               <li key={x.slug}>
-                <Link href={`/comparisons/${x.slug}`} className="flex items-center gap-3 px-4 py-3.5 hover:bg-[#F7FAF8]">
+                <Link href={comparisonPath(x.slug)} className="flex items-center gap-3 px-4 py-3.5 hover:bg-[#F7FAF8]">
                   <span className="min-w-0 flex-1 text-[15px] font-bold leading-7 text-[#14302A]">{x.a} <span className="mx-1 font-normal text-[#8AA095]">أم</span> {x.b}</span>
                   <ChevronLeft className="h-4 w-4 shrink-0 text-[#9AB0A6]" />
                 </Link>

@@ -1,4 +1,6 @@
 // موقف صفي: التصرف الشائع (التقليدي) وأثره، والتصرف المتقدم ولماذا ينجح
+import { isFoldedProblem, problemPath } from "@/lib/folded";
+import { lessonPath } from "@/lib/concept-canonical";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -13,7 +15,7 @@ import AdSlot from "@/components/site/AdSlot";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return PROBLEMS.map((s) => ({ id: s.slug }));
+  return PROBLEMS.filter((s) => !isFoldedProblem(s.slug)).map((s) => ({ id: s.slug }));
 }
 const find = (id: string) => problemBySlug(id);
 
@@ -25,7 +27,7 @@ async function _gm({ params }: { params: Promise<{ id: string }> }): Promise<Met
   const s = find((await params).id);
   if (!s) return {};
   return {
-    title: `${s.title}: كيف يتصرف المعلم؟ | تربوي`,
+    title: `${s.title} | تربوي`,
     description: s.intro.slice(0, 150),
     ...robotsFor(problemReady(s)),
     alternates: { canonical: `${SITE_URL}/classroom-problems/${s.slug}` },
@@ -33,9 +35,9 @@ async function _gm({ params }: { params: Promise<{ id: string }> }): Promise<Met
 }
 
 const GROUPS: { r: ProblemOption["rating"]; title: string; color: string; bg: string; Icon: typeof CheckCircle2 }[] = [
-  { r: "poor", title: "التصرف التقليدي الشائع", color: "#C0392B", bg: "#FDEDEB", Icon: AlertTriangle },
-  { r: "ok", title: "تصرف مقبول", color: "#B7791F", bg: "#FFF6E5", Icon: CircleDot },
-  { r: "good", title: "التصرف المتقدم", color: "#1E7B4A", bg: "#EAF6EF", Icon: CheckCircle2 },
+  { r: "poor", title: "يزيد المشكلة", color: "#C0392B", bg: "#FDEDEB", Icon: AlertTriangle },
+  { r: "ok", title: "يمرّ، لكن لا يكفي", color: "#B7791F", bg: "#FFF6E5", Icon: CircleDot },
+  { r: "good", title: "الأقرب إلى النجاح", color: "#1E7B4A", bg: "#EAF6EF", Icon: CheckCircle2 },
 ];
 
 function Option({ o, color }: { o: ProblemOption; color: string }) {
@@ -90,7 +92,7 @@ export default async function Problem({ params }: { params: Promise<{ id: string
               <p className="mb-2 text-[14px] font-bold text-[#6B8077]">مفاهيم تفسر هذا الموقف</p>
               <div className="flex flex-wrap gap-2">
                 {concepts.map((c) => c && (
-                  <Link key={c.id} href={`/learn/${c.courseId}/${c.id}`} className="rounded-full bg-[#EEF5F1] px-3 py-1.5 text-[14px] font-bold text-[#136F5C]">{c.title}</Link>
+                  <Link key={c.id} href={lessonPath(c)} className="rounded-full bg-[#EEF5F1] px-3 py-1.5 text-[14px] font-bold text-[#136F5C]">{c.title}</Link>
                 ))}
               </div>
             </section>
@@ -101,7 +103,7 @@ export default async function Problem({ params }: { params: Promise<{ id: string
             <p className="mt-1 text-[14px] leading-7 text-white/85">في التطبيق يتغير الموقف بعد كل قرار، وتحصل على تقرير بكفاءاتك الخمس.</p>
             <Link prefetch={false} href={s.kind === "skill" ? "/app#open=lab" : "/app#open=sim"} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 font-bold text-[#B4532A]"><Smartphone className="h-5 w-5" /> جرّب في التطبيق</Link>
           </div>
-          <div className="border-t border-[#EEF3F0] pt-5"><ShareRow path={`/classroom-problems/${s.slug}`} title={`${s.title}: كيف يتصرف المعلم؟`} /></div>
+          <div className="border-t border-[#EEF3F0] pt-5"><ShareRow path={`/classroom-problems/${s.slug}`} title={`${s.title}`} /></div>
         </div>
       </article>
 
@@ -109,7 +111,7 @@ export default async function Problem({ params }: { params: Promise<{ id: string
         <h2 className="mb-3 font-display text-[19px] font-extrabold">مواقف أخرى</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {others.map((o) => (
-            <Link key={o.id} href={`/classroom-problems/${o.slug}`} className="rounded-2xl border border-[#E2ECE6] bg-white p-4 hover:border-[#B4532A]">
+            <Link key={o.id} href={problemPath(o.slug)} className="rounded-2xl border border-[#E2ECE6] bg-white p-4 hover:border-[#B4532A]">
               <span className="block font-bold text-[#14302A]">{o.title}</span>
               <span className="mt-1 block text-[12.5px] text-[#8AA095]">{o.stage}</span>
             </Link>

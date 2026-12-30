@@ -1,4 +1,5 @@
 // معجم المصطلحات التربوية: كل المفاهيم على حروف الهجاء، ولكل مصطلح رابط إلى مقاله
+import { lessonPath } from "@/lib/concept-canonical";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -62,7 +63,7 @@ export default function Glossary() {
               {groups.get(l)!.map((t) => (
                 <li key={t.id} className="flex items-center gap-2">
                   <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: courseMeta(t.course).color }} />
-                  <Link href={`/learn/${t.course}/${t.id}`} className="leading-7 hover:text-[#136F5C]">{t.title}</Link>
+                  <Link href={lessonPath({ courseId: t.course, id: t.id })} className="leading-7 hover:text-[#136F5C]">{t.title}</Link>
                 </li>
               ))}
             </ul>
