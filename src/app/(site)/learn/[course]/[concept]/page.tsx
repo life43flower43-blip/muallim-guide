@@ -19,7 +19,7 @@ import { CatBadge, ConceptList, Crumbs, paragraphs, SectionTitle, ShareRow, Tele
 import { photoFor } from "@/components/site/Cover";
 import { relatedArticles, articleBySlug } from "@/lib/articles";
 import LINKS from "@/lib/lesson-article-links.json";
-import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
+import { CONCEPT_CANONICAL, topicTitle } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
 import { lessonDepth } from "@/lib/lesson-depth";
 import { tooShortForSearch } from "@/lib/lesson-index";
@@ -42,7 +42,8 @@ async function _gm({ params }: { params: Promise<{ course: string; concept: stri
   if (!c) return {};
   const url = `${SITE_URL}/learn/${course}/${concept}`;
   // العنوان: إن كان للمفهوم عنوان فرعي (فيه نقطتان) يُكتفى به، وإلا يُضاف «شرح مبسط مع أمثلة»، مع حد للطول حتى لا يقصه البحث
-  const t = c.title.includes(":") || c.title.length > 38 ? c.title : `${c.title}: شرح مبسط مع أمثلة`;
+  const name = topicTitle(c);
+  const t = name.includes(":") || name.length > 38 ? name : `${name}: شرح مبسط مع أمثلة`;
   // الوصف يبدأ بتعريف المفهوم نفسه، وهو الجواب المباشر عما يبحث عنه القارئ
   // «الفكرة باختصار» أوضح جواب للباحث، ثم يكمل الوصف من أول الشرح
   const desc = summary(c.rule ? `${c.rule} ${c.explanation}` : c.explanation);
@@ -100,7 +101,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
-    name: c.title,
+    name: topicTitle(c),
     description: summary(c.explanation),
     inLanguage: "ar",
     learningResourceType: "Concept explanation",
@@ -145,7 +146,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
                 { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
                 { "@type": "ListItem", position: 2, name: "المحاور", item: `${SITE_URL}/learn` },
                 { "@type": "ListItem", position: 3, name: courseName, item: `${SITE_URL}/learn/${course}` },
-                { "@type": "ListItem", position: 4, name: c.title, item: `${SITE_URL}${path}` },
+                { "@type": "ListItem", position: 4, name: topicTitle(c), item: `${SITE_URL}${path}` },
               ],
             },
           ]),
@@ -157,7 +158,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
         {photoFor(c.id) && <Thumb c={c} className="h-56 sm:h-72" />}
         <div className="space-y-7 p-4 sm:p-7">
           <header>
-            <h1 className="font-display text-[26px] font-extrabold leading-[1.55] sm:text-[32px]">{c.title}</h1>
+            <h1 className="font-display text-[26px] font-extrabold leading-[1.55] sm:text-[32px]">{topicTitle(c)}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#6B8077]">
               <CatBadge id={course} />
               <span>{chapterLabel(c.chapter)}</span>
@@ -183,7 +184,9 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             return (
               <Fragment key={s.h}>
                 <section className="space-y-3">
-                  <h2 className="font-display text-[21px] font-extrabold leading-[1.6] text-[#14302A]">{s.h}</h2>
+                  {s.sub
+                    ? <h3 className="font-display text-[18px] font-extrabold leading-[1.6] text-[#24403A]">{s.h}</h3>
+                    : <h2 className="font-display text-[21px] font-extrabold leading-[1.6] text-[#14302A]">{s.h}</h2>}
                   {lead.map((l, i) => <p key={i} className="text-[17px] leading-[1.95] text-[#24403A]">{l}</p>)}
                   {items.length > 0 && (
                     <ul className="space-y-2 ps-5 marker:text-[#168477] list-disc">
@@ -210,7 +213,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             const main = alias && find(alias[0], alias[1]);
             return main ? (
               <Link href={`/learn/${alias[0]}/${alias[1]}`} className="block rounded-xl border border-[#C5E5DF] bg-[#EEF5F1] px-4 py-3 text-[15px] font-bold text-[#168477]">
-                شرح أوسع لهذا الموضوع: {main.title} ←
+                شرح أوسع لهذا الموضوع: {topicTitle(main)} ←
               </Link>
             ) : null;
           })()}
