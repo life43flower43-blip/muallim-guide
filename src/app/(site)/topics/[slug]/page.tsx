@@ -43,9 +43,6 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const ids = new Set(concepts.map((c) => c.id));
   const qCount = publicBank().questions.filter((q) => ids.has(q.conceptId)).length;
   const others = TOPICS.filter((x) => x.slug !== t.slug);
-  // خلاصة كل مفهوم في سطر (أول جملة من شرحه)، وأسئلة شائعة من المقدمة والمفاهيم
-  const firstSentence = (s: string) => (s.split(/(?<=[.؟!])\s/)[0] ?? s).trim();
-  const briefs = concepts.slice(0, 12).map((c) => ({ c, line: firstSentence(c.rule || c.explanation) }));
   const body = topicBody(t.slug);
   // أسئلة المقال الشائعة (### سؤال ثم جوابه) تدخل بيانات الأسئلة الشائعة لمحركات البحث
   const bodyFaq = (body.split(/^## أسئلة شائعة\s*$/m)[1] ?? "")
@@ -54,11 +51,6 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     .filter((f) => f.q && f.a);
   const heads = body.split("\n").filter((l) => l.startsWith("## ")).map((l) => l.slice(3).trim());
   let hi = 0;
-  const faq = bodyFaq.length ? bodyFaq : [
-    { q: `ما ${t.name}؟`, a: t.intro[0] },
-    { q: `كيف يطبق المعلم ${t.name} في الصف؟`, a: t.intro[1] },
-    ...concepts.slice(0, 4).map((c) => ({ q: `ما المقصود بـ«${c.title}»؟`, a: firstSentence(c.explanation) })),
-  ];
   const ld = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -73,12 +65,14 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   return (
     <WithSidebar noAds>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c"),
-        }}
-      />
+      {bodyFaq.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: bodyFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <Crumbs items={[{ href: "/topics", label: "مواضيع تربوية" }, { label: t.name }]} />
       <PageHero kicker="موضوع" title={t.title} />
       {topicImage(t.slug) && (
@@ -112,7 +106,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
       {articles.length > 0 && (
         <section className="mt-9">
-          <h2 className="font-display text-[22px] font-extrabold text-[#0E3B32]">مقالات عن {t.name}</h2>
+          <p className="text-[14px] font-bold text-[#6B8077]">مقالات عن {t.name}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {articles.map((a) => <Tile key={a.slug} href={`/articles/${a.slug}`} id={a.slug} title={a.title} courseId={articleCourse(a)} meta={arDate(a.date)} />)}
           </div>
@@ -121,7 +115,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
       {concepts.length > 0 && (
         <section className="mt-9">
-          <h2 className="font-display text-[22px] font-extrabold text-[#0E3B32]">مفاهيم مشروحة في {t.name}</h2>
+          <p className="text-[14px] font-bold text-[#6B8077]">مفاهيم مشروحة في {t.name}</p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {concepts.map((c) => (
               <li key={c.id}>
@@ -132,38 +126,8 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-      {briefs.length > 0 && (
-        <section className="mt-9">
-          <h2 className="font-display text-[22px] font-extrabold text-[#0E3B32]">أهم مفاهيم {t.name} في سطر</h2>
-          <dl className="mt-4 space-y-3">
-            {briefs.map(({ c, line }) => (
-              <div key={c.id} className="rounded-xl border border-[#E2ECE6] bg-white p-4">
-                <dt className="font-bold text-[#14302A]">
-                  <Link href={`/learn/${c.courseId}/${c.id}`} className="hover:text-[#136F5C]">{c.title}</Link>
-                </dt>
-                <dd className="mt-1 text-[15px] leading-7 text-[#3A5249]">{line}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {!bodyFaq.length && (
-      <section className="mt-9">
-        <h2 className="font-display text-[22px] font-extrabold text-[#0E3B32]">أسئلة شائعة عن {t.name}</h2>
-        <div className="mt-4 space-y-2">
-          {faq.map((f) => (
-            <details key={f.q} className="rounded-xl border border-[#E2ECE6] bg-white p-4">
-              <summary className="cursor-pointer font-bold leading-7 text-[#14302A]">{f.q}</summary>
-              <p className="mt-2 text-[15px] leading-7 text-[#3A5249]">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-      )}
-
       <section className="mt-9 rounded-2xl bg-[#0E3B32] p-6 text-white">
-        <h2 className="font-display text-[20px] font-extrabold">تدرّب على {t.name}</h2>
+        <p className="font-display text-[20px] font-extrabold">تدرّب على {t.name}</p>
         <p className="mt-2 text-[15px] leading-8 text-white/85">
           {qCount > 0 ? `${qCount.toLocaleString("ar")} سؤال تدريب على مفاهيم هذا الموضوع، مع شرح كل إجابة.` : "أسئلة تدريب مع شرح كل إجابة."}
         </p>
@@ -171,7 +135,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
       </section>
 
       <section className="mt-9">
-        <h2 className="font-display text-[18px] font-extrabold text-[#0E3B32]">مواضيع أخرى</h2>
+        <p className="text-[14px] font-bold text-[#6B8077]">مواضيع أخرى</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {others.map((x) => <Link key={x.slug} href={`/topics/${x.slug}`} className="rounded-full bg-[#EEF5F1] px-3 py-1.5 text-[13px] font-bold text-[#136F5C] hover:bg-[#136F5C] hover:text-white">{x.name}</Link>)}
         </div>
