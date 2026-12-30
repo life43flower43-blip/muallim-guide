@@ -17,14 +17,18 @@ export type Problem = {
   tags: string[];
 };
 
+// في الموقع تُقرأ المواقف نصًّا متصلًا، فتُحذف منها عناوين المحاكاة المتكررة
+const plain = (t = "") => t.replace(/(خلاصة المحاكاة|الخلاصة|المخاطر المحسوبة|المخاطر)\s*:\s*/g, "").replace(/ — /g, "، ");
+const plainOptions = (o: ProblemOption[]) => o.map((x) => ({ ...x, outcome: plain(x.outcome), ...(x.insight ? { insight: plain(x.insight) } : {}), ...(x.risks ? { risks: plain(x.risks) } : {}) }));
+
 export const PROBLEMS: Problem[] = [
   ...SIM_SCENARIOS.map((s) => {
     const st = s.nodes.start ?? Object.values(s.nodes)[0];
-    return { id: s.id, slug: s.id.toLowerCase(), kind: "class" as const, title: s.title, stage: s.stage, intro: s.intro, startText: st.text, options: st.options, end: s.end, conceptIds: s.conceptIds, tags: [...s.skills] };
+    return { id: s.id, slug: s.id.toLowerCase(), kind: "class" as const, title: s.title, stage: s.stage, intro: plain(s.intro), startText: plain(st.text), options: plainOptions(st.options), end: plain(s.end), conceptIds: s.conceptIds, tags: [...s.skills] };
   }),
   ...LAB_SCENARIOS.map((s) => {
     const st = s.nodes.start ?? Object.values(s.nodes)[0];
-    return { id: s.id, slug: s.id.toLowerCase(), kind: "skill" as const, title: s.title, stage: s.stage, intro: s.intro, startText: st.text, options: st.options, end: s.end, conceptIds: s.conceptIds, tags: [s.skill] };
+    return { id: s.id, slug: s.id.toLowerCase(), kind: "skill" as const, title: s.title, stage: s.stage, intro: plain(s.intro), startText: plain(st.text), options: plainOptions(st.options), end: plain(s.end), conceptIds: s.conceptIds, tags: [s.skill] };
   }),
 ];
 
