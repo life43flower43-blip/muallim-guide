@@ -1,11 +1,14 @@
 // الشرح المعمّق للدروس. الدروس الجديدة لها موعد في content/lesson-release.json (بالتوقيت العالمي)،
 // فلا يظهر شرحها إلا في بناء يجري بعد موعدها. الموقع يُبنى كل ساعتين، فتظهر خمسة دروس في كل مرة.
 import depthData from "../../content/concept-depth.json";
+import hiddenData from "../../content/hidden-sections.json";
 import releaseData from "../../content/lesson-release.json";
 import { CONCEPT_CANONICAL, MERGED_INTO, TOPIC_GROUPS } from "./concept-canonical";
 import { publicBank } from "./public-bank";
 
 const DEPTH = depthData as Record<string, { h: string; p: string }[]>;
+/** أقسام تعيد فكرة ذُكرت في الدليل نفسه، فلا تُعرض فيه */
+const HIDDEN = hiddenData as Record<string, string[]>;
 const RELEASE = releaseData as Record<string, string>;
 
 /** موعد لم يحن بعد */
@@ -23,16 +26,32 @@ export function bestExamples(c: { example?: string; examples?: string[] }, limit
   return [...all].sort((a, b) => score(b) - score(a)).filter((e) => { const k = e.split(" ")[0]; return !starts.has(k) && !!starts.add(k); }).slice(0, limit);
 }
 
-/** درس مضموم إلى صفحة جامعة: عنوانه وشرحه ومثالان، ثم أقسامه تحته */
-function memberSections(id: string, now: number): LessonSection[] {
+/** أول الشرح: جملتان أو ثلاث تكفي للتعريف حين يكون للدرس أقسام تشرحه */
+export function lead(text: string, max = 55): string {
+  const parts = text.replace(/\n+/g, " ").split(/(?<=[.؟!؛])\s+/);
+  let out = parts[0] ?? "";
+  for (const p of parts.slice(1)) {
+    if (`${out} ${p}`.split(/\s+/).length > max) break;
+    out += ` ${p}`;
+  }
+  return out.replace(/؛\s*$/, ".");
+}
+
+/** درس مضموم إلى صفحة جامعة: تعريفه القصير ثم أقسامه. الشرح القديم كاملًا يظهر فقط حين لا أقسام له */
+function memberSections(id: string, now: number, max: number): LessonSection[] {
   const c = publicBank().concepts.find((x) => x.id === id);
   if (!c) return [];
   const own = ready(id, now);
-  const examples = bestExamples(c, 1);
-  return [{ id, h: c.title, p: [c.explanation, ...examples.map((e) => `• ${e}`)].join("\n") }, ...own.map((x) => ({ ...x, sub: true }))];
+  return [{ id, h: c.title, p: own.length ? lead(c.explanation, max) : c.explanation }, ...own.map((x) => ({ ...x, sub: true }))];
 }
 
 export function lessonDepth(id: string, now = Date.now()): LessonSection[] {
+  const short = build(id, now, 55);
+  // دليل أقسامه قليلة: تعريفات أعضائه تُعرض أوفى
+  return short.reduce((n, x) => n + x.p.split(/\s+/).length, 0) < 700 ? build(id, now, 110) : short;
+}
+
+function build(id: string, now: number, max: number): LessonSection[] {
   // الدرس المدموج في غيره يعرض شرحه القصير فقط، وأقسامه تظهر في الدرس المعتمد كي لا يتكرر النص
   if (CONCEPT_CANONICAL[id]) return [];
   const g = TOPIC_GROUPS[id];
@@ -42,8 +61,8 @@ export function lessonDepth(id: string, now = Date.now()): LessonSection[] {
   const seen = new Set<string>();
   return [
     ...[id, ...merged, ...(g?.members ?? []).filter((x) => same.has(x))].flatMap((x) => ready(x, now)),
-    ...(g?.members ?? []).filter((x) => !same.has(x)).flatMap((x) => memberSections(x, now)),
-  ].filter((x) => !seen.has(x.h) && !!seen.add(x.h));
+    ...(g?.members ?? []).filter((x) => !same.has(x)).flatMap((x) => memberSections(x, now, max)),
+  ].filter((x) => !seen.has(x.h) && !!seen.add(x.h) && !HIDDEN[id]?.includes(x.h));
 }
 
 /** يوم ظهور الشرح الجديد، لخريطة الموقع. لا قيمة له قبل الموعد */
