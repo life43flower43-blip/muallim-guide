@@ -26,15 +26,25 @@ export function bestExamples(c: { example?: string; examples?: string[] }, limit
   return [...all].sort((a, b) => score(b) - score(a)).filter((e) => { const k = e.split(" ")[0]; return !starts.has(k) && !!starts.add(k); }).slice(0, limit);
 }
 
-/** أول الشرح: جملتان أو ثلاث تكفي للتعريف حين يكون للدرس أقسام تشرحه */
+/** أول الشرح: جملتان أو ثلاث تكفي للتعريف حين يكون للدرس أقسام تشرحه. لا يقطع جملة ولا تعدادًا (أولها، ثانيها…) */
 export function lead(text: string, max = 55): string {
-  const parts = text.replace(/\n+/g, " ").split(/(?<=[.؟!؛])\s+/);
-  let out = parts[0] ?? "";
-  for (const p of parts.slice(1)) {
-    if (`${out} ${p}`.split(/\s+/).length > max) break;
+  const sentences = text.replace(/\n+/g, " ").split(/(?<=[.؟!])\s+/);
+  const words = (t: string) => t.split(/\s+/).length;
+  let out = sentences[0] ?? "";
+  for (const p of sentences.slice(1)) {
+    const listed = /^و?(ال)?(ثاني|ثالث|رابع|خامس|سادس|أخير)/.test(p);
+    if (words(`${out} ${p}`) > (listed ? 150 : max)) break;
     out += ` ${p}`;
   }
-  return out.replace(/؛\s*$/, ".");
+  if (words(out) <= 120) return out;
+  // جملة واحدة طويلة جدًّا: تُقطع عند الفاصلة المنقوطة
+  const parts = out.split(/(?<=؛)\s+/);
+  let cut = parts[0];
+  for (const p of parts.slice(1)) {
+    if (words(`${cut} ${p}`) > 120) break;
+    cut += ` ${p}`;
+  }
+  return cut.replace(/؛\s*$/, ".");
 }
 
 /** درس مضموم إلى صفحة جامعة: تعريفه القصير ثم أقسامه. الشرح القديم كاملًا يظهر فقط حين لا أقسام له */
