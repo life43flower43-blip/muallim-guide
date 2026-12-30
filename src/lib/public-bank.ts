@@ -2,6 +2,7 @@
 import { readFileSync } from "fs";
 import path from "path";
 import type { Concept, Question } from "@/lib/types";
+import { asGuides } from "@/lib/concept-canonical";
 
 type Bank = { courses: Record<string, string>; concepts: Concept[]; questions: Question[] };
 let bank: Bank | null = null;
@@ -35,7 +36,11 @@ export function courseChapters(courseId: string) {
     if (row) row.concepts.push(c);
     else out.push({ chapter: c.chapter, concepts: [c] });
   }
-  return out;
+  // الدروس المضمومة تظهر مرة واحدة بصفحتها الجامعة، ولا يبقى فصل فارغ
+  const seen = new Set<string>();
+  return out
+    .map((r) => ({ ...r, concepts: asGuides(r.concepts, publicBank().concepts).filter((c) => !seen.has(c.id) && !!seen.add(c.id)) }))
+    .filter((r) => r.concepts.length > 0);
 }
 
 export const conceptQuestions = (id: string) => publicBank().questions.filter((q) => q.conceptId === id);

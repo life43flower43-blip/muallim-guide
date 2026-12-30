@@ -1,4 +1,5 @@
 // خريطة الموقع العام: تصنيفات المقالات (المحاور) وأقسام التطبيق، مع صورة ولون لكل منها
+import { lessonPath } from "@/lib/concept-canonical";
 import { fairOrder } from "@/lib/fair";
 import { publicBank, summary } from "@/lib/public-bank";
 import type { Concept } from "@/lib/types";
@@ -159,7 +160,7 @@ export function pickQuestions(n: number, offset = 0): SiteQ[] {
       correct: q.options.findIndex((o) => o.isCorrect),
       reason: q.reason,
       course: courseMeta(c.courseId).short,
-      href: `/learn/${c.courseId}/${c.id}`,
+      href: lessonPath(c),
       concept: c.title,
     });
   }

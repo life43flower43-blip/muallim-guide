@@ -1,5 +1,6 @@
 // بنك أسئلة الرخصة المهنية محلول: أسئلة على نمط الجزء التربوي العام، ظاهرة كلها مع الإجابة والشرح
 // (يبحث المعلمون عن «أسئلة محلولة» و«مع الحل» و«PDF»؛ والمنافسون ملفات PDF قديمة أو تطبيقات مدفوعة)
+import { lessonPath } from "@/lib/concept-canonical";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -108,7 +109,7 @@ export default function LicenseQuestions() {
                       <p className="mt-2 text-[14.5px] font-bold leading-7 text-[#0E3B32]">✓ {LETTERS[q.options.findIndex((o) => o.isCorrect)]}) {q.correct}</p>
                       <p className="mt-1 text-[14px] leading-7 text-[#3A5249]">{q.reason}</p>
                       {concept && (
-                        <Link href={`/learn/${concept.courseId}/${concept.id}`} className="mt-1 inline-block text-[13px] font-bold text-[#136F5C] print:hidden">
+                        <Link href={lessonPath(concept)} className="mt-1 inline-block text-[13px] font-bold text-[#136F5C] print:hidden">
                           اقرأ شرح «{concept.title}»
                         </Link>
                       )}

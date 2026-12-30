@@ -1,5 +1,6 @@
 // النشر الآلي في قناة تيليجرام: سؤال يومي على شكل «اختبار» مع رابط الشرح، ومقال اليوم إن وُجد.
 // يعمل فقط حين يُضاف TELEGRAM_BOT_TOKEN وTELEGRAM_CHANNEL في إعدادات Vercel، والبوت مشرف في القناة.
+import { lessonPath } from "@/lib/concept-canonical";
 import { pickQuestions, type SiteQ } from "@/lib/site-nav";
 import { allArticles, todayISO } from "@/lib/articles";
 import { SITE_URL, publicBank } from "@/lib/public-bank";
@@ -52,7 +53,7 @@ export function tipOfDay(day = dayNumber()) {
   if (!list.length) return null;
   const step = 389; // عدد أولي: يمر على القائمة كلها قبل أن يعود
   const c = list[(day * step) % list.length];
-  return { title: c.title, text: c.rule!, href: `/learn/${c.courseId}/${c.id}`, course: publicBank().courses[c.courseId], image: conceptImage(c.id) };
+  return { title: c.title, text: c.rule!, href: lessonPath(c), course: publicBank().courses[c.courseId], image: conceptImage(c.id) };
 }
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -69,14 +70,14 @@ function questionById(id: string): SiteQ | null {
   const q = b.questions.find((x) => x.id === id);
   const c = q && b.concepts.find((x) => x.id === q.conceptId);
   if (!q || !c) return null;
-  return { id: q.id, q: q.question, options: q.options.map((o) => o.text), correct: q.options.findIndex((o) => o.isCorrect), reason: q.reason, course: c.courseId, href: `/learn/${c.courseId}/${c.id}`, concept: c.title };
+  return { id: q.id, q: q.question, options: q.options.map((o) => o.text), correct: q.options.findIndex((o) => o.isCorrect), reason: q.reason, course: c.courseId, href: lessonPath(c), concept: c.title };
 }
 
 function tipById(id: string) {
   const b = publicBank();
   const c = b.concepts.find((x) => x.id === id);
   if (!c?.rule) return null;
-  return { title: c.title, text: c.rule, href: `/learn/${c.courseId}/${c.id}`, course: b.courses[c.courseId], image: conceptImage(c.id) };
+  return { title: c.title, text: c.rule, href: lessonPath(c), course: b.courses[c.courseId], image: conceptImage(c.id) };
 }
 
 /** محتوى اليوم: من الجدول السنوي (content/telegram-schedule.json)، وبعد انتهائه يُختار بالحساب */

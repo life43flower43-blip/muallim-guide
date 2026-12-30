@@ -5,7 +5,7 @@ import Link from "@/components/NoPrefetchLink";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { BookOpen, Newspaper, Layers, School, AlertTriangle, SearchX } from "lucide-react";
 
-type Data = { a: [string, string, string, string, string][]; c: [string, string, string, string][]; p: [string, string, string, string][]; m: [string, string, number][]; x: [string, string, string, string][]; k: Record<string, [string, string]> };
+type Data = { a: [string, string, string, string, string][]; c: [string, string, string, string, string][]; p: [string, string, string, string, string][]; m: [string, string, number][]; x: [string, string, string, string][]; k: Record<string, [string, string]> };
 
 const norm = (s: string) => s.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const ad = (n: number) => n.toLocaleString("ar-EG");
@@ -91,7 +91,7 @@ export default function SearchResults() {
         <Group icon={School} title="مشكلات صفية" count={probs.length} color="#A0466B">
           <div className="grid gap-3 sm:grid-cols-2">
             {probs.map((p) => (
-              <Link key={p[0]} href={`/classroom-problems/${p[0]}`} className={`${card} hover:border-[#A0466B]`}>
+              <Link key={p[0]} href={p[4]} className={`${card} hover:border-[#A0466B]`}>
                 <span className="text-[12px] font-bold text-[#A0466B]">{p[2]}</span>
                 <span className="mt-1 block font-bold text-[#14302A]">{p[1]}</span>
               </Link>
@@ -122,7 +122,7 @@ export default function SearchResults() {
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {list.map((c) => (
-                    <Link key={c[0]} href={`/learn/${c[1]}/${c[0]}`} className={`${card} font-bold leading-7 text-[#14302A]`} style={{ borderInlineStartWidth: 4, borderInlineStartColor: meta(cid)[1] }}>{c[2]}</Link>
+                    <Link key={c[0]} href={c[4]} className={`${card} font-bold leading-7 text-[#14302A]`} style={{ borderInlineStartWidth: 4, borderInlineStartColor: meta(cid)[1] }}>{c[2]}</Link>
                   ))}
                 </div>
               </div>

@@ -1,4 +1,5 @@
 // قطع الموقع المشتركة: بطاقة المقال، والشريط الجانبي، ومسار التنقل، وعنوان القسم، وأزرار المشاركة
+import { lessonPath } from "@/lib/concept-canonical";
 import Link from "@/components/NoPrefetchLink";
 import { Search, Smartphone, ChevronLeft } from "lucide-react";
 import type { Concept } from "@/lib/types";
@@ -12,7 +13,7 @@ import { Cover, MiniCover, photoFor } from "./Cover";
 import { socialLinks } from "@/lib/social-links";
 import { type Article, allArticles, arDate, articleCourse } from "@/lib/articles";
 
-const href = (c: Concept) => `/learn/${c.courseId}/${c.id}`;
+const href = (c: Concept) => lessonPath(c);
 
 /** غلاف المقال: خاص بكل مقال (لون المحور، وزخرفة، وأيقونة الموضوع، والعنوان) */
 export function Thumb({ c, className = "", compact = false }: { c: Concept; className?: string; compact?: boolean }) {

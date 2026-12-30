@@ -1,3 +1,4 @@
+import { isFoldedComparison, isFoldedProblem } from "@/lib/folded";
 import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
 import { COMPARISONS } from "@/lib/comparisons";
 import type { MetadataRoute } from "next";
@@ -41,7 +42,7 @@ function pageDate(p: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const b = publicBank();
   const fixed = ["", "/learn", "/articles", "/practice-test", "/license-questions", "/license-guide", "/standards", "/license-calculator", "/weekly-test", "/teacher-exams", "/specialized", ...SPECIALTIES.filter((x) => enoughText(x)).map((x) => `/specialized/${x.slug}`), "/tatbeeq", "/misconceptions", "/classroom-problems", "/mind-maps", "/comparisons", "/glossary", "/booklets", ...BOOKLETS.filter((x) => enoughText(x)).map((b) => `/booklets/${b.id}`), "/sections", ...APP_SECTIONS.filter((x) => enoughText(x)).map((s) => `/sections/${s.slug}`), "/about", "/privacy", "/terms", "/contact"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: pageDate(p), changeFrequency: "monthly" as const, priority: p === "/learn" ? 0.9 : 0.5 }));
-  const comparisons = COMPARISONS.filter(comparisonReady).map((c) => ({ url: `${SITE_URL}/comparisons/${c.slug}`, lastModified: maxDate((LM as unknown as { cmp?: Record<string, string> }).cmp?.[c.slug] ?? LM.files["src/lib/comparisons.ts"]), changeFrequency: "monthly" as const, priority: 0.5 }));
+  const comparisons = COMPARISONS.filter((c) => comparisonReady(c) && !isFoldedComparison(c.slug)).map((c) => ({ url: `${SITE_URL}/comparisons/${c.slug}`, lastModified: maxDate((LM as unknown as { cmp?: Record<string, string> }).cmp?.[c.slug] ?? LM.files["src/lib/comparisons.ts"]), changeFrequency: "monthly" as const, priority: 0.5 }));
   const courses = Object.keys(b.courses).map((id) => ({ url: `${SITE_URL}/learn/${id}`, lastModified: maxDate(...b.concepts.filter((c) => c.courseId === id).map((c) => LM.concepts[c.id])), changeFrequency: "monthly" as const, priority: 0.8 }));
   // الدروس الأغنى محتوى أولًا بأولوية أعلى، فيزحف إليها جوجل قبل الأقل
   const richness = (c: { id: string; explanation: string }) => c.explanation.length + lessonDepth(c.id).reduce((n, x) => n + x.p.length, 0);
@@ -52,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map(({ c, r }) => ({ url: `${SITE_URL}/learn/${c.courseId}/${c.id}`, lastModified: lessonReleaseDay(c.id) ?? LM.concepts[c.id] ?? CONCEPTS_UPDATED, changeFrequency: "monthly" as const, priority: r >= 1000 ? 0.8 : r >= 700 ? 0.7 : 0.5 }));
   const articles = allArticles().map((a) => ({ url: `${SITE_URL}/articles/${a.slug}`, lastModified: a.reviewed && a.reviewed > a.updated ? a.reviewed : a.updated, changeFrequency: "monthly" as const, priority: 0.8 }));
   const cats = allArticleCats().map((c) => ({ url: `${SITE_URL}/articles/c/${c.slug}`, lastModified: maxDate(...allArticles().filter((a) => a.category === c.name).map((a) => a.updated)), changeFrequency: "weekly" as const, priority: 0.6 }));
-  const problems = PROBLEMS.filter(problemReady).map((x) => ({ url: `${SITE_URL}/classroom-problems/${x.slug}`, lastModified: maxDate(LM.files["src/lib/site-problems.ts"]), changeFrequency: "monthly" as const, priority: 0.7 }));
+  const problems = PROBLEMS.filter((p) => problemReady(p) && !isFoldedProblem(p.slug)).map((x) => ({ url: `${SITE_URL}/classroom-problems/${x.slug}`, lastModified: maxDate(LM.files["src/lib/site-problems.ts"]), changeFrequency: "monthly" as const, priority: 0.7 }));
   const topics = [{ url: `${SITE_URL}/topics`, lastModified: maxDate(LM.files["src/lib/topics.ts"]), changeFrequency: "weekly" as const, priority: 0.8 }, ...TOPICS.filter(topicReady).map((t) => ({ url: `${SITE_URL}/topics/${t.slug}`, lastModified: maxDate(LM.files["src/lib/topics.ts"]), changeFrequency: "weekly" as const, priority: 0.8 }))];
   return [...fixed, ...courses, ...topics, ...articles, ...cats, ...problems, ...concepts, ...comparisons];
 }

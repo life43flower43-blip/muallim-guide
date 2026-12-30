@@ -1,4 +1,5 @@
 // مشكلات صفية ومواقف يواجهها المعلم: فهرس المواقف
+import { problemPath } from "@/lib/folded";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -26,7 +27,7 @@ export default function Problems() {
           <SectionTitle title={title} />
           <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
             {PROBLEMS.filter((p) => p.kind === kind).map((s) => (
-              <Link key={s.id} href={`/classroom-problems/${s.slug}`} className="group flex min-w-0 flex-col rounded-2xl border border-[#E2ECE6] bg-white p-4 transition hover:border-[color:var(--c)]" style={{ ["--c" as string]: color }}>
+              <Link key={s.id} href={problemPath(s.slug)} className="group flex min-w-0 flex-col rounded-2xl border border-[#E2ECE6] bg-white p-4 transition hover:border-[color:var(--c)]" style={{ ["--c" as string]: color }}>
                 <span className="font-display text-[18px] font-extrabold text-[#14302A]">{s.title}</span>
                 <span className="mt-1 line-clamp-2 text-[14px] leading-7 text-[#4D635A]">{s.intro}</span>
                 <span className="mt-2 truncate text-[13px] text-[#6B8077]">{s.tags.join(" · ")}</span>

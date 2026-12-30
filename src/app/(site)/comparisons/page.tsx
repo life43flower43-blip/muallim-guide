@@ -1,4 +1,5 @@
 // مقارنات تربوية: فهرس مرتب في مجموعات، ولكل مقارنة صفحتها
+import { comparisonPath } from "@/lib/folded";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -36,7 +37,7 @@ export default function Comparisons() {
                   const n = order.get(c.slug) ?? 0;
                   return (
                     <li key={c.slug}>
-                      <Link href={`/comparisons/${c.slug}`} className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-[#F7FAF8]">
+                      <Link href={comparisonPath(c.slug)} className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-[#F7FAF8]">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF5F1] text-[13px] font-extrabold text-[#136F5C]">{ad(n)}</span>
                         <span className="min-w-0 flex-1 text-[15.5px] font-bold leading-7 text-[#14302A]">
                           {c.a} <span className="mx-1 font-normal text-[#8AA095]">أم</span> {c.b}

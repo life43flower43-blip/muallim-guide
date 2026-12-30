@@ -11,7 +11,8 @@ import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/site/AdSlot";
 import ReadProgress from "@/components/site/ReadProgress";
-import { problemsForConcept } from "@/lib/site-problems";
+import { FoldedComparison, FoldedProblem } from "@/components/site/Folded";
+import { comparisonsIn, problemsIn } from "@/lib/folded";
 import { ChevronLeft } from "lucide-react";
 import { ad } from "@/lib/arabic";
 import { courseMeta } from "@/lib/site-nav";
@@ -19,15 +20,16 @@ import { CatBadge, ConceptList, Crumbs, paragraphs, SectionTitle, ShareRow, Tele
 import { photoFor } from "@/components/site/Cover";
 import { relatedArticles, articleBySlug } from "@/lib/articles";
 import LINKS from "@/lib/lesson-article-links.json";
-import { CONCEPT_CANONICAL, topicTitle } from "@/lib/concept-canonical";
+import { CONCEPT_CANONICAL, MERGED_INTO, topicTitle } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
-import { lessonDepth } from "@/lib/lesson-depth";
+import { bestExamples, lessonDepth } from "@/lib/lesson-depth";
 import { tooShortForSearch } from "@/lib/lesson-index";
 import { SITE_URL, SITE_NAME, chapterLabel, conceptQuestions, courseChapters, publicBank, summary } from "@/lib/public-bank";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return publicBank().concepts.map((c) => ({ course: c.courseId, concept: c.id }));
+  // الدرس المضموم إلى صفحة أكبر لا صفحة له: عنوانه القديم يُحوَّل إليها (scripts/redirects.mjs)
+  return publicBank().concepts.filter((c) => !CONCEPT_CANONICAL[c.id]).map((c) => ({ course: c.courseId, concept: c.id }));
 }
 
 const find = (course: string, id: string) => publicBank().concepts.find((c) => c.id === id && c.courseId === course);
@@ -41,9 +43,7 @@ async function _gm({ params }: { params: Promise<{ course: string; concept: stri
   const c = find(course, concept);
   if (!c) return {};
   const url = `${SITE_URL}/learn/${course}/${concept}`;
-  // العنوان: إن كان للمفهوم عنوان فرعي (فيه نقطتان) يُكتفى به، وإلا يُضاف «شرح مبسط مع أمثلة»، مع حد للطول حتى لا يقصه البحث
-  const name = topicTitle(c);
-  const t = name.includes(":") || name.length > 38 ? name : `${name}: شرح مبسط مع أمثلة`;
+  const t = topicTitle(c);
   // الوصف يبدأ بتعريف المفهوم نفسه، وهو الجواب المباشر عما يبحث عنه القارئ
   // «الفكرة باختصار» أوضح جواب للباحث، ثم يكمل الوصف من أول الشرح
   const desc = summary(c.rule ? `${c.rule} ${c.explanation}` : c.explanation);
@@ -52,7 +52,7 @@ async function _gm({ params }: { params: Promise<{ course: string; concept: stri
     description: desc,
     keywords: [c.title, `ما هو ${c.title}`, `شرح ${c.title}`, `تعريف ${c.title}`, chapterLabel(c.chapter), publicBank().courses[course], "اختبار الرخصة المهنية للمعلمين", "مفاهيم تربوية"],
     ...(tooShortForSearch(c) ? { robots: { index: false, follow: true } } : {}),
-    alternates: { canonical: CONCEPT_CANONICAL[c.id] ? `${SITE_URL}/learn/${CONCEPT_CANONICAL[c.id][0]}/${CONCEPT_CANONICAL[c.id][1]}` : url },
+    alternates: { canonical: url },
     openGraph: { title: t, description: desc, url, siteName: SITE_NAME, locale: "ar_SA", type: "article", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
   };
 }
@@ -63,15 +63,17 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
   if (!c) notFound();
   const bank = publicBank();
   const courseName = bank.courses[course];
-  const siblings = bank.concepts.filter((x) => x.courseId === course && x.chapter === c.chapter);
+  // الدروس المجاورة: الصفحات الجامعة وحدها، بلا الدروس المضمومة إليها
+  const chapters = courseChapters(course);
+  const chIdx = chapters.findIndex((ch) => ch.concepts.some((x) => x.id === c.id));
+  const siblings = chapters[chIdx]?.concepts ?? [];
   const pos = siblings.findIndex((x) => x.id === c.id);
   const prev = siblings[pos - 1];
-  // التالي: المفهوم التالي في الفصل، وإن انتهى الفصل فأول مفهوم في الفصل الذي بعده
-  const chapters = courseChapters(course);
-  const chIdx = chapters.findIndex((ch) => ch.chapter === c.chapter);
   const next = siblings[pos + 1] ?? chapters[chIdx + 1]?.concepts[0];
   const nextNewChapter = !siblings[pos + 1] && !!next;
-  const sample = conceptQuestions(c.id).slice(0, 5);
+  // الأسئلة من الدرس ومن كل درس مضموم إليه بالتساوي
+  const pools = [c.id, ...(MERGED_INTO.get(c.id) ?? [])].map(conceptQuestions).filter((q) => q.length);
+  const sample = Array.from({ length: 8 }).flatMap((_, i) => (pools.length ? (pools[i % pools.length][Math.floor(i / pools.length)] ?? []) : []));
   const quiz: SiteQ[] = sample
     .filter((q) => q.options.length >= 2 && q.options.some((o) => o.isCorrect))
     .map((q) => ({
@@ -84,7 +86,12 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
       href: `/learn/${c.courseId}/${c.id}`,
       concept: c.title,
     }));
-  const examples = c.examples?.length ? c.examples : [c.example];
+  const examples = bestExamples(c, 2);
+  const foldedProblems = problemsIn(c.id);
+  const foldedComparisons = comparisonsIn(c.id);
+  // مدخل الصفحة بحسب مادتها: موقف من الصف، أو جدول مقارنة، أو مثال، أو القاعدة، أو التعريف
+  const entries = [foldedProblems.length && "scene", foldedComparisons.length && "table", /«/.test(examples[0] ?? "") && "example", c.rule && "rule", "definition"].filter((x): x is string => !!x);
+  const opening = entries[[...c.id].reduce((n, ch) => n * 31 + ch.charCodeAt(0), 7) % Math.min(entries.length, 3)];
   // أول جملة من الشرح هي الجواب المباشر، وتظهر بخط أوضح في أول الصفحة
   const sentences = c.explanation.replace(/\n+/g, " ").split(/(?<=[.؟!])\s+/);
   let answer = sentences[0] ?? "";
@@ -143,7 +150,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           ]),
         }}
       />
-      <Crumbs items={[{ href: "/learn", label: "المحاور" }, { href: `/learn/${course}`, label: m.short }, { label: c.title }]} />
+      <Crumbs items={[{ href: "/learn", label: "المحاور" }, { href: `/learn/${course}`, label: m.short }, { label: topicTitle(c) }]} />
 
       <article className="overflow-hidden rounded-2xl border border-[#E2ECE6] bg-white">
         {photoFor(c.id) && <Thumb c={c} className="h-56 sm:h-72" />}
@@ -157,6 +164,10 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           </header>
 
           <div id="concept-text" className="space-y-7">
+          {opening === "scene" && <FoldedProblem p={foldedProblems[0]} />}
+          {opening === "table" && <FoldedComparison c={foldedComparisons[0]} />}
+          {opening === "example" && <p className="text-[17.5px] leading-[1.95] text-[#24403A]">{examples[0]}</p>}
+          {opening === "rule" && <p className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>}
           <p className="text-[17.5px] font-bold leading-[1.9] text-[#24403A]">{answer}</p>
           <section className="space-y-4">
             {paragraphs(c.explanation).map((p, i) => (i === 0 ? p.replace(answer, "").trim() : p)).filter(Boolean).map((p, i) => (
@@ -171,7 +182,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             const tail = items.length ? text.filter((l) => lines.indexOf(l) > lines.indexOf(items[items.length - 1])) : [];
             return (
               <Fragment key={s.h}>
-                <section className="space-y-3">
+                <section id={s.id} className="scroll-mt-20 space-y-3">
                   {s.sub
                     ? <h3 className="font-display text-[18px] font-extrabold leading-[1.6] text-[#24403A]">{s.h}</h3>
                     : <h2 className="font-display text-[21px] font-extrabold leading-[1.6] text-[#14302A]">{s.h}</h2>}
@@ -188,61 +199,26 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             );
           })}
           {!depthSections.length && secondImg}
-          {c.rule && (
+          {foldedComparisons.slice(opening === "table" ? 1 : 0).map((x) => <FoldedComparison key={x.slug} c={x} />)}
+          {foldedProblems.slice(opening === "scene" ? 1 : 0).map((x) => <FoldedProblem key={x.slug} p={x} />)}
+          {c.rule && opening !== "rule" && (
             <div className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5">
               <p className="text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
             </div>
           )}
           </div>
 
-          {(() => {
-            const alias = CONCEPT_CANONICAL[c.id];
-            const main = alias && find(alias[0], alias[1]);
-            return main ? (
-              <Link href={`/learn/${alias[0]}/${alias[1]}`} className="block rounded-xl border border-[#C5E5DF] bg-[#EEF5F1] px-4 py-3 text-[15px] font-bold text-[#168477]">
-                شرح أوسع لهذا الموضوع: {topicTitle(main)} ←
-              </Link>
-            ) : null;
-          })()}
-
-          <ConceptDiagram conceptId={c.id} pageTitle={c.title} />
+          {[c.id, ...(MERGED_INTO.get(c.id) ?? [])].map((id) => <ConceptDiagram key={id} conceptId={id} pageTitle={bank.concepts.find((x) => x.id === id)?.title ?? c.title} />)}
 
           <AdSlot />
 
-          {problemsForConcept(c.id).slice(0, 2).map((p) => {
-            const poor = p.options.find((o) => o.rating === "poor");
-            const good = p.options.find((o) => o.rating === "good");
-            if (!poor || !good) return null;
-            return (
-              <section key={p.id} className="overflow-hidden rounded-2xl border border-[#E2ECE6]">
-                <div className="bg-[#14302A] px-4 py-3 text-white">
-                  <p className="font-display text-[17px] font-extrabold">{p.title}</p>
-                </div>
-                <p className="bg-[#F7FAF8] px-4 py-3 text-[15px] leading-7 text-[#3A5249]">{p.intro}</p>
-                <div className="grid sm:grid-cols-2">
-                  <div className="border-t border-[#F2D2CD] bg-[#FDEDEB] p-4">
-                    <p className="text-[13px] font-extrabold text-[#C0392B]">التطبيق التقليدي</p>
-                    <p className="mt-1 font-bold leading-7 text-[#14302A]">«{poor.text}»</p>
-                    <p className="mt-1 text-[14px] leading-7 text-[#5A3A35]">{poor.outcome}</p>
-                  </div>
-                  <div className="border-t border-[#CFE6D8] bg-[#EAF6EF] p-4 sm:border-s">
-                    <p className="text-[13px] font-extrabold text-[#1E7B4A]">التطبيق المتقدم</p>
-                    <p className="mt-1 font-bold leading-7 text-[#14302A]">«{good.text}»</p>
-                    <p className="mt-1 text-[14px] leading-7 text-[#2E4A3A]">{good.outcome}</p>
-                  </div>
-                </div>
-                <Link href={`/classroom-problems/${p.slug}`} className="block border-t border-[#E2ECE6] px-4 py-3 text-[14px] font-bold text-[#B4532A]">اقرأ التحليل الكامل للموقف ←</Link>
-              </section>
-            );
-          })}
-
-          <section>
+          {examples.length > (opening === "example" ? 1 : 0) && (
             <ul className="space-y-3">
-              {examples.map((e, i) => (
+              {examples.slice(opening === "example" ? 1 : 0).map((e, i) => (
                 <li key={i} className="rounded-xl bg-[#F4F8F6] p-4 leading-8 text-[#24403A]">{e}</li>
               ))}
             </ul>
-          </section>
+          )}
 
           {quiz.length > 0 && (
             <section>
@@ -273,7 +249,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             </section>
           )}
 
-          <div className="border-t border-[#EEF3F0] pt-5"><ShareRow path={path} title={c.title} /></div>
+          <div className="border-t border-[#EEF3F0] pt-5"><ShareRow path={path} title={topicTitle(c)} /></div>
 
           <div className="rounded-xl bg-[#136F5C] p-5 text-white">
             <p className="font-display text-[19px] font-extrabold">تدرّب على هذا المفهوم</p>

@@ -6,6 +6,7 @@
 // محمي بـ CRON_SECRET (يرسله Vercel في ترويسة Authorization تلقائيًّا).
 // ============================================================================
 
+import { lessonPath } from "@/lib/concept-canonical";
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { lastPushError, localDay, pushConfigured, sendPush, type PushPayload } from '@/lib/push'
@@ -69,7 +70,7 @@ function conceptNudge(seed: number): { payload: PushPayload; url: string } | nul
   const list = publicBank().concepts.filter((c) => c.rule)
   if (!list.length) return null
   const c = list[(seed * 389) % list.length]
-  return { payload: { title: 'معلومة اليوم 💡', body: `${c.title}: اقرأها في دقيقة.` }, url: `/learn/${c.courseId}/${c.id}` }
+  return { payload: { title: 'معلومة اليوم 💡', body: `${c.title}: اقرأها في دقيقة.` }, url: lessonPath(c) }
 }
 const pick = <T,>(arr: T[], seed: number) => arr[seed % arr.length]
 

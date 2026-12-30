@@ -1,4 +1,5 @@
 // صفحة موضوع: مقدمة مكتوبة له، ثم مقالاته ومفاهيمه وأسئلة تدريب عليه
+import { lessonPath } from "@/lib/concept-canonical";
 import type { Metadata } from "next";
 import { withOg } from "@/lib/og";
 import Link from "@/components/NoPrefetchLink";
@@ -59,7 +60,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     url: `${SITE_URL}/topics/${t.slug}`,
     hasPart: [
       ...articles.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE_URL}/articles/${a.slug}` })),
-      ...concepts.map((c) => ({ "@type": "LearningResource", name: c.title, url: `${SITE_URL}/learn/${c.courseId}/${c.id}` })),
+      ...concepts.map((c) => ({ "@type": "LearningResource", name: c.title, url: `${SITE_URL}${lessonPath(c)}` })),
     ],
   };
   return (
@@ -119,7 +120,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {concepts.map((c) => (
               <li key={c.id}>
-                <Link href={`/learn/${c.courseId}/${c.id}`} className="block rounded-xl border border-[#E2ECE6] bg-white px-4 py-3 text-[15px] font-bold leading-7 text-[#136F5C] hover:border-[#136F5C]">{c.title}</Link>
+                <Link href={lessonPath(c)} className="block rounded-xl border border-[#E2ECE6] bg-white px-4 py-3 text-[15px] font-bold leading-7 text-[#136F5C] hover:border-[#136F5C]">{c.title}</Link>
               </li>
             ))}
           </ul>
