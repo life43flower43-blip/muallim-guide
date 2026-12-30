@@ -65,6 +65,8 @@ tags: الاحتراق الوظيفي، الصحة النفسية للمعلم،
 
 الليلة ضع الأرقام الستة، وأحط أعلاها بدائرة. لا تصلح شيئًا قبل أن تعرف أي باب يتسرب منه الهواء.
 
+هدف مهني واحد في الفصل يكفي، وهذه [طريقة لكتابته وتنفيذه](/articles/professional-development-plan).
+
 ## المراجع
 
 - Maslach, C., Schaufeli, W. B., & Leiter, M. P. (2001). Job burnout. *Annual Review of Psychology*, 52, 397–422.
