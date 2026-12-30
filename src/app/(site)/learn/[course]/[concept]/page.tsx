@@ -85,15 +85,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
       concept: c.title,
     }));
   const examples = c.examples?.length ? c.examples : [c.example];
-  // سؤال وجواب مباشر في أول الصفحة: يساعد البحث على عرض الجواب مقتطفًا مميزًا
-  const parts = c.title.split(/[:؟]/).map((x) => x.replace(/\s*\(.*?\)/g, "").trim()).filter(Boolean);
-  const key = (parts[0].length < 4 && parts[1] ? parts[1] : parts[0]).replace(/^تعريف /, "");
-  // صيغة السؤال تناسب أسماء المفاهيم المعرّفة، والعناوين الأسئلة تبقى كما هي، وغيرها عنوان قصير
-  const askTitle = /^(متى|كيف|لماذا|ما الذي|هل )/.test(key)
-    ? `${key}؟`
-    : /^(ال|مفهوم|نظرية|مبدأ|استراتيجية|قانون|معامل|مهارة|أسلوب|طريقة|نموذج|اختبار|مقياس)/.test(key)
-      ? `ما المقصود ب${key}؟`
-      : `«${key}» باختصار`;
+  // أول جملة من الشرح هي الجواب المباشر، وتظهر بخط أوضح في أول الصفحة
   const sentences = c.explanation.replace(/\n+/g, " ").split(/(?<=[.؟!])\s+/);
   let answer = sentences[0] ?? "";
   if (answer.length < 60 && sentences[1]) answer += " " + sentences[1];
@@ -138,7 +130,6 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
         dangerouslySetInnerHTML={{
           __html: JSON.stringify([
             jsonLd,
-            { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: askTitle, acceptedAnswer: { "@type": "Answer", text: answer } }] },
             {
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
@@ -166,10 +157,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           </header>
 
           <div id="concept-text" className="space-y-7">
-          <section>
-            <h2 className="font-display text-[21px] font-extrabold leading-[1.6] text-[#14302A]">{askTitle}</h2>
-            <p className="mt-2 text-[17.5px] font-bold leading-[1.9] text-[#24403A]">{answer}</p>
-          </section>
+          <p className="text-[17.5px] font-bold leading-[1.9] text-[#24403A]">{answer}</p>
           <section className="space-y-4">
             {paragraphs(c.explanation).map((p, i) => (i === 0 ? p.replace(answer, "").trim() : p)).filter(Boolean).map((p, i) => (
               <p key={i} className="text-[17px] leading-[1.95] text-[#24403A]">{p}</p>
@@ -202,8 +190,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           {!depthSections.length && secondImg}
           {c.rule && (
             <div className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5">
-              <p className="text-[13px] font-extrabold text-[#136F5C]">الفكرة باختصار</p>
-              <p className="mt-1 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
+              <p className="text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>
             </div>
           )}
           </div>
@@ -229,8 +216,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
             return (
               <section key={p.id} className="overflow-hidden rounded-2xl border border-[#E2ECE6]">
                 <div className="bg-[#14302A] px-4 py-3 text-white">
-                  <p className="text-[12px] font-bold text-white/70">المفهوم في الصف: من التطبيق التقليدي إلى المتقدم</p>
-                  <p className="mt-0.5 font-display text-[17px] font-extrabold">{p.title}</p>
+                  <p className="font-display text-[17px] font-extrabold">{p.title}</p>
                 </div>
                 <p className="bg-[#F7FAF8] px-4 py-3 text-[15px] leading-7 text-[#3A5249]">{p.intro}</p>
                 <div className="grid sm:grid-cols-2">
@@ -251,7 +237,6 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           })}
 
           <section>
-            <h2 className="mb-3 font-display text-[21px] font-extrabold">{/^(متى|كيف|لماذا|ما |هل )/.test(key) ? "أمثلة من الصف" : `أمثلة على ${key}`}</h2>
             <ul className="space-y-3">
               {examples.map((e, i) => (
                 <li key={i} className="rounded-xl bg-[#F4F8F6] p-4 leading-8 text-[#24403A]">{e}</li>
@@ -261,7 +246,6 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
 
           {quiz.length > 0 && (
             <section>
-              <h2 className="mb-3 font-display text-[21px] font-extrabold">اختبر فهمك</h2>
               {/* اختبار تفاعلي: يختار الطالب إجابته فيُصحَّح فورًا مع الشرح */}
               <QuizRunner questions={quiz} title="اختبر فهمك" onConceptPage />
             </section>
@@ -269,7 +253,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
 
           {related.length > 0 && (
             <section>
-              <h2 className="mb-3 font-display text-[21px] font-extrabold">اقرأ أكثر</h2>
+              <p className="mb-3 text-[14px] font-bold text-[#6B8077]">مقالات قريبة</p>
               <ul className="space-y-2">
                 {related.map((a) => (
                   <li key={a.slug}>

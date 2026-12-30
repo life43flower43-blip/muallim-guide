@@ -7,6 +7,7 @@ import { CheckCircle2 } from "lucide-react";
 import { SITE_URL } from "@/lib/public-bank";
 import { APP_SECTIONS, sectionBySlug } from "@/lib/site-nav";
 import { Crumbs, ShareRow, WithSidebar } from "@/components/site/Blocks";
+import { enoughText, robotsFor } from "@/lib/enough-text";
 import AdSlot from "@/components/site/AdSlot";
 
 export const dynamicParams = false;
@@ -21,7 +22,7 @@ export async function generateMetadata(args: Parameters<typeof _gm>[0]): Promise
 async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = sectionBySlug((await params).slug);
   if (!s) return {};
-  return { title: `${s.title} | تطبيق تربوي`, description: s.lead, alternates: { canonical: `${SITE_URL}/sections/${s.slug}` } };
+  return { title: `${s.title} | تطبيق تربوي`, description: s.lead, ...robotsFor(enoughText(s)), alternates: { canonical: `${SITE_URL}/sections/${s.slug}` } };
 }
 
 export default async function SectionPage({ params }: { params: Promise<{ slug: string }> }) {

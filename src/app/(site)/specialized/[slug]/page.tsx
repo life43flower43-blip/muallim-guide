@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/public-bank";
 import { SPECIALTIES, specialtyBySlug } from "@/lib/specialties";
 import { articleBySlug } from "@/lib/articles";
 import { courseMeta } from "@/lib/site-nav";
+import { enoughText, robotsFor } from "@/lib/enough-text";
 import { ad } from "@/lib/arabic";
 import { Crumbs, PageHero, WithSidebar } from "@/components/site/Blocks";
 
@@ -25,8 +26,9 @@ async function _gm({ params }: { params: Promise<{ slug: string }> }): Promise<M
   const s = specialtyBySlug((await params).slug);
   if (!s) return {};
   return {
-    title: `دليل اختبار ${s.name} التخصصي للرخصة المهنية: المجالات وخطة المذاكرة | تربوي`,
+    title: `دليل اختبار ${s.name} التخصصي للرخصة المهنية: المجالات وما تركز عليه | تربوي`,
     description: `مجالات الاختبار التخصصي في ${s.name} للرخصة المهنية للمعلمين، وما تركز عليه في المذاكرة، وأخطاء شائعة، ورابط الدليل المنشور.`,
+    ...robotsFor(enoughText(s)),
     alternates: { canonical: `${SITE_URL}/specialized/${s.slug}` },
   };
 }
@@ -43,7 +45,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
       <p className="mt-5 rounded-2xl border border-[#E2ECE6] bg-white p-5 text-[15px] leading-8 text-[#3A5249]">{s.levels}</p>
 
       <section className="mt-8">
-        <h2 className="font-display text-[21px] font-extrabold text-[#14302A]">مجالات الاختبار</h2>
+        <h2 className="font-display text-[21px] font-extrabold text-[#14302A]">ما يغطيه اختبار {s.name}</h2>
         <p className="mt-1 text-[14px] text-[#6B8077]">أبرز ما يغطيه الاختبار بصياغة مبسطة منا. التفصيل الكامل والأوزان في الدليل المنشور.</p>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2">
           {s.domains.map((d, i) => (
@@ -71,17 +73,6 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
             {s.pitfalls.map((x) => <li key={x} className="flex gap-2 text-[14.5px] leading-7 text-[#3A5249]"><AlertTriangle className="mt-1 h-4 w-4 shrink-0 text-[#B4532A]" />{x}</li>)}
           </ul>
         </div>
-      </section>
-
-      <section className="mt-8 rounded-2xl border border-[#E2ECE6] bg-white p-5">
-        <h2 className="font-display text-[18px] font-extrabold text-[#14302A]">خطة مذاكرة مقترحة</h2>
-        <ol className="mt-3 list-decimal space-y-2 ps-5 text-[14.5px] leading-7 text-[#3A5249] marker:font-bold marker:text-[#136F5C]">
-          <li>نزّل الدليل المنشور لتخصصك، واكتب قائمة بمعاييره.</li>
-          <li>قيّم نفسك في كل معيار من ١ إلى ٣، وابدأ بالأضعف والأكبر وزنًا.</li>
-          <li>ذاكر من مقررات تخصصك الجامعية وكتب المرحلة التي ستدرّسها.</li>
-          <li>خصص وقتًا ثابتًا لطرق تدريس التخصص، فأسئلتها مواقف كأسئلة الاختبار العام.</li>
-          <li>تدرّب على أسئلة بوقت محسوب، وسجّل أخطاءك وراجعها.</li>
-        </ol>
       </section>
 
       {s.guides.length === 0 && (
