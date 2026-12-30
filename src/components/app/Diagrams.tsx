@@ -738,6 +738,12 @@ const MAP: Record<string, () => React.ReactElement> = {
   D1483: Motivation,
 };
 
+/** من عدة دروس: الدرس الأول لكل رسم، فلا يظهر الرسم نفسه مرتين */
+export function uniqueDiagrams(ids: string[]): string[] {
+  const seen = new Set<unknown>();
+  return ids.filter((id) => !!MAP[id] && !seen.has(MAP[id]) && !!seen.add(MAP[id]));
+}
+
 export function ConceptDiagram({ conceptId, pageTitle = "" }: { conceptId: string; pageTitle?: string }) {
   const D = MAP[conceptId];
   return D ? (

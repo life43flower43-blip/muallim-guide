@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 // مكوّن التدريب يُحمَّل في حزمة منفصلة فلا يثقل أول تحميل للصفحة
 const QuizRunner = dynamic(() => import("@/components/site/QuizRunner"));
 import type { SiteQ } from "@/lib/site-nav";
-import { ConceptDiagram } from "@/components/app/Diagrams";
+import { ConceptDiagram, uniqueDiagrams } from "@/components/app/Diagrams";
 import { referencesFor } from "@/lib/references";
 import Link from "@/components/NoPrefetchLink";
 import { notFound } from "next/navigation";
@@ -22,7 +22,7 @@ import { relatedArticles, articleBySlug } from "@/lib/articles";
 import LINKS from "@/lib/lesson-article-links.json";
 import { CONCEPT_CANONICAL, MERGED_INTO, topicTitle } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
-import { bestExamples, lessonDepth } from "@/lib/lesson-depth";
+import { bestExamples, lead, lessonDepth } from "@/lib/lesson-depth";
 import { tooShortForSearch } from "@/lib/lesson-index";
 import { SITE_URL, SITE_NAME, chapterLabel, conceptQuestions, courseChapters, publicBank, summary } from "@/lib/public-bank";
 
@@ -86,14 +86,17 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
       href: `/learn/${c.courseId}/${c.id}`,
       concept: c.title,
     }));
-  const examples = bestExamples(c, 2);
+  // حين يكون للدليل أقسام: افتتاحه قصير ومثال واحد على الأكثر في المدخل، والشرح في الأقسام
+  const hasDepth = lessonDepth(c.id).length > 0;
+  const intro = hasDepth ? lead(c.explanation, 80) : c.explanation;
+  const examples = bestExamples(c, hasDepth ? 1 : 2);
   const foldedProblems = problemsIn(c.id);
   const foldedComparisons = comparisonsIn(c.id);
   // مدخل الصفحة بحسب مادتها: موقف من الصف، أو جدول مقارنة، أو مثال، أو القاعدة، أو التعريف
   const entries = [foldedProblems.length && "scene", foldedComparisons.length && "table", /«/.test(examples[0] ?? "") && "example", c.rule && "rule", "definition"].filter((x): x is string => !!x);
   const opening = entries[[...c.id].reduce((n, ch) => n * 31 + ch.charCodeAt(0), 7) % Math.min(entries.length, 3)];
   // أول جملة من الشرح هي الجواب المباشر، وتظهر بخط أوضح في أول الصفحة
-  const sentences = c.explanation.replace(/\n+/g, " ").split(/(?<=[.؟!])\s+/);
+  const sentences = intro.replace(/\n+/g, " ").split(/(?<=[.؟!])\s+/);
   let answer = sentences[0] ?? "";
   if (answer.length < 60 && sentences[1]) answer += " " + sentences[1];
 
@@ -170,7 +173,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           {opening === "rule" && <p className="rounded-xl border-s-4 border-[#136F5C] bg-[#EEF5F1] px-4 py-3.5 text-[16px] font-bold leading-8 text-[#14302A]">{c.rule}</p>}
           <p className="text-[17.5px] font-bold leading-[1.9] text-[#24403A]">{answer}</p>
           <section className="space-y-4">
-            {paragraphs(c.explanation).map((p, i) => (i === 0 ? p.replace(answer, "").trim() : p)).filter(Boolean).map((p, i) => (
+            {paragraphs(intro).map((p, i) => (i === 0 ? p.replace(answer, "").trim() : p)).filter(Boolean).map((p, i) => (
               <p key={i} className="text-[17px] leading-[1.95] text-[#24403A]">{p}</p>
             ))}
           </section>
@@ -208,11 +211,11 @@ export default async function ConceptPage({ params }: { params: Promise<{ course
           )}
           </div>
 
-          {[c.id, ...(MERGED_INTO.get(c.id) ?? [])].map((id) => <ConceptDiagram key={id} conceptId={id} pageTitle={bank.concepts.find((x) => x.id === id)?.title ?? c.title} />)}
+          {uniqueDiagrams([c.id, ...(MERGED_INTO.get(c.id) ?? [])]).slice(0, 2).map((id) => <ConceptDiagram key={id} conceptId={id} pageTitle={bank.concepts.find((x) => x.id === id)?.title ?? c.title} />)}
 
           <AdSlot />
 
-          {examples.length > (opening === "example" ? 1 : 0) && (
+          {!hasDepth && examples.length > (opening === "example" ? 1 : 0) && (
             <ul className="space-y-3">
               {examples.slice(opening === "example" ? 1 : 0).map((e, i) => (
                 <li key={i} className="rounded-xl bg-[#F4F8F6] p-4 leading-8 text-[#24403A]">{e}</li>

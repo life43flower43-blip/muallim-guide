@@ -3,13 +3,14 @@
 import { CONCEPT_CANONICAL } from "./concept-canonical";
 import { comparisonsIn, problemsIn } from "./folded";
 import { MIN_WORDS, textWords } from "./enough-text";
-import { bestExamples, lessonDepth } from "./lesson-depth";
+import { bestExamples, lead, lessonDepth } from "./lesson-depth";
 
 type Lesson = { id: string; explanation: string; example?: string; examples?: string[] };
 const words = (s = "") => s.split(/\s+/).filter(Boolean).length;
 
 export function lessonWords(c: Lesson): number {
-  return [c.explanation, ...bestExamples(c, 2), ...lessonDepth(c.id).map((x) => `${x.h} ${x.p}`)].reduce((n, x) => n + words(x), 0) + textWords(comparisonsIn(c.id).map((x) => [x.a, x.b, x.rows, x.tip, x.more])) + textWords(problemsIn(c.id).map((x) => [x.title, x.intro, x.startText, x.options, x.end]));
+  const depth = lessonDepth(c.id);
+  return [...(depth.length ? [lead(c.explanation, 80)] : [c.explanation, ...bestExamples(c, 2)]), ...depth.map((x) => `${x.h} ${x.p}`)].reduce((n, x) => n + words(x), 0) + textWords(comparisonsIn(c.id).map((x) => [x.a, x.b, x.rows, x.tip, x.more])) + textWords(problemsIn(c.id).map((x) => [x.title, x.intro, x.startText, x.options, x.end]));
 }
 
 /** درس قصير لا يُعرض في البحث. الدرس المدموج له صفحة معتمدة، فلا يُمنع */
