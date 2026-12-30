@@ -22,6 +22,7 @@ import LINKS from "@/lib/lesson-article-links.json";
 import { CONCEPT_CANONICAL } from "@/lib/concept-canonical";
 import { conceptImage2 } from "@/lib/concept-images-2";
 import { lessonDepth } from "@/lib/lesson-depth";
+import { tooShortForSearch } from "@/lib/lesson-index";
 import { SITE_URL, SITE_NAME, chapterLabel, conceptQuestions, courseChapters, publicBank, summary } from "@/lib/public-bank";
 
 export const dynamicParams = false;
@@ -49,6 +50,7 @@ async function _gm({ params }: { params: Promise<{ course: string; concept: stri
     title: t.length > 52 ? { absolute: t } : `${t} | ${SITE_NAME}`,
     description: desc,
     keywords: [c.title, `ما هو ${c.title}`, `شرح ${c.title}`, `تعريف ${c.title}`, chapterLabel(c.chapter), publicBank().courses[course], "اختبار الرخصة المهنية للمعلمين", "مفاهيم تربوية"],
+    ...(tooShortForSearch(c) ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: CONCEPT_CANONICAL[c.id] ? `${SITE_URL}/learn/${CONCEPT_CANONICAL[c.id][0]}/${CONCEPT_CANONICAL[c.id][1]}` : url },
     openGraph: { title: t, description: desc, url, siteName: SITE_NAME, locale: "ar_SA", type: "article", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
   };

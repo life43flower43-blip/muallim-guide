@@ -71,6 +71,8 @@ tags: المدح، المكافآت، الدافعية، الأطفال، الت
 
 اطلب أخصائيًا نفسيًا أو مرشد المدرسة إذا عجز الطفل عن بدء أي عمل بلا مقابل مادي رغم تغيير منهجي أسابيع، أو انهار مزاجه بشدة عند تعليق المكافآت، أو صار يرفض كل نشاط لا يُشاد به، أو رافق ذلك انخفاض عام في الدافع وانسحاب من الأنشطة. فقد يكون خلف ذلك ما يتجاوز تعديل لغة المدح في البيت.
 
+والهدف البعيد أن يعمل الطفل دون من يراقبه، وهذا ما يبنيه [تدريبه على الاستقلالية](/articles/autonomy-children) خطوة خطوة.
+
 ## المراجع
 
 - Lepper, M. R., Greene, D., & Nisbett, R. E. (1973). [Undermining children's intrinsic interest with extrinsic reward: A test of the "overjustification" hypothesis](https://psycnet.apa.org/doiLanding?doi=10.1037%2Fh0035519). Journal of Personality and Social Psychology.
